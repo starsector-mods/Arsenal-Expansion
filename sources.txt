@@ -29,5 +29,6 @@ jars/src/data/scripts/weapons/AEEdictOnHitEffect.java
 jars/src/data/scripts/plugins/AEProjectileTrailHandlerPlugin.java
 jars/src/data/scripts/plugins/AECampaignPluginImpl.java
 jars/src/data/scripts/AEmodplugin.java
+jars/src/data/scripts/world/systems/Relminth.java
 jars/src/data/scripts/world/AEGen.java
 jars/src/data/scripts/ai/WillowAi.java

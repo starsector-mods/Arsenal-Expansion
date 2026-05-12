@@ -1,0 +1,57 @@
+package data.scripts.world.systems;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.PlanetAPI;
+import com.fs.starfarer.api.campaign.SectorAPI;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Conditions;
+import com.fs.starfarer.api.impl.campaign.ids.Entities;
+import com.fs.starfarer.api.impl.campaign.ids.StarTypes;
+import com.fs.starfarer.api.impl.campaign.procgen.NebulaEditor;
+import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
+import com.fs.starfarer.api.util.Misc;
+
+import java.awt.Color;
+
+public class Relminth {
+
+    public void generate(SectorAPI sector) {
+        // Create the system
+        StarSystemAPI system = sector.createStarSystem("Relminth");
+        system.getLocation().set(-20000, 0); // Far left edge
+        system.setBackgroundTextureFilename("graphics/backgrounds/background4.jpg");
+
+        // Create the star
+        PlanetAPI relminthStar = system.initStar("relminth", // id in data/campaign/star_systems.csv
+                StarTypes.BROWN_DWARF, // id in data/campaign/star_systems.csv
+                300f, // radius (in pixels at default zoom)
+                500); // corona radius, from star edge
+
+        system.setLightColor(new Color(255, 180, 150)); // light color in entire system, affects all entities
+
+        // Planet
+        PlanetAPI planet1 = system.addPlanet("relminth_prime", relminthStar, "Relminth Prime", "barren-bombarded", 0, 150f, 3000f, 150f);
+        
+        planet1.getMarket().addCondition(Conditions.RUINS_SCATTERED);
+        planet1.getMarket().addCondition(Conditions.NO_ATMOSPHERE);
+        planet1.getMarket().addCondition(Conditions.METEOR_IMPACTS);
+
+        // Research Station
+        SectorEntityToken station = system.addCustomEntity("relminth_station", "Derelict Relminth Facility", Entities.STATION_RESEARCH, "relminth");
+        station.setCircularOrbitPointingDown(planet1, 45, 400, 45);
+        station.setCustomDescriptionId("derelict_research_station");
+        station.setDiscoverable(true);
+        station.getMemoryWithoutUpdate().set("$abandoned_station", true);
+
+        // Generate hyperspace jump points and clean up hyperspace
+        system.autogenerateHyperspaceJumpPoints(true, true);
+        
+        HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
+        NebulaEditor editor = new NebulaEditor(plugin);
+        float minRadius = plugin.getTileSize() * 2f;
+        
+        editor.clearArc(system.getLocation().x, system.getLocation().y, 0, minRadius + 3000f, 0, 360f);
+        editor.clearArc(system.getLocation().x, system.getLocation().y, 0, minRadius + 3000f, 0, 360f, 0.25f);
+    }
+}

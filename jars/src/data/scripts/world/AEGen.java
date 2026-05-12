@@ -2,6 +2,7 @@ package data.scripts.world;
 
 import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.campaign.SectorGeneratorPlugin;
+import data.scripts.world.systems.Relminth;
 
 public class AEGen implements SectorGeneratorPlugin
 {
@@ -9,5 +10,6 @@ public class AEGen implements SectorGeneratorPlugin
     public void generate(SectorAPI sector)
     {
         // Quest content (Omicron faction relationships) removed
+        new Relminth().generate(sector);
     }
 }

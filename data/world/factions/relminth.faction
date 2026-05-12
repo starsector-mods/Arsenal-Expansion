@@ -1,0 +1,118 @@
+{
+	id:"relminth",
+	"color":[245,150,30,255],
+	"displayName":"Relminth",
+	"displayNameWithArticle":"the Relminth",
+	"displayNameLong":"Relminth Rebels",
+	"displayNameLongWithArticle":"the Relminth Rebels",
+	"logo":"graphics/factions/relminth.png",
+	"crest":"graphics/factions/relminth.png",
+	"shipNamePrefix":"R.R.S.",
+	"shipNameSources":{
+		"MERCENARY":1,
+	},
+	"names":{
+		"fringe":1,
+	},
+	"variantOverrides":{
+	},
+	"shipsWhenImporting":{
+		"tags":["ae_relminth_bp"],
+		"hulls":[
+		],
+	},
+	"knownShips":{
+		"tags":["ae_relminth_bp"],
+		"hulls":[
+			"ae_hailfyre",
+			"ae_kindling",
+			"ae_tremor",
+			"ae_phoenix"
+		],
+	},
+	"priorityShips":{
+		"tags":[],
+		"hulls":[
+		],
+	},
+	"knownFighters":{
+		"tags":["ae_relminth_bp"],
+		"fighters":[
+			"ae_phoenix_wing"
+		],
+	},
+	"priorityFighters":{
+		"tags":[],
+		"fighters":[
+		],
+	},
+	"knownWeapons":{
+		"tags":["ae_relminth_bp"],
+		"weapons":[
+			"ae_blacksmith",
+			"ae_blacksmith_pod"
+		],
+	},
+	"priorityWeapons":{
+		"tags":[],
+		"weapons":[
+		],
+	},
+	"knownHullMods":{
+		"tags":["base_bp", "ae_relminth_bp"],
+		"hullMods":[
+		],
+	},
+	"factionDoctrine":{
+		"warships":4,
+		"carriers":2,
+		"phaseShips":1,
+
+		"officerQuality":1,
+		"shipQuality":1,
+		"numShips":5,
+
+		"shipSize":3,
+
+		"aggression":4,
+
+		"combatFreighterProbability":0,
+		"combatFreighterCombatUseFraction":0,
+		"combatFreighterCombatUseFractionWhenPriority":0,
+		"autofitRandomizeProbability":0.1,
+
+		"commanderSkillsShuffleProbability":0,
+		"commanderSkills":[
+		],
+	},
+	"illegalCommodities":[
+	],
+	"music":{
+		"theme":"music_none",
+		"market_neutral":"music_none",
+		"market_hostile":"music_none",
+		"market_friendly":"music_none",
+		"encounter_neutral":"music_none",
+		"encounter_hostile":"music_none",
+		"encounter_friendly":"music_none",
+	},
+	"portraits":{
+		"standard_male":[
+			"graphics/portraits/portrait_mercenary01.png",
+		],
+		"standard_female":[
+			"graphics/portraits/portrait_mercenary02.png",
+		],
+	},
+	"custom":{
+		"engageWhenEvenStrength":true,
+		"allowsTransponderOffTrade":true,
+		"postsNoBounties":true,
+		"buysAICores":true,
+		"AICoreValueMult":1,
+		"AICoreRepMult":1,
+		"ignoreTradeWithEnemiesForReputation":true,
+		"patrolsHaveNoPatrolMemoryKey":true,
+		"pirateBehavior":true,
+	},
+}
