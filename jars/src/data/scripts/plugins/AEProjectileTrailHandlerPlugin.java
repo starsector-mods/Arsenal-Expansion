@@ -153,8 +153,8 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
             MagicTrailPlugin.addTrailMemberAdvanced(proj, projectileTrailIDs.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
             0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
-                        TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), TRAIL_BLEND_SRC.get(specID),
-                        TRAIL_BLEND_DEST.get(specID), TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null);
+                        TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), true,
+                        TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null, com.fs.starfarer.api.combat.CombatEngineLayers.CONTRAILS_LAYER, 1f);
 
             if (specID.contains("ae_edict_shot")) {
                 //If we haven't already started a second trail for this projectile, get an ID for it
@@ -163,8 +163,8 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
                 }
                 MagicTrailPlugin.addTrailMemberAdvanced(proj, projectileTrailIDs2.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
                         0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
-                        TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), TRAIL_BLEND_SRC.get(specID),
-                        TRAIL_BLEND_DEST.get(specID), TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null);
+                        TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), true,
+                        TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null, com.fs.starfarer.api.combat.CombatEngineLayers.CONTRAILS_LAYER, 1f);
             }
 
         }

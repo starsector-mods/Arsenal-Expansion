@@ -35,16 +35,30 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.addToFleet(FleetSide.PLAYER, "scrapper_attack", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "scrapper_d_junk", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "vow_filled", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.PLAYER, "clio_Strike", FleetMemberType.SHIP, false);
 		
 		api.addToFleet(FleetSide.ENEMY, "lasher_Assault", FleetMemberType.SHIP, "ISS Poor Sod", false);
 		
-		float width = 10000f;
+		float width = 12000f;
 		float height = 16000f;
 		api.initMap((float)-width/2f, (float)width/2f, (float)-height/2f, (float)height/2f);
 		
 		float minX = -width/2;
 		float minY = -height/2;
 		
+		api.addNebula(minX + width * 0.5f, minY + height * 0.5f, 2000);
+		api.addNebula(minX + width * 0.5f, minY + height * 0.5f, 2000);
+
+		api.addObjective(minX + width * 0.25f, minY + height * 0.25f, "nav_buoy");
+		api.addObjective(minX + width * 0.75f, minY + height * 0.25f, "comm_relay");
+		api.addObjective(minX + width * 0.5f, minY + height * 0.75f, "sensor_array");
+		
+		api.addAsteroidField(0, 0, (float) Math.random() * 360f, width,
+								20f, 70f, 100);
+								
+		api.addPlanet(0, 0, 50f, StarTypes.RED_GIANT, 250f, true);
+		api.setBackgroundSpriteName("graphics/backgrounds/background4.jpg");
 	}
 
 }
