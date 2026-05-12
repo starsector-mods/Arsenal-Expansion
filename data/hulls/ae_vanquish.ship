@@ -55,6 +55,9 @@
     194,
     36
   ],
+  "builtInMods": [
+    "ballistic_rangefinder"
+  ],
   "builtInWings": [
     "borer_ui_wing",
     "borer_ui_wing"
