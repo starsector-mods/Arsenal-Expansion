@@ -15,7 +15,6 @@ import com.fs.starfarer.api.impl.campaign.intel.bar.events.BarEventManager;
 import com.thoughtworks.xstream.XStream;
 import data.scripts.ai.WillowAi;
 import data.scripts.campaign.abilities.OmicronCallAbility;
-import data.scripts.campaign.intel.bar.events.PromiseBarEventCreator;
 import data.scripts.plugins.AECampaignPluginImpl;
 import data.scripts.world.AEGen;
 import org.apache.log4j.Level;
@@ -32,7 +31,6 @@ public class AEmodplugin extends BaseModPlugin {
 
     private static final String AE_SETTINGS = "ae_settings.ini";
     public static boolean WATCHER;
-    public static boolean PROMISE_ENABLED;
 
     public static final String willow_ID = "willow_pdm";
 
@@ -57,7 +55,6 @@ public class AEmodplugin extends BaseModPlugin {
 
     // are AE's custom events being tracked? If not, add them
     public void syncAEScripts() {
-        addBarEvents();
     }
 
     // on loading, run the code above.
@@ -110,8 +107,6 @@ public class AEmodplugin extends BaseModPlugin {
 
     private static void loadAESettings() throws IOException, JSONException {
         JSONObject setting = Global.getSettings().loadJSON(AE_SETTINGS);
-        //PROMISE_ENABLED = setting.getBoolean("quest");
-        PROMISE_ENABLED = false;
     }
 
     private static void loadFronSecSettings() throws IOException, JSONException {
@@ -125,12 +120,7 @@ public class AEmodplugin extends BaseModPlugin {
         new AEGen().generate(getSector());
     }
 
-    protected void addBarEvents() {
-        BarEventManager bar = BarEventManager.getInstance();
-        if (!bar.hasEventCreator(PromiseBarEventCreator.class) && PROMISE_ENABLED) {
-            bar.addEventCreator(new PromiseBarEventCreator());
-        }
-    }
+
 
     // override missile AIs with new ones
     @Override
