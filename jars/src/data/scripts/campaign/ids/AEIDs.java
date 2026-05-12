@@ -11,6 +11,4 @@ public class AEIDs {
 	public static String OMICRON_POST = "ae_omicronpost";
 	public static String OMICRON_RANK = "ae_omicronrank";
 
-	public static final String IX_FACTION = "ae_ixbattlegroup";
-
 	}

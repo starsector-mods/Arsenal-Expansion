@@ -14,7 +14,6 @@
 	
 	"designTypeColors":{
 		"Relminth":[245,150,30,255],
-		"IX Battlegroup":[0,245,0,255],
 		#"Common":[170,222,255,255],
 		#"Low Tech":[245,150,30,255],
 		#"Midline":[200,200,200,255],
@@ -23,7 +22,6 @@
 	
 	"graphics":{
 		"intel":{
-			"ae_ix_raid":"graphics/icons/markets/ae_ix_activity.png",
 			"promise_officer":"graphics/portraits/portrait_league06.png",
 			"promise_stage1":"graphics/icons/markets/meteor_strike.png",
 			"promise_stage2":"graphics/icons/intel/promise_stage2.png",

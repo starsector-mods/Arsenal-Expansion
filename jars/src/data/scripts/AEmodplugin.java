@@ -31,7 +31,6 @@ import static com.fs.starfarer.api.Global.getSector;
 public class AEmodplugin extends BaseModPlugin {
 
     private static final String AE_SETTINGS = "ae_settings.ini";
-    public static boolean IX_OFF;
     public static boolean WATCHER;
     public static boolean PROMISE_ENABLED;
 
@@ -107,17 +106,10 @@ public class AEmodplugin extends BaseModPlugin {
     {
         initAE();
 
-        if (IX_OFF)
-        {
-            return;
-        }
-
-        initFrontier();
     }
 
     private static void loadAESettings() throws IOException, JSONException {
         JSONObject setting = Global.getSettings().loadJSON(AE_SETTINGS);
-        IX_OFF = setting.getBoolean("noEyrie");
         //PROMISE_ENABLED = setting.getBoolean("quest");
         PROMISE_ENABLED = false;
     }
@@ -125,10 +117,6 @@ public class AEmodplugin extends BaseModPlugin {
     private static void loadFronSecSettings() throws IOException, JSONException {
         JSONObject setting = Global.getSettings().loadJSON("fronsec_settings.ini");
         WATCHER = setting.getBoolean("enableWatcherBeyondTheWalls");
-    }
-
-    private static void initFrontier() {
-        new AEGen().ix(getSector());
     }
 
     // generate frontier secrets

@@ -17,10 +17,7 @@
 		
         "flourish_attack":5,
 		"flourish_cs":5,
-		"flourish_ix_cs":5,
-		"flourish_ix_attack":5,
 		
-		"wolf_ix_strike":10,
 		"fallback":{"combatSmall":1},
 	},
 	"combatSmall":{
@@ -39,13 +36,10 @@
 		
         "flourish_attack":5,
 		"flourish_cs":5,
-		"flourish_ix_cs":5,
-		"flourish_ix_attack":5,
 		
 		"clio_Escort":5,
 		"clio_Strike":5,
 		
-		"wolf_ix_strike":10,
 		"fallback":{"combatMedium":0.5},
 	},
 	"combatMedium":{
@@ -55,9 +49,6 @@
         "kindling_lancer":4,
 		"kindling_cs":4,
 		
-		"medusa_ix_attack":10,
-		"shrike_ix_attack":10,
-		
 		"keeper_cs":8,
 		"lustrare_attack":10,
 		"fallback":{"combatSmall":1},
@@ -65,8 +56,6 @@
 	"combatLarge":{
 	    "tremor_attack":5,
 		"tremor_assault":5,
-		
-		"aurora_ix_balanced":10,
 		
 		"cavalier_attack":10,
 		"fallback":{"combatMedium":1},
@@ -77,7 +66,6 @@
 		
 		"theseus_assault":10,
 		
-		"paragon_ix_elite":10,
 		"fallback":{"combatLarge":1},
 	},
 }

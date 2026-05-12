@@ -8,7 +8,6 @@ import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.campaign.SectorGeneratorPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import data.scripts.campaign.ids.AEIDs;
-import data.scripts.world.systems.AEEyrie;
 
 import java.util.List;
 
@@ -18,27 +17,6 @@ public class AEGen implements SectorGeneratorPlugin
     public void generate(SectorAPI sector)
     {
         initFactionRelationships(sector);
-    }
-
-    public void ix(SectorAPI sector)
-    {
-        new AEEyrie().generate(sector);
-
-        Global.getSector().getFaction(AEIDs.IX_FACTION).setShowInIntelTab(true);
-
-        FactionAPI pirates = sector.getFaction(Factions.PIRATES);
-        FactionAPI ix = sector.getFaction(AEIDs.IX_FACTION);
-        FactionAPI independent = sector.getFaction(Factions.INDEPENDENT);
-
-        // WE ARE THE DOMAIN AND WE HAVE DECREED YOUR END
-        List<FactionAPI> factionList = sector.getAllFactions();
-        factionList.remove(ix);
-        factionList.remove(independent);
-        factionList.remove(pirates);
-        for (FactionAPI faction : factionList) {
-            ix.setRelationship(faction.getId(), RepLevel.VENGEFUL);
-        }
-        ix.setRelationship("player", RepLevel.VENGEFUL);
     }
 
     public static void initFactionRelationships(SectorAPI sector) {
