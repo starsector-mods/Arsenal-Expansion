@@ -8,8 +8,6 @@ jars/src/data/shipsystems/scripts/EvasiveManeuverStats.java
 jars/src/data/shipsystems/scripts/DisruptorAmmoStats.java
 jars/src/data/shipsystems/scripts/AESympatheticSubsystemsScript.java
 jars/src/data/shipsystems/scripts/HunterTranceStats.java
-jars/src/data/shipsystems/scripts/AEVowTravelDriveStats.java
-jars/src/data/shipsystems/scripts/AnomalousShiftStats.java
 jars/src/data/shipsystems/scripts/AESympatheticSubsystemsStats.java
 jars/src/data/shipsystems/scripts/ai/AESympatheticSubsystemsAI.java
 jars/src/data/shipsystems/scripts/ai/AESwarmFlareLauncherAI.java
@@ -25,18 +23,11 @@ jars/src/data/hullmods/FluxGenerator.java
 jars/src/data/hullmods/IncreasedExplosion.java
 jars/src/data/hullmods/MicroFluxShunt.java
 jars/src/data/hullmods/NoVenting.java
-jars/src/data/hullmods/SierrasConcord.java
 jars/src/data/hullmods/AEAntiFighterTargeting.java
 jars/src/data/scripts/campaign/ids/AEIDs.java
-jars/src/data/scripts/campaign/abilities/OmicronEscortAssignmentAI.java
-jars/src/data/scripts/campaign/abilities/OmicronCallAbility.java
 jars/src/data/scripts/weapons/AEEdictOnHitEffect.java
-jars/src/data/scripts/plugins/AEOmicronFIDPluginImpl.java
-jars/src/data/scripts/plugins/OmicronMinionPlugin.java
 jars/src/data/scripts/plugins/AEProjectileTrailHandlerPlugin.java
 jars/src/data/scripts/plugins/AECampaignPluginImpl.java
-jars/src/data/scripts/plugins/PromiseStationPlugin.java
-jars/src/data/scripts/plugins/OmicronObjectPlugin.java
 jars/src/data/scripts/AEmodplugin.java
 jars/src/data/scripts/world/AEGen.java
 jars/src/data/scripts/ai/WillowAi.java

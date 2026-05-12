@@ -34,7 +34,6 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.addToFleet(FleetSide.PLAYER, "pigeon_d_attack", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "scrapper_attack", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "scrapper_d_junk", FleetMemberType.SHIP, false);
-		api.addToFleet(FleetSide.PLAYER, "vow_filled", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Strike", FleetMemberType.SHIP, false);
 		

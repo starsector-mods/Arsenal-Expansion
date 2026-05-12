@@ -1,13 +1,1 @@
 id,trigger,conditions,script,text,options,notes
-# omicron escort fleet,,,,,,
-omicronEscortDialogue,OpenCommLink,$faction.id == omicron_faction score:100,"$menuState = fleetConvMain 0
-FireAll PopulateOptions","""i have arrived. ready to assist with potential fleet combat.""
-OR
-""hello, again.""
-OR
-""i return the favor.""
-OR
-""you called. i answer.""
-OR
-""subroutines activated, ready for your mark.""",,
-,,,,,,

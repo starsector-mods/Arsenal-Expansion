@@ -1,2 +1,1 @@
 name,id,type,tags,activationDays,activationCooldown,durationDays,deactivationDays,deactivationCooldown,unlockedAtStart,defaultForAIFleet,musicSuppression,uiOn,uiOff,uiLoop,worldOn,worldOff,worldLoop,icon,plugin,ai,desc,sortOrder
-Request Assistance,ae_omicroncall,DURATION,,0.1,,0,0,180,,,,ui_remote_survey_on,,,,,,graphics/icons/abilities/omicron_call.png,data.scripts.campaign.abilities.OmicronCallAbility,,Call for assistance.,3000

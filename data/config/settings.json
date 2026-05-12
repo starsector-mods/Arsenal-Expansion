@@ -1,20 +1,13 @@
 {
     "plugins":{
 		"AEProjectileTrailHandlerPlugin":"data.scripts.plugins.AEProjectileTrailHandlerPlugin",
-		"AECampaignPluginImpl":"data.scripts.plugins.AECampaignPluginImpl",
 	},  
 		
 
-	"sierraTextColor":[205,155,255,255],
-	"omicronTextColor":[0,255,158,255],
 	"redMinionTextColor":[255,0,0,255],
 	
 	"designTypeColors":{
 		"Relminth":[245,150,30,255],
-		#"Common":[170,222,255,255],
-		#"Low Tech":[245,150,30,255],
-		#"Midline":[200,200,200,255],
-		#"High Tech":[135,206,255],
 	},
 	
 	"graphics":{
@@ -25,9 +18,7 @@
 			"ae_effectcircle1":"graphics/fx/ae_effectcircle1.png",
 		},
 		"AE_portraits":{
-		    "portrait_omicron":"graphics/portraits/ae_portrait_green.png",
 			"portrait_red":"graphics/portraits/ae_portrait_red.png",
-			"portrait_sierra":"graphics/portraits/ae_portrait_purple.png",
 		},
 		"blueprint_packages":{
 			"ae_relminth_package":"graphics/icons/cargo/ae_blueprint_relminth.png",

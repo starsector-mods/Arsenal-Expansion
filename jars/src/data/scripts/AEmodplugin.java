@@ -5,17 +5,10 @@ import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.PluginPick;
 import com.fs.starfarer.api.campaign.CampaignPlugin;
-import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.combat.WeaponAPI;
-import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.intel.bar.events.BarEventManager;
-import com.thoughtworks.xstream.XStream;
 import data.scripts.ai.WillowAi;
-import data.scripts.campaign.abilities.OmicronCallAbility;
-import data.scripts.plugins.AECampaignPluginImpl;
 import data.scripts.world.AEGen;
 import org.apache.log4j.Level;
 import org.dark.shaders.light.LightData;
@@ -30,7 +23,6 @@ import static com.fs.starfarer.api.Global.getSector;
 public class AEmodplugin extends BaseModPlugin {
 
     private static final String AE_SETTINGS = "ae_settings.ini";
-    public static boolean WATCHER;
 
     public static final String willow_ID = "willow_pdm";
 
@@ -53,74 +45,25 @@ public class AEmodplugin extends BaseModPlugin {
         isExerelin = foundExerelin;
     }
 
-    // are AE's custom events being tracked? If not, add them
-    public void syncAEScripts() {
-    }
-
     // on loading, run the code above.
     public void onGameLoad(boolean newGame) {
-        syncAEScripts();
-        boolean sotfEnabled = Global.getSettings().getModManager().isModEnabled("secretsofthefrontieralt");
-        if (sotfEnabled && WATCHER) {
-            Global.getSettings().getWeaponSpec("ae_edict").getAIHints().add(WeaponAPI.AIHints.SYSTEM);
-            if (!newGame) {
-                int numEdicts = Global.getSector().getPlayerFleet().getCargo().getNumWeapons("ae_edict");
-                Global.getSector().getPlayerFleet().getCargo().removeWeapons("ae_edict", numEdicts);
-                Global.getSector().getPlayerFleet().getCargo().addWeapons("fronsec_edict", numEdicts);
-
-                if (Global.getSector().getPlayerFaction().knowsWeapon("ae_edict")) {
-                    Global.getSector().getPlayerFaction().removeKnownWeapon("ae_edict");
-                    Global.getSector().getPlayerFaction().addKnownWeapon("fronsec_edict", false);
-                }
-
-                if (Global.getSector().getPlayerFleet().hasAbility("ae_omicroncall")) {
-                    Global.getSector().getPlayerFleet().removeAbility("ae_omicroncall");
-                    Global.getSector().getPlayerFleet().addAbility("fronsec_requestassistance");
-                }
-                for (FleetMemberAPI member : Global.getSector().getPlayerFleet().getMembersWithFightersCopy()) {
-                    for (String slot : member.getVariant().getNonBuiltInWeaponSlots()) {
-                        if (member.getVariant().getWeaponId(slot).equals("ae_edict")) {
-                            member.getVariant().addWeapon(slot, "fronsec_edict");
-                        }
-                    }
-                    if (member.getVariant().hasHullMod("ae_sierrasconcord")) {
-                        Global.getSector().getPlayerFleet().getFleetData().scuttle(member);
-                        Global.getSector().getPlayerStats().addStoryPoints(4);
-                        Global.getSector().getPlayerFleet().getCargo().getCredits().add(120000f);
-                    }
-                }
-                for (OfficerDataAPI officer : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
-                    if (officer.getPerson().getFaction().getId().equals("ae_sierra_faction")) {
-                        Global.getSector().getPlayerFleet().getFleetData().removeOfficer(officer.getPerson());
-                    }
-                }
-            }
-        }
     }
 
     // on new game, always initialise faction relationships. If the Eyrie is disabled, don't generate it
     public void onNewGame()
     {
         initAE();
-
     }
 
     private static void loadAESettings() throws IOException, JSONException {
         JSONObject setting = Global.getSettings().loadJSON(AE_SETTINGS);
     }
 
-    private static void loadFronSecSettings() throws IOException, JSONException {
-        JSONObject setting = Global.getSettings().loadJSON("fronsec_settings.ini");
-        WATCHER = setting.getBoolean("enableWatcherBeyondTheWalls");
-    }
-
-    // generate frontier secrets
+    // generate world content
     private static void initAE()
     {
         new AEGen().generate(getSector());
     }
-
-
 
     // override missile AIs with new ones
     @Override
@@ -131,12 +74,6 @@ public class AEmodplugin extends BaseModPlugin {
             default:
         }
         return null;
-    }
-
-    // I don't know what this is but it's important
-    public void configureXStream(XStream x) {
-        x.alias("OmicronCallAbility", OmicronCallAbility.class);
-        x.alias("AECampaignPluginImpl", AECampaignPluginImpl.class);
     }
 
     // load graphicslib stuff and the settings ini
@@ -151,13 +88,6 @@ public class AEmodplugin extends BaseModPlugin {
             loadAESettings();
         } catch (IOException | JSONException e) {
             Global.getLogger(AEmodplugin.class).log(Level.ERROR, "Failed to load ae_settings.ini" + e.getMessage());
-        }
-        if (Global.getSettings().getModManager().isModEnabled("secretsofthefrontieralt")) {
-            try {
-                loadFronSecSettings();
-            } catch (IOException | JSONException e) {
-                Global.getLogger(AEmodplugin.class).log(Level.INFO, "Failed to load fronsec_settings.ini" + e.getMessage());
-            }
         }
     }
 }

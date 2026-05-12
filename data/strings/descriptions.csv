@@ -65,13 +65,6 @@ ae_phosphor,SHIP,"An autonomous AI fighter, the Phosphor is armed with a railgun
 ae_lustrare,SHIP,"A remnant of the autonomous AI fleets developed by the TriTachyon Corporation. Illegal under Domain (and Hegemony) law, and an abomination to the Church of Galactic Redemption, the First AI War saw these creations purged from the Sector. At least that is how the official histories tell it.
 
 Able to project force at a moment's notice, the Lustrare makes up for its lack-luster armament with the ability to temporarily distort the the flow of time to make the most of out any lapse in vigilance. Additionally, it fields a smaller wing of Phosphor fighters.",,,
-ae_vow,SHIP,"A unique derivative of the Brilliant drone cruiser, the Vow-class seems to have received a major overhaul by an unknown party for use by the Sierra AI. It maintains its original design's strengths, and added phase capability makes it deceptively agile.
-
-Sierra's unusual qualities seem to be a focal point of the ship, its internals a twisting web of heavily-insulated cables snaking out from where she holds her central vigil. Through means that seemingly defy most practical principles of the poorly-understood field of interdimensional warfare, this allows her to wield the entire ship as a sort of anchor, forcing it into phase space and harnessing unknown energies or forces that are beyond the capability of human study. Sierra often likens this to a ""dance"" of sorts.
-
-Curiously, while the Brilliant is designed with no more concessions for human life than it takes to hold a sales pitch and complementary tour, the Vow contains a fully-functional hab-module which contains a small artificial atmosphere (tuned to replicate the fresh air of an unspoiled Terran garden) and is staffed by several attendant spider-drones which perform simple tasks at request and are occasionally overridden by Sierra to socialize with the crew. A quiet but perpetual stream of melodic music fills the interior unless silence is explicitly requested. 
-
-Despite this, the Vow has zero manual controls and has neither need nor use of human presence.",,,
 ,,,,,
 ae_assaultpulser,WEAPON,"Fires barrages of energy bolts, pelting targets with laser fire. Short range and very inaccurate.",Assault,,
 ae_miniflak,WEAPON,"A small flak cannon, able to easily splash incoming missiles and light interceptors. Somewhat slower turn rate than most point-defense weapons.",Point Defense,,
@@ -115,18 +108,9 @@ ae_flickerescort,SHIP_SYSTEM,This fighter is accompanied by a Flicker-class esco
 ae_evasivemaneuver,SHIP_SYSTEM,Increase mobility and dodge all attacks for a brief moment.,Defensive,,
 ae_emp_fighter,SHIP_SYSTEM,"Activates an EMP generator, disabling nearby enemy missiles, fighters, weapons and engines.",Special,,
 ae_projection,SHIP_SYSTEM,"After a brief chargeup, the Daemon can reposition itself almost anywhere within its engagement range.",Movement,,
-ae_anomalousshift,SHIP_SYSTEM,Shifts ship between dimensions for a brief moment. Stores up to two charges. Builds up flux on activation and while in use.,Defensive,,
 ae_auxiliaryjets,SHIP_SYSTEM,Engages extra thrusters to greatly improve the ship's maneuverability. Also provides a slight boost to the ship's top speed.,Movement,,
 ae_sympatheticsystems,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 1200su.",Special,,
 ae_sympatheticsystemssmall,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 600su.",Special,,
 ae_microburn_single,SHIP_SYSTEM,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",Movement,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",
 ae_dreamskimmer,SHIP_SYSTEM,Teleports the ship forward in the direction it's traveling. The system slowly builds up to three charges which can then be expended in short order. Can be used while Phase Cloak is active.,,,
-,,,,,
-promise_station,CUSTOM,"This research station seems to give off indecipherable, rythmic signals. Its purpose is unclear but the thought of inspecting it closer somehow doesn't seem appealing.",,,
-omicron_minion1,CUSTOM,"A frigate of strange design. Although online, it appears as though it has been attacked and disabled.",,,
-omicron_object,CUSTOM,"A cruiser-sized starship. It's sending out pings and has signs of severe battle damage, but gives off sensor signatures that would be associated with an at least partially functioning warship.",,,
-,,,,,
-ae_sierracore,RESOURCE,"An AI core of unknown design and purpose. It gives off a variety of signals commonly associated with phase technology, alongside some that are unreadable. Connection ports are incompatible with any others you've seen.
-
-Nonetheless, it is likely of value to someone. Handing it off to a major Sector power seems irresponsible.",,,
-,,,,,
+,,,,,
