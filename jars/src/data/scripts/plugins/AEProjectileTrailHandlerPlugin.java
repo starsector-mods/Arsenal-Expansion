@@ -9,6 +9,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import org.lwjgl.util.vector.Vector2f;
 
+import org.magiclib.plugins.MagicTrailPlugin;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
@@ -150,7 +151,7 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
             //            TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), TRAIL_BLEND_SRC.get(specID),
             //            TRAIL_BLEND_DEST.get(specID), TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID));
 
-            MagicTrailPlugin.AddTrailMemberAdvanced(proj, projectileTrailIDs.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
+            MagicTrailPlugin.addTrailMemberAdvanced(proj, projectileTrailIDs.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
             0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
                         TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), TRAIL_BLEND_SRC.get(specID),
                         TRAIL_BLEND_DEST.get(specID), TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null);
@@ -160,7 +161,7 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
                 if (projectileTrailIDs2.get(proj) == null) {
                     projectileTrailIDs2.put(proj, MagicTrailPlugin.getUniqueID());
                 }
-                MagicTrailPlugin.AddTrailMemberAdvanced(proj, projectileTrailIDs2.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
+                MagicTrailPlugin.addTrailMemberAdvanced(proj, projectileTrailIDs2.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
                         0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
                         TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), TRAIL_BLEND_SRC.get(specID),
                         TRAIL_BLEND_DEST.get(specID), TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null);

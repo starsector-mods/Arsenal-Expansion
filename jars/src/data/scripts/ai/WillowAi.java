@@ -139,8 +139,8 @@ public class WillowAi
 
 
     WeaponAPI weapon = missile.getWeapon();
-    Map<Integer, MissileAPI> PRIORITYLIST = new HashMap();
-    Map<Integer, MissileAPI> OTHERSLIST = new HashMap();
+    Map<Integer, MissileAPI> PRIORITYLIST = new HashMap<>();
+    Map<Integer, MissileAPI> OTHERSLIST = new HashMap<>();
     int i = 1;int u = 1;
     List<MissileAPI> potentialTargets = AIUtils.getNearbyEnemyMissiles(missile, 500.0F);
     

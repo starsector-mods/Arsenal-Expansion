@@ -1,11 +1,11 @@
 {
     "id": "raccoonarms",
     "name": "Arsenal Expansion",
-    "author": "Inventor Raccoon",
-    "version": "1.5.5",
+    "author": "Inventor Raccoon & the volkflower",
+    "version": "1.5.7",
     "description": "A collection of ships and fighter wings added to the Sector.",
-    "gameVersion": "0.95.1a-RC6",
-	"dependencies": [
+    "gameVersion": "0.98a-RC8",
+    "dependencies": [
         {
             "id": "lw_lazylib",
             "name": "LazyLib",
@@ -15,6 +15,8 @@
             "name": "MagicLib",
         }
     ],
-    "jars":["jars/raccoonarms.jar"],
-    "modPlugin":"data.scripts.AEmodplugin"
+    "jars": [
+        "jars/raccoonarms.jar"
+    ],
+    "modPlugin": "data.scripts.AEmodplugin"
 }

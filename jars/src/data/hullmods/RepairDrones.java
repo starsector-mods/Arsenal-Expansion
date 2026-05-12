@@ -11,7 +11,7 @@ import java.util.Map;
 public class RepairDrones extends BaseHullMod
 {
   public static final double MAX_REPAIR = 0.4D;
-  private static Map mag = new HashMap();
+  private static Map<HullSize, Float> mag = new HashMap<>();
 
   public RepairDrones() {}
 

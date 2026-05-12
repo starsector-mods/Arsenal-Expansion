@@ -33,7 +33,7 @@ add_to_classpath "$MODS_DIR/LunaLib/jars/LunaLib.jar"
 
 find jars/src -name "*.java" > sources.txt
 mkdir -p bin
-javac -Xlint:-options --release 17 -sourcepath "" -implicit:none -cp "$CLASSPATH" -d bin @sources.txt
+javac -Xlint:-options -Xlint:deprecation -Xlint:unchecked --release 17 -sourcepath "" -implicit:none -cp "$CLASSPATH" -d bin @sources.txt
 
 cd bin
 jar cf ../jars/raccoonarms.jar .

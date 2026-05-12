@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class MicroFluxShunt extends BaseHullMod
 {
-  private static Map mag = new HashMap();
+  private static Map<HullSize, Float> mag = new HashMap<>();
   
   static { mag.put(HullSize.FRIGATE, Float.valueOf(15.0F));
     mag.put(HullSize.DESTROYER, Float.valueOf(12.0F));

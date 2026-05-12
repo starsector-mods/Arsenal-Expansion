@@ -1,3 +1,9 @@
+Version 1.5.6 (May 12 2026)
+- Updated to 0.98a-RC8
+- Removed all IX Battlegroup content (ships, variants, system, and faction)
+- Removed the "Promise" quest and associated scripts entirely
+- Recompiled JAR using Java 17 build script
+
 Version 1.5.5 (June 5 2022)
 - Increased version number to 0.95.1a
 - Added Nexerelin compatibility to the Ninth Battlegroup. They should now do things and can be chosen as a playable faction

@@ -59,7 +59,7 @@ public class AIOverrideStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
   }
   
   private List<ShipAPI> getFighters(ShipAPI carrier) {
-    List<ShipAPI> result = new java.util.ArrayList();
+    List<ShipAPI> result = new java.util.ArrayList<>();
 
     for (ShipAPI ship : Global.getCombatEngine().getShips()) {
       if ((ship.isFighter()) && 
