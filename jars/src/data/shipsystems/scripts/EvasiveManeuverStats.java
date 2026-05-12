@@ -31,17 +31,6 @@ public class EvasiveManeuverStats extends com.fs.starfarer.api.impl.combat.BaseS
   
   public static float getMaxTimeMult(MutableShipStatsAPI stats) { return 1.0F + 0.0F * stats.getDynamic().getValue("phase_time_mult"); }
   
-  public void apply1(MutableShipStatsAPI stats, String id, State state, float effectLevel)
-  {
-    stats.getMaxSpeed().modifyFlat(id, 50.0F);
-    stats.getAcceleration().modifyPercent(id, 200.0F * effectLevel);
-    stats.getDeceleration().modifyPercent(id, 200.0F * effectLevel);
-    stats.getTurnAcceleration().modifyFlat(id, 30.0F * effectLevel);
-    stats.getTurnAcceleration().modifyPercent(id, 200.0F * effectLevel);
-    stats.getMaxTurnRate().modifyFlat(id, 15.0F);
-    stats.getMaxTurnRate().modifyPercent(id, 100.0F);
-  }
-  
   protected void maintainStatus(ShipAPI playerShip, State state, float effectLevel) {
     float level = effectLevel;
     float f = 0.0F;

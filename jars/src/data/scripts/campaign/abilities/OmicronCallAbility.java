@@ -122,10 +122,10 @@ public class OmicronCallAbility extends BaseDurationAbility {
 			@Override
 			public void doAction() {
 				CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+				if (player == null) return;
 				// get the player's fleet points - this is later used so that Omicron's fleet spawns with fleet points
 				// that are the same as the player
 				float points = player.getFleetPoints();
-				if (player == null) return;
 				if (points < 10) {
 					points = 10;
 				}

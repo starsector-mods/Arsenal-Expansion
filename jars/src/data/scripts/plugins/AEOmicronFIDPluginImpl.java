@@ -20,16 +20,23 @@ import java.util.Set;
 
 public class AEOmicronFIDPluginImpl extends FleetInteractionDialogPluginImpl {
 
-    private static final Set<FactionAPI> omicronFriendlyFactions = new HashSet<>(3);
-    private static final Set<FactionAPI> omicronNeverAttackFactions = new HashSet<>(3);
+    private static Set<FactionAPI> omicronFriendlyFactions = null;
+    private static Set<FactionAPI> omicronNeverAttackFactions = null;
 
-    static {
-        omicronFriendlyFactions.add(Global.getSector().getFaction(Factions.INDEPENDENT));
-        omicronNeverAttackFactions.add(Global.getSector().getFaction(Factions.PLAYER));
-        omicronNeverAttackFactions.add(Global.getSector().getFaction(AEIDs.OMICRON_FACTION));
+    private static void initFactions() {
+        if (omicronFriendlyFactions == null) {
+            omicronFriendlyFactions = new HashSet<>(3);
+            omicronFriendlyFactions.add(Global.getSector().getFaction(Factions.INDEPENDENT));
+        }
+        if (omicronNeverAttackFactions == null) {
+            omicronNeverAttackFactions = new HashSet<>(3);
+            omicronNeverAttackFactions.add(Global.getSector().getFaction(Factions.PLAYER));
+            omicronNeverAttackFactions.add(Global.getSector().getFaction(AEIDs.OMICRON_FACTION));
+        }
     }
 
     protected void pullInNearbyFleets() {
+        initFactions();
         BattleAPI b = context.getBattle();
         if (!ongoingBattle) {
             b.join(Global.getSector().getPlayerFleet());

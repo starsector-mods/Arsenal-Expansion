@@ -64,7 +64,7 @@ public class AESympatheticSubsystemsSmallScript extends BaseShipSystemScript {
 
             MagicRender.objectspace(
                     // this needs to be loaded in settings.json, and then you can just stick in the file path
-                    Global.getSettings().getSprite("graphics/fx/ae_effectcircle1.png"),
+                    Global.getSettings().getSprite("AE_fx", "ae_effectcircle1"),
                     // what the ring will be centered on. In this case, the ship using the system. what "ship" means
                     // was determined in the second part of this public void thingamajig.
                     ship,

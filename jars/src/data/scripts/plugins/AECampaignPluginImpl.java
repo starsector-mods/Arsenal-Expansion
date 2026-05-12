@@ -38,7 +38,6 @@ public class AECampaignPluginImpl extends BaseCampaignPlugin {
 				omicron = true;
 			}
 		}
-		omicron = true;
 		return omicron;
 	}
 	

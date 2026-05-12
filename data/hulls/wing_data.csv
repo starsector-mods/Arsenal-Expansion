@@ -1,4 +1,4 @@
-id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,Column,Column 2,Column 3,Column 4,Column 5,Column 6,Column 7,Column 8,Column 9,Column 10,Column 11,Column 12,number
+id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,,,,,,,,,,,,,number
 bombardier_wing,bombardier_support,"bomber3, bomber, high, rare_bp, tritachyon, persean, lions_guard, independent",1,,4,12,BOX,0,500,,2,SUPPORT,Fire Support,15,5000,,,,,,,,,,,,,
 mimic_wing,mimic_fighter,"fighter4, fighter, high, auto_fighter, rare_bp, tritachyon",3,,4,10,CLAW,4000,500,,1,FIGHTER,Decoy,15,8000,,,,,,,,,,,,,
 mantidae_interceptor_wing,mantidae_interceptor,"interceptor3, interceptor, high, rare_bp, independent, tritachyon, persean, sindrian_diktat, lions_guard",3,,5,12,CLAW,4000,200,600,3,INTERCEPTOR,Interceptor,12,7000,,,,,,,,,,,,,
