@@ -1,0 +1,38 @@
+{
+  "bounds": [
+    -13,
+    -0,
+    0,
+    28.5,
+    13,
+    -0,
+    0,
+    -28.5
+  ],
+  "builtInMods": [
+	"advancedshieldemitter",
+	"vastbulk",
+	"ae_microfluxshunt",
+	"ae_noventing"
+  ],
+  "center": [
+    31.5,
+    32
+  ],
+  "collisionRadius": 58,
+  "engineSlots": [],
+  "height": 64,
+  "hullId": "ae_flourish_undershield",
+  "hullName": "Undershield",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 58,
+  "spriteName": "graphics/ships/nothing.png",
+  "style": "AE_FLOURISHSHIELD",
+  "viewOffset": 0,
+  "weaponSlots": [],
+  "width": 64
+}

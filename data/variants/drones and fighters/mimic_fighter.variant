@@ -1,0 +1,25 @@
+{
+	"displayName":"Decoy Fighter",
+	"hullId":"ae_mimic",
+	"variantId":"mimic_fighter",
+	"fluxVents":0,
+	"fluxCapacitors":0,
+	"hullMods":["no_weapon_flux","turretgyros"],
+	"weaponGroups":[
+		{"mode":"ALTERNATING",
+		 "weapons":{
+		 			#"WS 001":"pdlaser",
+		 			#"WS 002":"pdlaser",
+		 			#"WS 001":"amblaster",
+		 			#"WS 001":"ionpulser",
+		 			"WS 001":"irpulse",
+		 		   },
+		},
+		{"mode":"LINKED",
+		 "weapons":{
+		 			"WS 002":"pdlaser",
+		 			#"WS 002":"pdburst",
+		 		   },
+		},		
+	],
+}

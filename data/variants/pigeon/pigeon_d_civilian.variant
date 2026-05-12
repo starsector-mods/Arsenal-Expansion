@@ -1,0 +1,28 @@
+{
+  "displayName": "Civilian",
+  "fluxCapacitors": 8,
+  "fluxVents": 7,
+  "hullId": "pigeon_d",
+  "hullMods": [],
+  "quality": 0,
+  "variantId": "pigeon_d_civilian",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "heatseeker",
+        "WS 002": "heatseeker",
+        "WS 005": "lightag"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 003": "lightdualmg",
+        "WS 004": "lightdualmg"
+      }
+    }
+  ]
+}

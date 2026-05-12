@@ -1,0 +1,152 @@
+{
+  "bounds": [
+    19.5,
+    -28,
+    -33.5,
+    -25,
+    -33.5,
+    25,
+    19.5,
+    28,
+    39.5,
+    -0
+  ],
+  "builtInWings": [],
+  "center": [
+    29,
+    34.5
+  ],
+  "collisionRadius": 60,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 8,
+      "length": 25,
+      "location": [
+        -33,
+        -20.5
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 8,
+      "length": 25,
+      "location": [
+        -33,
+        20.5
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -33,
+        -0
+      ],
+      "style": "MIDLINE",
+      "width": 10
+    },
+    {
+      "angle": 135,
+      "contrailSize": 128,
+      "length": 15,
+      "location": [
+        -1,
+        25.5
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    },
+    {
+      "angle": -135,
+      "contrailSize": 128,
+      "length": 15,
+      "location": [
+        -1,
+        -25.5
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    }
+  ],
+  "height": 75,
+  "hullId": "ae_pigeon",
+  "hullName": "Pigeon",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 60,
+  "spriteName": "graphics/ships/ae_pigeon.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 001",
+      "locations": [
+        15.5,
+        -22
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": -0,
+      "arc": 10,
+      "id": "WS 002",
+      "locations": [
+        15.5,
+        22
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 0,
+      "arc": 160,
+      "id": "WS 003",
+      "locations": [
+        -5,
+        -16
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -0,
+      "arc": 160,
+      "id": "WS 004",
+      "locations": [
+        -5,
+        16
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 005",
+      "locations": [
+        -17,
+        0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 58
+}

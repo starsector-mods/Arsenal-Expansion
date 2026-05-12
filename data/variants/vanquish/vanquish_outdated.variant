@@ -1,0 +1,73 @@
+{
+  "displayName": "Outdated",
+  "fluxCapacitors": 43,
+  "fluxVents": 50,
+  "goalVariant": true,
+  "hullId": "ae_vanquish",
+  "hullMods": [
+    "dedicated_targeting_core",
+    "auxiliarythrusters",
+	"turretgyros"
+  ],
+  "permaMods": [],
+  "quality": 0.5,
+  "variantId": "vanquish_outdated",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 001": "mark9",
+        "WS 002": "hellbore"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 003": "annihilatorpod",
+        "WS 011": "swarmer"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "shredder",
+        "WS 008": "heavyac",
+        "WS 014": "lightdualac",
+        "WS 016": "lightag",
+        "WS 018": "lightdualac"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 005": "shredder",
+        "WS 009": "heavyac",
+        "WS 015": "lightdualac",
+        "WS 017": "lightag",
+        "WS 019": "lightdualac"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 006": "flak",
+        "WS 007": "flak",
+        "WS 010": "flak",
+        "WS 012": "ae_miniflak",
+        "WS 013": "ae_miniflak",
+        "WS 020": "vulcan",
+        "WS 021": "vulcan",
+        "WS 022": "vulcan",
+        "WS 023": "vulcan",
+        "WS 024": "lightmg",
+        "WS 025": "lightmg"
+      }
+    }
+  ],
+  "wings": ["mining_drone_wing"]
+}

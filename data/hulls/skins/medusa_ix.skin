@@ -1,0 +1,15 @@
+{
+	"baseHullId":"medusa",
+	"skinHullId":"medusa_ix",
+	"hullName":"Medusa (IX)",
+	"descriptionId":"medusa",
+	"coversColor":[120,130,120,255],
+	"descriptionPrefix":"A survivor of a 9th Domain Battlegroup task force stranded in the Persean Sector. It is a prime specimen of their 'lightning strike' doctrine, particularly exhibited by a series of radical subsystem modifications performed using pre-Collapse industrial technology.",
+	"fleetPoints":12,
+	"ordnancePoints":100,
+	"baseValueMult":1.5,
+	"spriteName":"graphics/ships/ix/medusa_ix.png",
+	"tags":["rare_bp", "ixbattlegroup"],
+	"tech":"IX Battlegroup",
+	"builtInMods":["ae_ninth"],
+}

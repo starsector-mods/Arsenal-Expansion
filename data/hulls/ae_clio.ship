@@ -1,0 +1,167 @@
+{
+  "bounds": [
+    -25,
+    -31,
+    4,
+    -33.5,
+    34.5,
+    -4.5,
+    34.5,
+    4.5,
+    34.5,
+    4.5,
+    4,
+    33.5,
+    -25,
+    31,
+    -37,
+    -0
+  ],
+  "builtInMods": [
+    "hardened_subsystems"
+  ],
+  "builtInWings": ["clio_escort"],
+  "center": [
+    41,
+    38.5
+  ],
+  "collisionRadius": 56,
+  "engineSlots": [
+    {
+      "angle": 172,
+      "contrailSize": 6,
+      "length": 26,
+      "location": [
+        -36.5,
+        10.5
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    },
+    {
+      "angle": -172,
+      "contrailSize": 6,
+      "length": 26,
+      "location": [
+        -36.5,
+        -10.5
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    },
+    {
+      "angle": 170,
+      "contrailSize": 7,
+      "length": 25,
+      "location": [
+        -34,
+        16.5
+      ],
+      "style": "HIGH_TECH",
+      "width": 7
+    },
+    {
+      "angle": -170,
+      "contrailSize": 7,
+      "length": 25,
+      "location": [
+        -34,
+        -16.5
+      ],
+      "style": "HIGH_TECH",
+      "width": 7
+    },
+    {
+      "angle": 180,
+      "contrailSize": 12,
+      "length": 35,
+      "location": [
+        -36.5,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    }
+  ],
+  "height": 77,
+  "hullId": "ae_clio",
+  "hullName": "Clio",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 56,
+  "spriteName": "graphics/ships/ae_clio.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 20,
+      "arc": 120,
+      "id": "WS 001",
+      "locations": [
+        20.5,
+        9
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -20,
+      "arc": 120,
+      "id": "WS 002",
+      "locations": [
+        20.5,
+        -9
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 70,
+      "arc": 135,
+      "id": "WS 003",
+      "locations": [
+        -0.5,
+        26
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "SYNERGY"
+    },
+    {
+      "angle": -70,
+      "arc": 135,
+      "id": "WS 004",
+      "locations": [
+        -0.5,
+        -26
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "SYNERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 1",
+      "locations": [
+        8,
+        17,
+        12,
+        20.5,
+        8.5,
+        -17,
+        11.5,
+        -20.5
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    }
+  ],
+  "width": 82
+}

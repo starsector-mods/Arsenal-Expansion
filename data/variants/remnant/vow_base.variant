@@ -1,0 +1,48 @@
+{
+  "displayName": "Sierra's",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "ae_vow",
+  "hullMods": [],
+  "permaMods": ["glitched_sensors", "comp_structure"],
+  "quality": 0,
+  "variantId": "vow_base",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 000": "ae_edict"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "typhoon"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 005": "ionpulser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 002": "pdburst"
+      }
+    }
+  ],
+  "wings": [
+  ]
+}

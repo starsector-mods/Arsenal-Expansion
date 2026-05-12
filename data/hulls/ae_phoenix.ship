@@ -1,0 +1,115 @@
+{
+  "bounds": [
+    -8,
+    -17,
+    -12.5,
+    0,
+    -8,
+    16,
+    15.5,
+    0
+  ],
+  "builtInWings": [],
+  "center": [
+    18.5,
+    16.5
+  ],
+  "collisionRadius": 22,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 7,
+      "length": 15,
+      "location": [
+        -13.5,
+        5.5
+      ],
+      "style": "MIDLINE",
+      "width": 7
+    },
+    {
+      "angle": -180,
+      "contrailSize": 7,
+      "length": 15,
+      "location": [
+        -13.5,
+        -5.5
+      ],
+      "style": "MIDLINE",
+      "width": 7
+    },
+    {
+      "angle": 150,
+      "contrailSize": 5,
+      "length": 10,
+      "location": [
+        -10.5,
+        12.5
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    },
+    {
+      "angle": -150,
+      "contrailSize": 5,
+      "length": 10,
+      "location": [
+        -10.5,
+        -12.5
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    }
+  ],
+  "height": 33,
+  "hullId": "ae_phoenix",
+  "hullName": "Phoenix",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 22,
+  "spriteName": "graphics/ships/ae_phoenix.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 001",
+      "locations": [
+        10.5,
+        5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -0,
+      "arc": 10,
+      "id": "WS 002",
+      "locations": [
+        10.5,
+        -5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 003",
+      "locations": [
+        2.5,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "MISSILE"
+    }
+  ],
+  "width": 38
+}

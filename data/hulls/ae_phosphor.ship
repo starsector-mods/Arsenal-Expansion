@@ -1,0 +1,96 @@
+{
+  "bounds": [
+    12,
+    -2,
+    -4.5,
+    -13,
+    -14,
+    -8.5,
+    -14,
+    8.5,
+    -4.5,
+    13,
+    12,
+    2
+  ],
+  "builtInWings": [],
+  "center": [
+    14,
+    15
+  ],
+  "collisionRadius": 20.5,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 5,
+      "length": 17,
+      "location": [
+        -10,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 5
+    },
+    {
+      "angle": 175,
+      "contrailSize": 4,
+      "length": 11,
+      "location": [
+        -14,
+        7
+      ],
+      "style": "HIGH_TECH",
+      "width": 4
+    },
+    {
+      "angle": -175,
+      "contrailSize": 4,
+      "length": 11,
+      "location": [
+        -14,
+        -7
+      ],
+      "style": "HIGH_TECH",
+      "width": 4
+    }
+  ],
+  "height": 30,
+  "hullId": "ae_phosphor",
+  "hullName": "Phosphor",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 20.5,
+  "spriteName": "graphics/ships/remnant_phosphor.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 001",
+      "locations": [
+        2,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 002",
+      "locations": [
+        -3.5,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    }
+  ],
+  "width": 28
+}

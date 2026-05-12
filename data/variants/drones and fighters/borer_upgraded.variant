@@ -1,0 +1,18 @@
+{
+	"displayName":"Auxiliary Drone",
+	"hullId":"ae_borer_upgraded",
+	"variantId":"borer_upgraded",
+	"fluxVents":0,
+	"fluxCapacitors":0,
+	"hullMods":[], # array of strings
+	
+	# mode is either LINKED or ALTERNATING
+	# slot ids (WS ***) must match what's in the .ship file
+	"weaponGroups":[
+		{"mode":"LINKED",
+		 "weapons":{
+		 			"WS 001":"mininglaser",
+		 		   },
+		},
+	],
+}

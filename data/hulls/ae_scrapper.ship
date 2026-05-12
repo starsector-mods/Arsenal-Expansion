@@ -1,0 +1,168 @@
+{
+  "bounds": [
+    21.5,
+    37,
+    -26.5,
+    36.5,
+    -44,
+    29,
+    -42.5,
+    -38.5,
+    22.5,
+    -27
+  ],
+  "builtInWeapons": {
+    "WS 005": "ae_miniflak"
+  },
+  "builtInWings": [],
+  "center": [
+    41,
+    46
+  ],
+  "collisionRadius": 61,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 10,
+      "length": 25,
+      "location": [
+        -44,
+        18
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -45,
+        12
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -45,
+        -12
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 10,
+      "length": 25,
+      "location": [
+        -44,
+        -18
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    }
+  ],
+  "height": 90,
+  "hullId": "ae_scrapper",
+  "hullName": "Scrapper",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 61,
+  "spriteName": "graphics/ships/ae_scrapper.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 001",
+      "locations": [
+        36,
+        0
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 210,
+      "id": "WS 003",
+      "locations": [
+        17,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 25,
+      "arc": 160,
+      "id": "WS 002",
+      "locations": [
+        -12,
+        11
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -25,
+      "arc": 210,
+      "id": "WS 004",
+      "locations": [
+        13,
+        -26
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -25,
+      "arc": 300,
+      "id": "WS 005",
+      "locations": [
+        -12,
+        -11
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BUILT_IN"
+    },
+    {
+      "angle": 25,
+      "arc": 210,
+      "id": "WS 006",
+      "locations": [
+        13,
+        26
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 0,
+      "id": "WS 007",
+      "locations": [
+        -3,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    }
+  ],
+  "width": 82
+}

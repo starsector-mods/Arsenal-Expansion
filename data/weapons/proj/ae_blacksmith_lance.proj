@@ -1,0 +1,19 @@
+{
+	"id":"ae_blacksmith_lance",
+	"specClass":"projectile",
+    "spawnType":"BALLISTIC",	
+	"collisionClass":"PROJECTILE_FIGHTER",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":40.0,
+	"hitGlowRadius":80,
+	"width":20.0,
+	"fadeTime":0.2,
+	"fringeColor":[200,105,50,255],
+	"coreColor":[255,255,255,255],
+	"glowColor":[255,120,50,120],
+	"glowRadius":30,
+	"textureScrollSpeed":64.0,
+	"pixelsPerTexel":5.0,
+	"explosionColor":[255,135,50,195],  # purely visual, will get a white additively blended core on top of this color
+	"explosionRadius":75, # purely visual			
+}

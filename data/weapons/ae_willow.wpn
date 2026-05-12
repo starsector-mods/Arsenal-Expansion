@@ -1,0 +1,63 @@
+{
+  "animationType": "SMOKE",
+  "barrelMode": "ALTERNATING",
+  "displayArcRadius": 500,
+  "fireSoundTwo": "swarmer_fire",
+  "hardpointAngleOffsets": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "hardpointOffsets": [
+    15,
+    -4,
+    15,
+    -2,
+    15,
+    2,
+    15,
+    4
+  ],
+  "hardpointSprite": "graphics/weapons/swarmer_srm_launcher_hardpoint_base.png",
+  "id": "ae_willow",
+  "projectileSpecId": "ae_willow_pdm",
+  "size": "SMALL",
+  "smokeSpec": {
+    "blowbackDuration": 1.1,
+    "blowbackLength": 20,
+    "blowbackParticleCount": 4,
+    "blowbackSpread": 10,
+    "cloudDuration": 0.9,
+    "cloudParticleCount": 3,
+    "cloudRadius": 8,
+    "particleColor": [
+      170,
+      160,
+      150,
+      130
+    ],
+    "particleSizeMin": 10,
+    "particleSizeRange": 16
+  },
+  "specClass": "projectile",
+  "textureType": ROUGH,
+  "turretAngleOffsets": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "turretOffsets": [
+    10,
+    -4,
+    10,
+    -2,
+    10,
+    2,
+    10,
+    4
+  ],
+  "turretSprite": "graphics/weapons/swarmer_srm_launcher_turret_base.png",
+  "type": "MISSILE"
+}

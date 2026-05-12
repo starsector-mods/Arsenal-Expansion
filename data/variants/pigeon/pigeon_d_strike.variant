@@ -1,0 +1,33 @@
+{
+  "displayName": "Strike",
+  "fluxCapacitors": 9,
+  "fluxVents": 8,
+  "hullId": "pigeon_d",
+  "hullMods": [],
+  "quality": 0,
+  "variantId": "pigeon_d_strike",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 003": "lightag",
+        "WS 004": "lightag",
+        "WS 005": "lightdualac"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "annihilator",
+        "WS 002": "annihilator"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {}
+    }
+  ]
+}

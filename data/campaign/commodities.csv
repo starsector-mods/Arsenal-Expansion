@@ -1,0 +1,2 @@
+name,id,demand class,base price,export value,price variability,utility,decay,origin,tags,stack size,cargo space,icon,sound id,sound id drop,order,economyTier,econUnit,iconWidthMult,plugin,desc
+Sierra Core,ae_sierracore,survey_data,,,,1,,,nonecon,1000,1,graphics/icons/cargo/ai_core_sierra.png,ui_chip_pickup,ui_alpha_core_drop,41,,,1,,

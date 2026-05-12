@@ -1,0 +1,40 @@
+{
+	"id":"ae_pulse_rocket",
+	"specClass":"missile",
+	"missileType":"ROCKET",
+	"onHitEffect":"com.fs.starfarer.api.impl.combat.IonCannonOnHitEffect",
+	"sprite":"graphics/missiles/bomblet0.png",
+	"size":[6,6],	
+	"center":[3,3],
+	"collisionRadius":12,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[120,120,255,235],  # purely visual, will get a white additively blended core on top of this color
+	"explosionRadius":85, # purely visual
+	"flameoutTime":0.1, # total time from flameout to full fadeout
+	"noEngineGlowTime":0, # time spent without the engine glow being rendered
+	"fadeTime":0.1, # fadeout duration	
+	"explosionSpec":{"duration":0.1f, # not visual
+					 "radius":50,
+					 "coreRadius":15, # full damage within core radius
+					 "collisionClass":HITS_SHIPS_AND_ASTEROIDS,
+					 "collisionClassByFighter":HITS_SHIPS_AND_ASTEROIDS,
+					 "particleSizeMin":5.0,
+					 "particleSizeRange":3.0,
+					 "particleDuration":1,
+					 "particleCount":20,
+					 "particleColor":[155,155,255,255]},
+	"engineSpec":{"turnAcc":2,
+				  "turnRate":2,
+				  "acc":1000,
+				  "dec":10},
+	"engineSlots":[
+					{"id":"ES1",
+					"loc":[0, 0],
+				    "style":"HIGH_TECH",
+				    "width":10.0,
+				    "length":18.0,
+				    "angle":360.0},
+				   ]
+}
+
+			

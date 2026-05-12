@@ -1,0 +1,82 @@
+{
+  "bounds": [
+    -15,
+    -10,
+    11.5,
+    -14,
+    11.5,
+    14,
+    -15,
+    10
+  ],
+  "builtInWings": [],
+  "center": [
+    15,
+    16
+  ],
+  "collisionRadius": 23,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 8,
+      "length": 20,
+      "location": [
+        -11.5,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    }
+  ],
+  "height": 30,
+  "hullId": "ae_daemon",
+  "hullName": "Daemon",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 23,
+  "spriteName": "graphics/ships/ae_daemon.png",
+  "style": "SABOTEUR",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 120,
+      "id": "WS 001",
+      "locations": [
+        4,
+        -7.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -0,
+      "arc": 120,
+      "id": "WS 002",
+      "locations": [
+        4,
+        7.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 003",
+      "locations": [
+        -2,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    }
+  ],
+  "width": 30
+}

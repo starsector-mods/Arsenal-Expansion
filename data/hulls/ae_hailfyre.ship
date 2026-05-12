@@ -1,0 +1,198 @@
+{
+  "bounds": [
+    48.5,
+    -12.5,
+    37,
+    -15,
+    24.5,
+    -38.5,
+    1.5,
+    -44,
+    -19.5,
+    -42,
+    -23.5,
+    -20,
+    -47,
+    -11,
+    -47,
+    11,
+    -23.5,
+    20,
+    -19.5,
+    42,
+    1.5,
+    44,
+    24.5,
+    38.5,
+    37,
+    15,
+    48.5,
+    12.5,
+    37,
+    -0
+  ],
+  "builtInMods": [
+    "ae_hailfyreautoloader"
+  ],
+  "builtInWings": [],
+  "center": [
+    46,
+    49
+  ],
+  "collisionRadius": 73,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -23.5,
+        23
+      ],
+      "style": "MIDLINE",
+      "width": 10
+    },
+    {
+      "angle": -180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -23.5,
+        -23
+      ],
+      "style": "MIDLINE",
+      "width": 10
+    },
+    {
+      "angle": 175,
+      "contrailSize": 8,
+      "length": 28,
+      "location": [
+        -20,
+        36
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": -175,
+      "contrailSize": 8,
+      "length": 28,
+      "location": [
+        -20,
+        -36
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 152,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -5.5,
+        44
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": -152,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -5.5,
+        -44
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    }
+  ],
+  "height": 98,
+  "hullId": "ae_hailfyre",
+  "hullName": "Hailfyre",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 73,
+  "spriteName": "graphics/ships/ae_hailfyre.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 001",
+      "locations": [
+        28.5,
+        -0
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 002",
+      "locations": [
+        19.5,
+        35.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": -0,
+      "arc": 5,
+      "id": "WS 003",
+      "locations": [
+        19.5,
+        -35.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 10,
+      "arc": 150,
+      "id": "WS 004",
+      "locations": [
+        11,
+        13
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -10,
+      "arc": 150,
+      "id": "WS 005",
+      "locations": [
+        11,
+        -13
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 180,
+      "arc": 210,
+      "id": "WS 006",
+      "locations": [
+        -33,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 92
+}

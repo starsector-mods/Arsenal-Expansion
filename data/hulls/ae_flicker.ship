@@ -1,0 +1,60 @@
+{
+  "bounds": [
+    6,
+    -7,
+    -8,
+    -8,
+    -8,
+    8,
+    6,
+    7,
+    10,
+    -0
+  ],
+  "builtInWings": [],
+  "center": [
+    9,
+    9
+  ],
+  "collisionRadius": 14,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 5,
+      "length": 12,
+      "location": [
+        -6,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 5
+    }
+  ],
+  "height": 20,
+  "hullId": "ae_flicker",
+  "hullName": "Flicker",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 14,
+  "spriteName": "graphics/ships/remnant_flicker.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 90,
+      "id": "WS 001",
+      "locations": [
+        1,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    }
+  ],
+  "width": 18
+}

@@ -1,0 +1,338 @@
+{
+  "bounds": [
+    83,
+    45,
+    49,
+    41,
+    39,
+    24,
+    9,
+    25,
+    7.5,
+    43,
+    -53,
+    50,
+    -91,
+    51,
+    -100,
+    42,
+    -100,
+    -42,
+    -91,
+    -51,
+    -53,
+    -50,
+    7.5,
+    -43,
+    9,
+    -25,
+    39,
+    -24,
+    49,
+    -41,
+    83,
+    -45,
+    97,
+    -36,
+    97,
+    36
+  ],
+  "builtInWings": [],
+  "center": [
+    52,
+    101
+  ],
+  "collisionRadius": 129,
+  "engineSlots": [
+    {
+      "angle": 170,
+      "contrailSize": 8,
+      "length": 22,
+      "location": [
+        -100,
+        39
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": -170,
+      "contrailSize": 8,
+      "length": 22,
+      "location": [
+        -100,
+        -39
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 175,
+      "contrailSize": 9,
+      "length": 25,
+      "location": [
+        -99,
+        30
+      ],
+      "style": "MIDLINE",
+      "width": 9
+    },
+    {
+      "angle": -175,
+      "contrailSize": 9,
+      "length": 25,
+      "location": [
+        -99,
+        -30
+      ],
+      "style": "MIDLINE",
+      "width": 9
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -97.5,
+        19
+      ],
+      "style": "MIDLINE",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -97.5,
+        -19
+      ],
+      "style": "MIDLINE",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 6,
+      "length": 24,
+      "location": [
+        -97,
+        9
+      ],
+      "style": "MIDLINE",
+      "width": 6
+    },
+    {
+      "angle": 180,
+      "contrailSize": 6,
+      "length": 24,
+      "location": [
+        -97,
+        -9
+      ],
+      "style": "MIDLINE",
+      "width": 6
+    },
+    {
+      "angle": 180,
+      "contrailSize": 12,
+      "length": 40,
+      "location": [
+        -98.5,
+        -0
+      ],
+      "style": "MIDLINE",
+      "width": 12
+    },
+    {
+      "angle": 135,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -69,
+        50
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    },
+    {
+      "angle": -135,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -69,
+        -50
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    },
+    {
+      "angle": 135,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -20,
+        44
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    },
+    {
+      "angle": -135,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -20,
+        -44
+      ],
+      "style": "MIDLINE",
+      "width": 5
+    }
+  ],
+  "height": 202,
+  "hullId": "ae_tremor",
+  "hullName": "Tremor",
+  "hullSize": "CRUISER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 129,
+  "spriteName": "graphics/ships/ae_tremor.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 001",
+      "locations": [
+        78,
+        -0
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 002",
+      "locations": [
+        89,
+        25
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": -0,
+      "arc": 10,
+      "id": "WS 003",
+      "locations": [
+        89,
+        -25
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 15,
+      "arc": 110,
+      "id": "WS 004",
+      "locations": [
+        -19.5,
+        21
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -15,
+      "arc": 110,
+      "id": "WS 005",
+      "locations": [
+        -19.5,
+        -21
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 150,
+      "id": "WS 006",
+      "locations": [
+        71,
+        27
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -0,
+      "arc": 150,
+      "id": "WS 007",
+      "locations": [
+        71,
+        -27
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 75,
+      "arc": 130,
+      "id": "WS 008",
+      "locations": [
+        3,
+        34
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -75,
+      "arc": 130,
+      "id": "WS 009",
+      "locations": [
+        3,
+        -34
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 80,
+      "arc": 160,
+      "id": "WS 010",
+      "locations": [
+        -57,
+        39
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -80,
+      "arc": 160,
+      "id": "WS 011",
+      "locations": [
+        -57,
+        -39
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    }
+  ],
+  "width": 104
+}

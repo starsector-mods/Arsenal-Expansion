@@ -1,0 +1,29 @@
+{
+  "displayName": "Multirole Bomber",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "ae_phoenix",
+  "hullMods": [],
+  "permaMods": [],
+  "quality": 0,
+  "variantId": "phoenix_bomber",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 003": "ae_blacksmith_phoenix"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "lightmg",
+        "WS 002": "lightmg"
+      }
+    }
+  ],
+  "wings": []
+}

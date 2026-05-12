@@ -1,0 +1,38 @@
+{
+  "bounds": [
+    19.5,
+    -11,
+    -24.5,
+    -11,
+    -24.5,
+    11,
+    19.5,
+    11
+  ],
+  "builtInMods": [
+    "ae_microfluxshunt",
+    "ae_noventing",
+    "ae_increasedexplosion"
+  ],
+  "builtInWings": [],
+  "center": [
+    12,
+    20.5
+  ],
+  "collisionRadius": 140.5,
+  "engineSlots": [],
+  "height": 41,
+  "hullId": "torment_reactor",
+  "hullName": "Flux Reactor",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    38,
+    -0
+  ],
+  "shieldRadius": 102.5,
+  "spriteName": "graphics/ships/torment_reactor.png",
+  "style": "SABOTEUR",
+  "viewOffset": 0,
+  "weaponSlots": [],
+  "width": 24
+}

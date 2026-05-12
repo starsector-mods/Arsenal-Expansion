@@ -1,0 +1,57 @@
+{
+  "displayName": "Attack",
+  "fluxCapacitors": 20,
+  "fluxVents": 26,
+  "goalVariant": true,
+  "hullId": "ae_tremor",
+  "hullMods": [
+    "dedicated_targeting_core",
+    "blast_doors"
+  ],
+  "permaMods": [],
+  "quality": 0.5,
+  "variantId": "tremor_attack",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "mark9"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 002": "railgun",
+        "WS 003": "railgun"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "pulselaser",
+        "WS 005": "pulselaser",
+        "WS 006": "lightag",
+        "WS 007": "lightag"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 008": "lightmg",
+        "WS 009": "lightmg",
+        "WS 010": "lightmg",
+        "WS 011": "lightmg"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {}
+    }
+  ],
+  "wings": []
+}

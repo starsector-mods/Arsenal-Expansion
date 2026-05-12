@@ -1,0 +1,109 @@
+{
+  "bounds": [
+    19.5,
+    -13,
+    5,
+    -18,
+    -22.5,
+    -11,
+    -22.5,
+    11,
+    5,
+    18,
+    19.5,
+    13
+  ],
+  "builtInWings": [],
+  "center": [
+    19,
+    23.5
+  ],
+  "collisionRadius": 28,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 8,
+      "length": 20,
+      "location": [
+        -22.5,
+        7.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    },
+    {
+      "angle": -180,
+      "contrailSize": 8,
+      "length": 20,
+      "location": [
+        -22.5,
+        -7.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    }
+  ],
+  "height": 45,
+  "hullId": "ae_pike",
+  "hullName": "Pike",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 28,
+  "spriteName": "graphics/ships/ae_pike.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 45,
+      "arc": 160,
+      "id": "WS 001",
+      "locations": [
+        5,
+        11.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -45,
+      "arc": 160,
+      "id": "WS 002",
+      "locations": [
+        5,
+        -11.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 110,
+      "arc": 0,
+      "id": "WS 003",
+      "locations": [
+        -2,
+        13.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -110,
+      "arc": 0,
+      "id": "WS 004",
+      "locations": [
+        -2,
+        -13.5
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "MISSILE"
+    }
+  ],
+  "width": 38
+}

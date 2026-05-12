@@ -1,0 +1,104 @@
+{
+  "bounds": [
+    19.5,
+    -7,
+    9.5,
+    -13,
+    -8.5,
+    -14,
+    -17.5,
+    -7,
+    -17.5,
+    7,
+    -8.5,
+    14,
+    9.5,
+    13,
+    19.5,
+    7,
+    12.5,
+    -0,
+    12.5,
+    0
+  ],
+  "builtInWings": [],
+  "center": [
+    15,
+    19.5
+  ],
+  "collisionRadius": 27,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 8,
+      "length": 20,
+      "location": [
+        -18.5,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": 170,
+      "contrailSize": 6,
+      "length": 15,
+      "location": [
+        -9.5,
+        12.5
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    },
+    {
+      "angle": -170,
+      "contrailSize": 6,
+      "length": 15,
+      "location": [
+        -9.5,
+        -13
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    }
+  ],
+  "height": 39,
+  "hullId": "ae_cackle",
+  "hullName": "Cackle",
+  "hullSize": "FIGHTER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 27,
+  "spriteName": "graphics/ships/ae_cackle.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 45,
+      "id": "WS 001",
+      "locations": [
+        3.5,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 0,
+      "id": "WS 002",
+      "locations": [
+        -1.5,
+        -0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    }
+  ],
+  "width": 30
+}

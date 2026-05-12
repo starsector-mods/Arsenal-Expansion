@@ -1,0 +1,261 @@
+{
+  "bounds": [
+    -54,
+    -0,
+    -45,
+    -46,
+    -22.5,
+    -59,
+    29,
+    -47,
+    51,
+    -30.5,
+    42,
+    -17,
+    42,
+    17,
+    51,
+    30.5,
+    29,
+    47,
+    -22,
+    59,
+    -45,
+    46
+  ],
+  "builtInMods": [
+    "automated"
+  ],
+  "builtInWings": ["phosphor_duo"],
+  "center": [
+    60,
+    55
+  ],
+  "collisionRadius": 80,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 30,
+      "location": [
+        -54,
+        -0
+      ],
+      "style": "HIGH_TECH",
+      "width": 10
+    },
+    {
+      "angle": 172.5,
+      "contrailSize": 20,
+      "length": 20,
+      "location": [
+        -51,
+        20
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": -172.5,
+      "contrailSize": 20,
+      "length": 20,
+      "location": [
+        -51,
+        -20
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": -175,
+      "contrailSize": 25,
+      "length": 25,
+      "location": [
+        -53,
+        -9
+      ],
+      "style": "HIGH_TECH",
+      "width": 9
+    },
+    {
+      "angle": 175,
+      "contrailSize": 25,
+      "length": 25,
+      "location": [
+        -53,
+        9
+      ],
+      "style": "HIGH_TECH",
+      "width": 9
+    },
+    {
+      "angle": 170,
+      "contrailSize": 15,
+      "length": 15,
+      "location": [
+        -50,
+        29
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    },
+    {
+      "angle": -170,
+      "contrailSize": 15,
+      "length": 15,
+      "location": [
+        -50,
+        -29
+      ],
+      "style": "HIGH_TECH",
+      "width": 6
+    }
+  ],
+  "height": 110,
+  "hullId": "ae_lustrare",
+  "hullName": "Lustrare",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 80,
+  "spriteName": "graphics/ships/remnant_lustrare.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 10,
+      "arc": 160,
+      "id": "WS 004",
+      "locations": [
+        19,
+        30
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": -10,
+      "arc": 160,
+      "id": "WS 005",
+      "locations": [
+        19,
+        -30
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 002",
+      "locations": [
+        47.5,
+        30
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 003",
+      "locations": [
+        47.5,
+        -30
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 120,
+      "arc": 210,
+      "id": "WS 006",
+      "locations": [
+        -20,
+        45.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -120,
+      "arc": 210,
+      "id": "WS 007",
+      "locations": [
+        -20,
+        -45.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 25,
+      "arc": 160,
+      "id": "WS 001",
+      "locations": [
+        -12.5,
+        13
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 1",
+      "locations": [
+        10,
+        6.5
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 2",
+      "locations": [
+        10,
+        -3
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 3",
+      "locations": [
+        25,
+        7
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 4",
+      "locations": [
+        25,
+        -3
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    }
+  ],
+  "width": 120
+}

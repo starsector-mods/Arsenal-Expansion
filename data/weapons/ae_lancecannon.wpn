@@ -1,0 +1,26 @@
+{
+	"id":"ae_lancecannon",  # this id must match what's in the spreadsheet
+	"specClass":"projectile",
+	"type":"BALLISTIC",
+	"size":"MEDIUM",
+	"turretSprite":"graphics/weapons/ae_lancecannon_turret.png",
+	"turretGlowSprite":"graphics/weapons/ae_lancecannon_turret_glow.png",
+	"hardpointSprite":"graphics/weapons/ae_lancecannon_hardpoint.png",
+	"hardpointGlowSprite":"graphics/weapons/ae_lancecannon_hardpoint_glow.png",	
+	"glowColor":[255,120,100,255],
+	"turretOffsets":[16, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[26, 0],
+	"hardpointAngleOffsets":[0],	
+	"barrelMode":"ALTERNATING", # or LINKED.  whether barrels fire at the same time or alternate.
+	"animationType":"GLOW_AND_FLASH",  # NONE, GLOW, MUZZLE_FLASH, SMOKE
+	"muzzleFlashSpec":{"length":40.0,   # only used if animationType = MUZZLE_FLASH
+					   "spread":5.0,
+					   "particleSizeMin":12.0,
+					   "particleSizeRange":14.0,
+					   "particleDuration":0.5,
+					   "particleCount":12,
+					   "particleColor":[255,240,165,200]},	
+	"projectileSpecId":"ae_cannonlance",  # projectile that will be fired
+	"fireSoundTwo":"heavy_mauler_fire",	
+}

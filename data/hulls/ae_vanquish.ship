@@ -1,0 +1,578 @@
+{
+  "bounds": [
+    194,
+    -36,
+    155.5,
+    -62.5,
+    117.5,
+    -70,
+    77.5,
+    -65.5,
+    63.5,
+    -91.5,
+    31.5,
+    -108.5,
+    -48,
+    -66,
+    -54.5,
+    -80,
+    -81.5,
+    -80,
+    -82.5,
+    -70.5,
+    -124,
+    -56.5,
+    -175,
+    -68,
+    -194.5,
+    -48,
+    -203,
+    -0,
+    -194.5,
+    48,
+    -175,
+    68,
+    -124,
+    56.5,
+    -82.5,
+    70.5,
+    -81.5,
+    80,
+    -54.5,
+    80,
+    -48,
+    66,
+    31.5,
+    108.5,
+    63.5,
+    91.5,
+    77.5,
+    65.5,
+    117.5,
+    70,
+    155.5,
+    62.5,
+    194,
+    36
+  ],
+  "builtInWings": [
+    "borer_ui_wing",
+    "borer_ui_wing"
+  ],
+  "center": [
+    111,
+    204
+  ],
+  "collisionRadius": 216,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 20,
+      "length": 45,
+      "location": [
+        -194,
+        40
+      ],
+      "style": "LOW_TECH",
+      "width": 20
+    },
+    {
+      "angle": -180,
+      "contrailSize": 20,
+      "length": 45,
+      "location": [
+        -194,
+        -40
+      ],
+      "style": "LOW_TECH",
+      "width": 20
+    },
+    {
+      "angle": 180,
+      "contrailSize": 15,
+      "length": 55,
+      "location": [
+        -198,
+        23
+      ],
+      "style": "LOW_TECH",
+      "width": 15
+    },
+    {
+      "angle": -180,
+      "contrailSize": 15,
+      "length": 55,
+      "location": [
+        -198,
+        -23
+      ],
+      "style": "LOW_TECH",
+      "width": 15
+    },
+    {
+      "angle": 180,
+      "contrailSize": 10,
+      "length": 30,
+      "location": [
+        -192.5,
+        9.5
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    },
+    {
+      "angle": -180,
+      "contrailSize": 10,
+      "length": 30,
+      "location": [
+        -192.5,
+        -9.5
+      ],
+      "style": "LOW_TECH",
+      "width": 10
+    },
+    {
+      "angle": 180,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -191,
+        30
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": -180,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -191,
+        -30
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": 150,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -11,
+        77
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": -150,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -11,
+        -77
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": 150,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        109.5,
+        66
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": -150,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        109.5,
+        -66
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": 120,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -124,
+        56
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": -120,
+      "contrailSize": 128,
+      "length": 20,
+      "location": [
+        -124,
+        -56
+      ],
+      "style": "LOW_TECH",
+      "width": 4
+    },
+    {
+      "angle": 170,
+      "contrailSize": 128,
+      "length": 25,
+      "location": [
+        -182.5,
+        58
+      ],
+      "style": "LOW_TECH",
+      "width": 5
+    },
+    {
+      "angle": -170,
+      "contrailSize": 128,
+      "length": 25,
+      "location": [
+        -182.5,
+        -58
+      ],
+      "style": "LOW_TECH",
+      "width": 5
+    }
+  ],
+  "height": 405,
+  "hullId": "ae_vanquish",
+  "hullName": "Vanquish",
+  "hullSize": "CAPITAL_SHIP",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 216,
+  "spriteName": "graphics/ships/ae_vanquish.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 001",
+      "locations": [
+        56.5,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "LARGE",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 180,
+      "arc": 270,
+      "id": "WS 002",
+      "locations": [
+        7.5,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "LARGE",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 003",
+      "locations": [
+        99.5,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 45,
+      "arc": 210,
+      "id": "WS 004",
+      "locations": [
+        130.5,
+        29
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -45,
+      "arc": 210,
+      "id": "WS 005",
+      "locations": [
+        130.5,
+        -29
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 90,
+      "arc": 240,
+      "id": "WS 006",
+      "locations": [
+        31,
+        76.5
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -90,
+      "arc": 240,
+      "id": "WS 007",
+      "locations": [
+        31,
+        -76.5
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -125,
+      "arc": 210,
+      "id": "WS 009",
+      "locations": [
+        -67.5,
+        -29
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 125,
+      "arc": 210,
+      "id": "WS 008",
+      "locations": [
+        -67.5,
+        29
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 180,
+      "arc": 270,
+      "id": "WS 010",
+      "locations": [
+        -113.5,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 011",
+      "locations": [
+        146,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "COMPOSITE"
+    },
+    {
+      "angle": 25,
+      "arc": 210,
+      "id": "WS 012",
+      "locations": [
+        156,
+        41.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -25,
+      "arc": 210,
+      "id": "WS 013",
+      "locations": [
+        156,
+        -42
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 70,
+      "arc": 210,
+      "id": "WS 014",
+      "locations": [
+        115,
+        54
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -70,
+      "arc": 210,
+      "id": "WS 015",
+      "locations": [
+        115,
+        -54
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -90,
+      "arc": 240,
+      "id": "WS 017",
+      "locations": [
+        53,
+        -76
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 90,
+      "arc": 240,
+      "id": "WS 016",
+      "locations": [
+        53,
+        76
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 90,
+      "arc": 240,
+      "id": "WS 018",
+      "locations": [
+        9,
+        76
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -90,
+      "arc": 240,
+      "id": "WS 019",
+      "locations": [
+        9,
+        -76
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 90,
+      "arc": 160,
+      "id": "WS 020",
+      "locations": [
+        -58,
+        48
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -90,
+      "arc": 160,
+      "id": "WS 021",
+      "locations": [
+        -58,
+        -48
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 100,
+      "arc": 140,
+      "id": "WS 022",
+      "locations": [
+        -96,
+        50
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -100,
+      "arc": 140,
+      "id": "WS 023",
+      "locations": [
+        -96,
+        -50
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 135,
+      "arc": 240,
+      "id": "WS 024",
+      "locations": [
+        -143,
+        50
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -135,
+      "arc": 240,
+      "id": "WS 025",
+      "locations": [
+        -143,
+        -50
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 360,
+      "id": "LB 1",
+      "locations": [
+        167.5,
+        22.5,
+        166.5,
+        -21.5,
+        -68.5,
+        72,
+        -69,
+        -71
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    }
+  ],
+  "width": 222
+}

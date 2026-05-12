@@ -1,0 +1,14 @@
+{
+	"baseHullId":"ae_pigeon",
+	"skinHullId":"pigeon_d",
+	"hullName":"Pigeon (D)",
+	"descriptionId":"ae_pigeon",
+	"descriptionPrefix":"Ships that would be decomissioned in quieter times now see widespread use throughout the Sector. The hull designation for such ships is usually tagged with a \"D\", for \"damaged\" or \"defective\".",
+	"fleetPoints":4,
+	"baseValueMult":.7,
+	"spriteName":"graphics/ships/ae_pigeon_d.png",
+	"tags":["pirates, independent, scavengers"],
+	"builtInMods":["degraded_engines","faulty_grid"],
+	"builtInWeapons":{
+    },
+}

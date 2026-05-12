@@ -1,0 +1,244 @@
+{
+  "bounds": [
+    -45.5,
+    -7,
+    -62,
+    -10.5,
+    -61.5,
+    -32.5,
+    -28,
+    -60,
+    23.5,
+    -57,
+    46,
+    -46,
+    40,
+    0.5,
+    46,
+    47,
+    23.5,
+    58,
+    -28,
+    61,
+    -61.5,
+    33.5,
+    -62,
+    10.5,
+    -45.5,
+    7
+  ],
+  "builtInMods": [
+    "ae_fluxgenerator"
+  ],
+  "builtInWings": [],
+  "center": [
+    62,
+    64
+  ],
+  "collisionRadius": 88.5,
+  "engineSlots": [
+    {
+      "angle": -180,
+      "contrailSize": 15,
+      "length": 50,
+      "location": [
+        -61,
+        16.5
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    },
+    {
+      "angle": 180,
+      "contrailSize": 15,
+      "length": 50,
+      "location": [
+        -61,
+        -15.5
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    },
+    {
+      "angle": 180,
+      "contrailSize": 15,
+      "length": 50,
+      "location": [
+        -60.5,
+        28
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    },
+    {
+      "angle": -180,
+      "contrailSize": 15,
+      "length": 50,
+      "location": [
+        -60.5,
+        -27
+      ],
+      "style": "MIDLINE",
+      "width": 15
+    }
+  ],
+  "height": 117,
+  "hullId": "ae_torment",
+  "hullName": "Torment",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0,
+    -0
+  ],
+  "shieldRadius": 89,
+  "spriteName": "graphics/ships/ae_torment.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 210,
+      "id": "WS 001",
+      "locations": [
+        -0.5,
+        -0
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 50,
+      "arc": 190,
+      "id": "WS 002",
+      "locations": [
+        23,
+        45
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -50,
+      "arc": 190,
+      "id": "WS 003",
+      "locations": [
+        23,
+        -45
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 110,
+      "arc": 160,
+      "id": "WS 004",
+      "locations": [
+        -25,
+        19.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": -110,
+      "arc": 160,
+      "id": "WS 005",
+      "locations": [
+        -25,
+        -19.5
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "HYBRID"
+    },
+    {
+      "angle": 0,
+      "arc": 10,
+      "id": "WS 006",
+      "locations": [
+        48.5,
+        26.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -0,
+      "arc": 10,
+      "id": "WS 007",
+      "locations": [
+        48.5,
+        -25.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 9.99,
+      "id": "WS 008",
+      "locations": [
+        42.5,
+        8.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -0,
+      "arc": 9.99,
+      "id": "WS 009",
+      "locations": [
+        42.5,
+        -7.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": -0,
+      "arc": 10.01,
+      "id": "WS 010",
+      "locations": [
+        48.5,
+        -40.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 10.01,
+      "id": "WS 011",
+      "locations": [
+        48.5,
+        41.5
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 0,
+      "id": "WS 012",
+      "locations": [
+        -35,
+        -0
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "STATION_MODULE"
+    }
+  ],
+  "width": 124
+}
