@@ -43,6 +43,7 @@ public class Relminth {
         station.setCustomDescriptionId("derelict_research_station");
         station.setDiscoverable(true);
         station.getMemoryWithoutUpdate().set("$abandoned_station", true);
+        station.addTag("relminth_research_station");
 
         // Generate hyperspace jump points and clean up hyperspace
         system.autogenerateHyperspaceJumpPoints(true, true);

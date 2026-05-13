@@ -10,6 +10,7 @@ import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import data.scripts.ai.WillowAi;
 import data.scripts.world.AEGen;
+import data.scripts.plugins.AECampaignPluginImpl;
 import org.apache.log4j.Level;
 import org.dark.shaders.light.LightData;
 import org.dark.shaders.util.ShaderLib;
@@ -47,6 +48,7 @@ public class AEmodplugin extends BaseModPlugin {
 
     // on loading, run the code above.
     public void onGameLoad(boolean newGame) {
+        Global.getSector().registerPlugin(new AECampaignPluginImpl());
     }
 
     // on new game, always initialise faction relationships. If the Eyrie is disabled, don't generate it

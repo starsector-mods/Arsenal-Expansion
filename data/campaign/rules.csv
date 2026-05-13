@@ -1,1 +1,41 @@
 id,trigger,conditions,script,text,options,notes
+aeRelminthOpen,OpenInteractionDialog,$tag:relminth_research_station score:1000,"ShowDefaultVisual
+FireBest InitSRSDialog",,,
+aeRelminthInit,InitSRSDialog,$tag:relminth_research_station score:1000,"$menuState = main 0
+FireAll PopulateOptions",Your fleet approaches the silent derelict Relminth research facility.,,
+aeRelminthOptionLore,PopulateOptions,$tag:relminth_research_station score:1000,,,100:aeExploreLore1:Access the station's corrupted databanks to learn about its history,
+aeRelminthLore1Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeExploreLore1",,"You slice into the facility's decaying mainframes. The initial logs detail the 'Relminth Rebellion'. Situated in an early colonization wave closer to Old Earth, Relminth was a prosperous world that dared to declare independence from the Domain of Man. Facing the relentless industrial might of the Domain's automated war fleets, the rebels were forced to innovate.",aeExploreLore2:Continue reading about their war effort,,
+aeRelminthLore2Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeExploreLore2",,"The records boast of genius local designers who mixed standard Domain technology with improvised, highly effective features. Ships like the linebreaking Tremor-class cruiser and the Hailfyre frigate were born here. Their crowning achievement was defeating an overconfident IX Battlegroup commander, famously destroying a Falcon cruiser with a strategic barrage of newly-invented Blacksmith missiles.",aeExploreLore3:Read about the Domain's retaliation,,
+aeRelminthLore3Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeExploreLore3",,"However, their defiance was short-lived. To crush the rebellion and make an example of them, the Domain dispatched a massive follow-up assault, far larger than any local defense could reasonably repel. The ensuing battles were legendary, with the Relminth rebels using experimental fighter wings and 'Kindling' destroyers to inflict devastating casualties on the Domain's seemingly endless fleets.",aeExploreLore4:Read about the final stand,,
+aeRelminthLore4Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeExploreLore4",,"Despite their brilliant tactical victories and superior localized technology, the rebels were slowly bled dry of resources and manpower. The Domain's strategy shifted from engagement to brutal attrition. Recognizing the inevitable, the lead researchers at this station began furiously compiling their schematics and blueprints, hoping to preserve their legacy before the Domain could wipe them from history.",aeExploreLore5:Continue to the rebellion's end,
+aeRelminthLore5Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeExploreLore5","$ae_relminth_lore_read = true
+FireAll PopulateOptions","The station logs abruptly end with frantic sensor warnings of incoming saturation bombardment. Relminth was reduced to the lifeless, cratered rock you see today, and the Domain quietly absorbed the surviving rebel ship designs into their own armadas. The researchers' final act was to encrypt their life's work deep within these derelict servers.",,
+aeRelminthOptionBP,PopulateOptions,"$tag:relminth_research_station score:1000
+$ae_relminth_lore_read
+!$ae_relminth_bp_found",,,100:aeFindBP:Search the secure archives for surviving schematics,
+aeRelminthBPSelected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeFindBP","$ae_relminth_bp_found = true
+AddRemoveAnyItem SPECIAL ae_relminth_package 1
+FireAll PopulateOptions","Deep within a hardened server, your crew uncovers an intact blueprint package containing the unique ship and weapon designs of the Relminth rebels.",,
+aeRelminthOptionSalvage,PopulateOptions,"$tag:relminth_research_station score:1000
+$ae_relminth_lore_read","SetShortcut aeSalvage ""S""",,100:aeSalvage:Salvage the station,
+aeRelminthSalvageSelected,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == aeSalvage","AERemoveEntity
+AddRemoveCommodity supplies 50
+DismissDialog","Your crews break down what remains of the station's functional components into usable supplies.",,
+aeRelminthOptionLeave,PopulateOptions,"$tag:relminth_research_station score:1000
+$ae_relminth_lore_read","SetShortcut crLeave ""ESCAPE""",,100:crLeave:Leave the station alone,
+aeRelminthLeave,DialogOptionSelected,"$tag:relminth_research_station score:1000
+$option == crLeave",DismissDialog,,,
+aeRelminthPrimeOpen,OpenInteractionDialog,"$id == relminth_prime score:1000","ShowDefaultVisual
+FireBest InitSRSDialog",,,
+aeRelminthPrimeInit,InitSRSDialog,"$id == relminth_prime score:1000","$menuState = main 0
+FireAll PopulateOptions","The surface of Relminth Prime is nothing but a charred, lifeless expanse of craters and radioactive glass. The Domain's saturation bombardment was so thorough that the crust itself was shattered. No colonization will ever be possible here.",,
+aeRelminthPrimeLeave,PopulateOptions,"$id == relminth_prime score:1000","SetShortcut crLeave ""ESCAPE""",,100:crLeave:Leave,
+aeRelminthPrimeLeaveSelect,DialogOptionSelected,"$id == relminth_prime score:1000
+$option == crLeave",DismissDialog,,,

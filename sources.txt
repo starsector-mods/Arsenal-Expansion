@@ -25,6 +25,7 @@ jars/src/data/hullmods/MicroFluxShunt.java
 jars/src/data/hullmods/NoVenting.java
 jars/src/data/hullmods/AEAntiFighterTargeting.java
 jars/src/data/scripts/campaign/ids/AEIDs.java
+jars/src/data/scripts/campaign/rulecmd/AERemoveEntity.java
 jars/src/data/scripts/weapons/AEEdictOnHitEffect.java
 jars/src/data/scripts/plugins/AEProjectileTrailHandlerPlugin.java
 jars/src/data/scripts/plugins/AECampaignPluginImpl.java
