@@ -113,4 +113,4 @@ ae_sympatheticsystems,SHIP_SYSTEM,"Nearby allied ships receive improvements to i
 ae_sympatheticsystemssmall,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 600su.",Special,,
 ae_microburn_single,SHIP_SYSTEM,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",Movement,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",
 ae_dreamskimmer,SHIP_SYSTEM,Teleports the ship forward in the direction it's traveling. The system slowly builds up to three charges which can then be expended in short order. Can be used while Phase Cloak is active.,,,
-,,,,,
+derelict_research_station,CUSTOM,"A silent derelict orbiting Relminth Prime. This sprawling research facility once served as the technological heart of the Relminth Rebellion before the Domain's saturation bombardment scoured the system. Its exterior is heavily pockmarked by micrometeorites and weapons fire, yet faint power signatures still emanate from deep within its hardened servers.",,,,,
