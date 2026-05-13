@@ -13,8 +13,8 @@ jars/src/data/shipsystems/scripts/ai/AESympatheticSubsystemsAI.java
 jars/src/data/shipsystems/scripts/ai/AESwarmFlareLauncherAI.java
 jars/src/data/hullmods/AEUIFighter.java
 jars/src/data/hullmods/RepairDrones.java
-jars/src/data/hullmods/HailfyreAutoloader.java
 jars/src/data/hullmods/DroneBay.java
+jars/src/data/hullmods/RelminthAutoloader.java
 jars/src/data/hullmods/AENinthHullmod.java
 jars/src/data/hullmods/EnhancedSensors.java
 jars/src/data/hullmods/DecoyWeapons.java

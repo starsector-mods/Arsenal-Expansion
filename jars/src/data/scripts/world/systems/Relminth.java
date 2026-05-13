@@ -33,9 +33,13 @@ public class Relminth {
         // Planet
         PlanetAPI planet1 = system.addPlanet("relminth_prime", relminthStar, "Relminth Prime", "barren-bombarded", 0, 150f, 3000f, 150f);
         
-        planet1.getMarket().addCondition(Conditions.RUINS_SCATTERED);
-        planet1.getMarket().addCondition(Conditions.NO_ATMOSPHERE);
-        planet1.getMarket().addCondition(Conditions.METEOR_IMPACTS);
+        com.fs.starfarer.api.campaign.econ.MarketAPI market = Global.getFactory().createMarket("relminth_prime_market", planet1.getName(), 0);
+        market.setPrimaryEntity(planet1);
+        market.setPlanetConditionMarketOnly(true);
+        market.addCondition(Conditions.RUINS_SCATTERED);
+        market.addCondition(Conditions.NO_ATMOSPHERE);
+        market.addCondition(Conditions.METEOR_IMPACTS);
+        planet1.setMarket(market);
 
         // Research Station
         SectorEntityToken station = system.addCustomEntity("relminth_station", "Derelict Relminth Facility", Entities.STATION_RESEARCH, "relminth");
