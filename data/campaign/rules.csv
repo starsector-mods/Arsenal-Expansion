@@ -25,7 +25,7 @@ FireAll PopulateOptions","Deep within a hardened server, your crew uncovers an i
 aeRelminthOptionSalvage,PopulateOptions,"$tag:relminth_research_station score:1000
 $ae_relminth_lore_read","SetShortcut aeSalvage ""S""",,100:aeSalvage:Salvage the station,
 aeRelminthSalvageSelected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeSalvage","AERemoveEntity
+$option == aeSalvage","data.scripts.campaign.rulecmd.AERemoveEntity
 AddRemoveCommodity supplies 50
 DismissDialog","Your crews break down what remains of the station's functional components into usable supplies.",,
 aeRelminthOptionLeave,PopulateOptions,"$tag:relminth_research_station score:1000
@@ -38,3 +38,21 @@ aeRelminthPrimeInit,InitSRSDialog,"$id == relminth_prime score:1000","$menuState
 FireAll PopulateOptions","The surface of Relminth Prime is nothing but a charred, lifeless expanse of craters and radioactive glass. The Domain's saturation bombardment was so thorough that the crust itself was shattered. No colonization will ever be possible here.",,
 aeRelminthPrimeLeaveSelect,DialogOptionSelected,"$id == relminth_prime score:1000
 $option == surveyLeave",DismissDialog,"You turn your fleet away from the scorched world of Relminth Prime, leaving the lifeless planet behind.",,
+aeRelFleetOpen,OpenInteractionDialog,"$ae_relminth_lore_fleet == true score:1000","ShowDefaultVisual
+FireBest InitSRSDialog",,,
+aeRelFleetInit,InitSRSDialog,"$ae_relminth_lore_fleet == true score:1000","$menuState = main 0
+FireAll PopulateOptions","You bring your fleet alongside the drifting formation. These ships are heavily scarred from ancient weapons fire, locked in a decaying orbit around the research station amid a dense field of jagged debris. Their automated cores are barely maintaining basic navigation, and their weapon systems are completely burned out. The wreckage is far too degraded to offer any useful salvage; they serve only as a silent monument to a forgotten war.",,
+aeRelFleetOptScan,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetScan:Scan the Tremor-class cruiser's unencrypted memory banks,
+aeRelFleetScanSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetScan",,"Slicing into the cruiser's raw telemetry data, you uncover a history of extreme operational stress. The tactical logs show the ship's reactor being repeatedly pushed hundreds of percent beyond safe tolerances to break a siege line. The final recorded data point shows the core automatically initiating an emergency shutdown just milliseconds before the vessel was permanently crippled by a massive, localized thermal spike.",aeRelFleetRet:Return to wreckage inspection,
+aeRelFleetOptAna,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetAna:Analyze the hull scarring on the Kindling destroyers,
+aeRelFleetAnaSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetAna",,"Your tactical officer runs an analysis on the blast marks scoring the destroyers. The data paints a grim picture: lacking standard anti-ship munitions, these vessels were retrofitted with unstable mining explosives and thruster overrides. The burn patterns indicate they were designed for brutal, point-blank detonations, essentially acting as manned missiles in a desperate attempt to crack Domain capital ship armor.",aeRelFleetRet:Return to wreckage inspection,
+aeRelFleetOptExam,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetExam:Conduct an overall inspection of the wreckage site,
+aeRelFleetExamSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetExam",,"Your sensors sweep the massive field of wreckage drifting alongside the rebel ships. It becomes apparent that somebody hastily constructed a spaceborne resting site for the poor sods who perished here. Countless fragments of shattered hulls and twisted bulkheads have been deliberately tractor-beamed into a loose, solemn halo around the station. Among the debris, telemetry reveals a horrifying detail: several of the larger hull fragments—including what appears to be the remains of another cruiser—have been completely severed. The sheer, mirror-smooth cuts through meters of heavy armor plating indicate that they were cleanly sliced in half by some sort of apocalyptic Domain-era beam weapon.",aeRelFleetRet:Return to wreckage inspection,
+aeRelFleetRetSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetRet","FireAll PopulateOptions",,,,
+aeRelFleetOptLeave,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000","SetShortcut aeRelFleetLeave ""ESCAPE""",,100:aeRelFleetLeave:Leave the drifting wreckage in peace,
+aeRelFleetLeaveSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetLeave",DismissDialog,"You turn your fleet away, leaving the silent derelicts to drift in the void.",,

@@ -1,18 +1,30 @@
 package data.scripts.world.systems;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.FleetAssignment;
 import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.Conditions;
 import com.fs.starfarer.api.impl.campaign.ids.Entities;
+import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
+import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.StarTypes;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.ids.Terrain;
 import com.fs.starfarer.api.impl.campaign.procgen.NebulaEditor;
+import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldParams;
+import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldSource;
 import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
 import com.fs.starfarer.api.util.Misc;
 
 import java.awt.Color;
+import java.util.Random;
 
 public class Relminth {
 
@@ -48,6 +60,48 @@ public class Relminth {
         station.setDiscoverable(true);
         station.getMemoryWithoutUpdate().set("$abandoned_station", true);
         station.addTag("relminth_research_station");
+
+        // Fleet Generation
+        CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, FleetTypes.PATROL_SMALL, true);
+        fleet.setName("Automated Defenses");
+        
+        fleet.getFleetData().addFleetMember("tremor_assault").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("kindling_cs").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("kindling_lancer").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("hailfyre_overdriven").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+
+        Random rand = new Random();
+        for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+            DModManager.addDMods(member, true, 5, rand);
+        }
+
+        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE, true);
+        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE, true);
+        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_JUMP, true);
+        fleet.getMemoryWithoutUpdate().set("$ae_relminth_lore_fleet", true);
+        
+        system.addEntity(fleet);
+        fleet.setLocation(station.getLocation().x, station.getLocation().y);
+        fleet.addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, station, 1000000f);
+
+        // Asteroid Belt
+        system.addAsteroidBelt(planet1, 150, 600f, 150f, 40, 60, Terrain.ASTEROID_BELT, "Relminth Shards");
+        system.addRingBand(planet1, "misc", "rings_asteroids0", 256f, 2, Color.white, 256f, 600f, 50f);
+
+        // Debris Field
+        DebrisFieldParams params = new DebrisFieldParams(
+            300f, // field radius - in pixels
+            1f, // density, from 0 to 1
+            100000f, // duration in days 
+            0f); // days the field will keep generating glowing pieces
+        params.source = DebrisFieldSource.MIXED;
+        params.baseSalvageXP = 500; // base XP for scavenging in field
+        SectorEntityToken debris = system.addTerrain(Terrain.DEBRIS_FIELD, params);
+        debris.setDiscoverable(true);
+        debris.setCircularOrbit(planet1, 45, 400, 45); // orbit with the station
+        debris.setId("relminth_debris");
 
         // Generate hyperspace jump points and clean up hyperspace
         system.autogenerateHyperspaceJumpPoints(true, true);

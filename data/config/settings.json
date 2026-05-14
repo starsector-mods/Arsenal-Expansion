@@ -2,7 +2,9 @@
     "plugins":{
 		"AEProjectileTrailHandlerPlugin":"data.scripts.plugins.AEProjectileTrailHandlerPlugin",
 	},  
-		
+	"rulecmdPackages":[
+		"data.scripts.campaign.rulecmd",
+	],
 
 	"redMinionTextColor":[255,0,0,255],
 	
