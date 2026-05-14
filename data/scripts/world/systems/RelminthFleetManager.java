@@ -40,8 +40,21 @@ public class RelminthFleetManager implements EveryFrameScript {
         if (fleet == null || !fleet.isAlive() || !system.getFleets().contains(fleet)) {
             spawnFleet();
         } else {
+            // Reposition the fleet if it was spawned with an old version and is overlapping the station
+            if (!fleet.getMemoryWithoutUpdate().getBoolean("$ae_relminth_repositioned")) {
+                SectorEntityToken planet = system.getEntityById("relminth_prime");
+                if (planet != null) {
+                    fleet.setCircularOrbit(planet, 90f, 400f, 45f);
+                } else {
+                    fleet.setLocation(station.getLocation().x + 200f, station.getLocation().y + 200f);
+                }
+                fleet.clearAssignments();
+                fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");
+                fleet.getMemoryWithoutUpdate().set("$ae_relminth_repositioned", true);
+            }
+
             if (fleet.getCurrentAssignment() == null) {
-                fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE, station, 1000000f);
+                fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");
             }
         }
     }
@@ -67,6 +80,7 @@ public class RelminthFleetManager implements EveryFrameScript {
         }
         
         fleet.setName("Derelict Formation");
+        fleet.setNoFactionInName(true); // Don't show "Relminth Derelict Formation"
         
         fleet.getFleetData().addFleetMember("tremor_assault").getVariant().addTag(Tags.SHIP_RECOVERABLE);
         fleet.getFleetData().addFleetMember("kindling_cs").getVariant().addTag(Tags.SHIP_RECOVERABLE);
@@ -90,14 +104,16 @@ public class RelminthFleetManager implements EveryFrameScript {
         fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_JUMP, true);
         fleet.getMemoryWithoutUpdate().set("$ae_relminth_lore_fleet", true);
         fleet.getMemoryWithoutUpdate().set("$clearCommands_no_remove", true);
+        fleet.getMemoryWithoutUpdate().set("$ae_relminth_repositioned", true);
         
         SectorEntityToken planet = system.getEntityById("relminth_prime");
         if (planet != null) {
-            fleet.setCircularOrbit(planet, 50f, 400f, 45f); // Same as station (45 angle, 400 radius, 45 period) but +5 degrees
+            fleet.setCircularOrbit(planet, 90f, 400f, 45f); // 45 degrees ahead of station
         } else {
-            fleet.setLocation(station.getLocation().x + 40f, station.getLocation().y + 40f);
+            fleet.setLocation(station.getLocation().x + 200f, station.getLocation().y + 200f);
         }
         
+        fleet.addTag("relminth_lore_fleet_tag");
         system.addEntity(fleet);
         
         fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");

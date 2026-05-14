@@ -17,6 +17,9 @@ public class AECampaignPluginImpl extends BaseCampaignPlugin {
 		if (interactionTarget.hasTag("relminth_research_station")) {
 			return new PluginPick<InteractionDialogPlugin>(new RuleBasedInteractionDialogPluginImpl(), PickPriority.MOD_GENERAL);
 		}
+		if (interactionTarget.hasTag("relminth_lore_fleet_tag")) {
+			return new PluginPick<InteractionDialogPlugin>(new RuleBasedInteractionDialogPluginImpl(), PickPriority.MOD_SPECIFIC);
+		}
 		return null;
 	}
 }

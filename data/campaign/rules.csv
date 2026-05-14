@@ -41,18 +41,37 @@ $option == surveyLeave",DismissDialog,"You turn your fleet away from the scorche
 aeRelFleetOpen,OpenInteractionDialog,"$ae_relminth_lore_fleet == true score:1000","ShowDefaultVisual
 FireBest InitSRSDialog",,,
 aeRelFleetInit,InitSRSDialog,"$ae_relminth_lore_fleet == true score:1000","$menuState = main 0
-FireAll PopulateOptions","You bring your fleet alongside the drifting formation. These ships are heavily scarred from ancient weapons fire, locked in a decaying orbit around the research station amid a dense field of jagged debris. Their automated cores are barely maintaining basic navigation, and their weapon systems are completely burned out. The wreckage is far too degraded to offer any useful salvage; they serve only as a silent monument to a forgotten war.",,
-aeRelFleetOptScan,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetScan:Scan the Tremor-class cruiser's unencrypted memory banks,
+FireAll PopulateOptions","The fleet drifts silently near the derelict station. Despite their ragged appearance, the ships maintain a tight, disciplined formation. No automated signals are being broadcast, but the presence of life on board is evident.",,
+aeRelFleetOptComm,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+!$ae_rel_comm_open",,,100:aeRelFleetComm:Open a comm link to engage in conversation,
+aeRelFleetCommSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetComm","$ae_rel_comm_open = true
+FireAll PopulateOptions","You attempt to open a comm link. Static crackles for a moment before a weary but firm voice responds...
+
+""This is the Relminth formation. We are busy maintaining our vigil over this sector. Unless you have specific business with the derelict facility, we suggest you move along and keep your distance.""
+
+The voice sounds strained, as if the speaker hasn't used their vocal cords in years. Beneath the spoken words, you hear a faint, rhythmic humming—like a biological heart beating in sync with the ship's reactor.",,
+aeRelFleetOptMission,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+$ae_rel_comm_open",,,100:aeRelFleetMission:Inquire about their mission,
+aeRelFleetMissionSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetMission","FireAll PopulateOptions","""Our mission is older than your Sector's current borders,"" the voice answers after a long pause. ""We are the keepers of the Deep Vigil. We watch for signs of the resonance—the one that shattered the cradle.""
+
+There is a sense of immense burden in the speaker's tone. ""We stay so that the others do not have to. Leave us to our duty.""",,
+aeRelFleetOptStation,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+$ae_rel_comm_open",,,100:aeRelFleetStation:Ask about the derelict facility,
+aeRelFleetStationSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
+$option == aeRelFleetStation","FireAll PopulateOptions","The frequency flickers with a sharp spike of electronic noise. ""The facility is not a research station, whatever your charts may say. It was a harvest point. A place where the first shards were drawn from the silence.""
+
+The voice drops to a whisper. ""The experiments conducted there... they are better left to the void. We ensure nothing escapes the silence of Relminth Prime.""",,
+aeRelFleetOptScan,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+$ae_rel_comm_open",,,100:aeRelFleetScan:Run a close-range scan of their hulls,
 aeRelFleetScanSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetScan",,"Slicing into the cruiser's raw telemetry data, you uncover a history of extreme operational stress. The tactical logs show the ship's reactor being repeatedly pushed hundreds of percent beyond safe tolerances to break a siege line. The final recorded data point shows the core automatically initiating an emergency shutdown just milliseconds before the vessel was permanently crippled by a massive, localized thermal spike.",aeRelFleetRet:Return to wreckage inspection,
-aeRelFleetOptAna,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetAna:Analyze the hull scarring on the Kindling destroyers,
-aeRelFleetAnaSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetAna",,"Your tactical officer runs an analysis on the blast marks scoring the destroyers. The data paints a grim picture: lacking standard anti-ship munitions, these vessels were retrofitted with unstable mining explosives and thruster overrides. The burn patterns indicate they were designed for brutal, point-blank detonations, essentially acting as manned missiles in a desperate attempt to crack Domain capital ship armor.",aeRelFleetRet:Return to wreckage inspection,
-aeRelFleetOptExam,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000",,,100:aeRelFleetExam:Conduct an overall inspection of the wreckage site,
-aeRelFleetExamSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetExam",,"Your sensors sweep the massive field of wreckage drifting alongside the rebel ships. It becomes apparent that somebody hastily constructed a spaceborne resting site for the poor sods who perished here. Countless fragments of shattered hulls and twisted bulkheads have been deliberately tractor-beamed into a loose, solemn halo around the station. Among the debris, telemetry reveals a horrifying detail: several of the larger hull fragments—including what appears to be the remains of another cruiser—have been completely severed. The sheer, mirror-smooth cuts through meters of heavy armor plating indicate that they were cleanly sliced in half by some sort of apocalyptic Domain-era beam weapon.",aeRelFleetRet:Return to wreckage inspection,
-aeRelFleetRetSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetRet","FireAll PopulateOptions",,,,
-aeRelFleetOptLeave,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000","SetShortcut aeRelFleetLeave ""ESCAPE""",,100:aeRelFleetLeave:Leave the drifting wreckage in peace,
+$option == aeRelFleetScan","FireAll PopulateOptions","You direct your sensors toward the drifting hulls. The readings are erratic. The ships appear to be composed of standard alloys, but they are heavily interlaced with a crystalline substance that exhibits low-level neural activity.
+
+In several places, it is difficult to tell where the ship's armor ends and the pilot's own organic tissues begin. The 'Derelict Formation' is less a group of ships and more a single, collective organism held together by rusted iron and shared memory.",,
+aeRelFleetOptLeave,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+!$ae_rel_comm_open","SetShortcut aeRelFleetLeave ""ESCAPE""",,100:aeRelFleetLeave:Leave the fleet alone,
+aeRelFleetOptCommLeave,PopulateOptions,"$ae_relminth_lore_fleet == true score:1000
+$ae_rel_comm_open","SetShortcut aeRelFleetLeave ""ESCAPE""",,100:aeRelFleetLeave:Terminate the link and leave,
 aeRelFleetLeaveSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetLeave",DismissDialog,"You turn your fleet away, leaving the silent derelicts to drift in the void.",,
+$option == aeRelFleetLeave",DismissDialog,"You turn your fleet away, leaving the silent formation to drift in the void.",,

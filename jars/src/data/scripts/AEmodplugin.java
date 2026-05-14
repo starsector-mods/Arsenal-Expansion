@@ -11,6 +11,10 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import data.scripts.ai.WillowAi;
 import data.scripts.world.AEGen;
 import data.scripts.plugins.AECampaignPluginImpl;
+import data.scripts.world.systems.RelminthFleetManager;
+import com.fs.starfarer.api.EveryFrameScript;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.StarSystemAPI;
 import org.apache.log4j.Level;
 import org.dark.shaders.light.LightData;
 import org.dark.shaders.util.ShaderLib;
@@ -49,6 +53,30 @@ public class AEmodplugin extends BaseModPlugin {
     // on loading, run the code above.
     public void onGameLoad(boolean newGame) {
         Global.getSector().registerPlugin(new AECampaignPluginImpl());
+
+        // Check if Relminth system exists and add the fleet manager if it's missing.
+        // This allows the new fleet management logic to work on existing save files.
+        StarSystemAPI relminth = Global.getSector().getStarSystem("Relminth");
+        if (relminth != null) {
+            boolean hasScript = false;
+            for (EveryFrameScript script : relminth.getScripts()) {
+                if (script instanceof RelminthFleetManager) {
+                    hasScript = true;
+                    break;
+                }
+            }
+
+            if (!hasScript) {
+                SectorEntityToken station = null;
+                for (SectorEntityToken entity : relminth.getEntitiesWithTag("relminth_research_station")) {
+                    station = entity;
+                    break;
+                }
+                if (station != null) {
+                    relminth.addScript(new RelminthFleetManager(relminth, station));
+                }
+            }
+        }
     }
 
     // on new game, always initialise faction relationships. If the Eyrie is disabled, don't generate it
