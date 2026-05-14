@@ -25,7 +25,7 @@ FireAll PopulateOptions","Deep within a hardened server, your crew uncovers an i
 aeRelminthOptionSalvage,PopulateOptions,"$tag:relminth_research_station score:1000
 $ae_relminth_lore_read","SetShortcut aeSalvage ""S""",,100:aeSalvage:Salvage the station,
 aeRelminthSalvageSelected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeSalvage","data.scripts.campaign.rulecmd.AERemoveEntity
+$option == aeSalvage","AERemoveEntity
 AddRemoveCommodity supplies 50
 DismissDialog","Your crews break down what remains of the station's functional components into usable supplies.",,
 aeRelminthOptionLeave,PopulateOptions,"$tag:relminth_research_station score:1000

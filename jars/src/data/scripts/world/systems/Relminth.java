@@ -83,7 +83,8 @@ public class Relminth {
         fleet.getMemoryWithoutUpdate().set("$ae_relminth_lore_fleet", true);
         
         system.addEntity(fleet);
-        fleet.setLocation(station.getLocation().x, station.getLocation().y);
+        // At generation, the station is at (0,0). Set fleet to the planet's radius so it doesn't burn up in the star!
+        fleet.setLocation(3000f, 0f); 
         fleet.addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, station, 1000000f);
 
         // Asteroid Belt

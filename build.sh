@@ -18,18 +18,20 @@ for jar in "$STARSECTOR_CORE"/*.jar; do
     fi
 done
 
-# Helper function to add mod libraries if they exist
-add_to_classpath() {
-    if [ -f "$1" ]; then
-        CLASSPATH="$CLASSPATH:$1"
-    fi
+# Helper function to add mod libraries via wildcard if they exist
+add_to_classpath_glob() {
+    for file in $1; do
+        if [ -f "$file" ]; then
+            CLASSPATH="$CLASSPATH:$file"
+        fi
+    done
 }
 
-add_to_classpath "$MODS_DIR/LazyLib/jars/LazyLib.jar"
-add_to_classpath "$MODS_DIR/MagicLib/jars/MagicLib.jar"
-add_to_classpath "$MODS_DIR/GraphicsLib/jars/Graphics.jar"
-add_to_classpath "$MODS_DIR/Nexerelin/jars/ExerelinCore.jar"
-add_to_classpath "$MODS_DIR/LunaLib/jars/LunaLib.jar"
+add_to_classpath_glob "$MODS_DIR/LazyLib*/jars/LazyLib.jar"
+add_to_classpath_glob "$MODS_DIR/MagicLib*/jars/MagicLib.jar"
+add_to_classpath_glob "$MODS_DIR/*GraphicsLib*/jars/Graphics.jar"
+add_to_classpath_glob "$MODS_DIR/Nexerelin*/jars/ExerelinCore.jar"
+add_to_classpath_glob "$MODS_DIR/LunaLib*/jars/LunaLib.jar"
 
 find jars/src -name "*.java" > sources.txt
 mkdir -p bin
