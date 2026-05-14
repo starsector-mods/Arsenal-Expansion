@@ -18,6 +18,7 @@ jars/src/data/scripts/plugins/AEProjectileTrailHandlerPlugin.java
 jars/src/data/scripts/AEmodplugin.java
 jars/src/data/scripts/world/AEGen.java
 jars/src/data/scripts/world/systems/Relminth.java
+jars/src/data/scripts/world/systems/RelminthFleetManager.java
 jars/src/data/scripts/campaign/rulecmd/AERemoveEntity.java
 jars/src/data/scripts/campaign/ids/AEIDs.java
 jars/src/data/hullmods/AEFighterFieldOperations.java

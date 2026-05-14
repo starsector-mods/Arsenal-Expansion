@@ -61,31 +61,8 @@ public class Relminth {
         station.getMemoryWithoutUpdate().set("$abandoned_station", true);
         station.addTag("relminth_research_station");
 
-        // Fleet Generation
-        CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, FleetTypes.PATROL_SMALL, true);
-        fleet.setName("Automated Defenses");
-        
-        fleet.getFleetData().addFleetMember("tremor_assault").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-        fleet.getFleetData().addFleetMember("kindling_cs").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-        fleet.getFleetData().addFleetMember("kindling_lancer").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-        fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-        fleet.getFleetData().addFleetMember("hailfyre_overdriven").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-        fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
-
-        Random rand = new Random();
-        for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
-            DModManager.addDMods(member, true, 5, rand);
-        }
-
-        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE, true);
-        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE, true);
-        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_JUMP, true);
-        fleet.getMemoryWithoutUpdate().set("$ae_relminth_lore_fleet", true);
-        
-        system.addEntity(fleet);
-        // At generation, the station is at (0,0). Set fleet to the planet's radius so it doesn't burn up in the star!
-        fleet.setLocation(3000f, 0f); 
-        fleet.addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, station, 1000000f);
+        // Fleet Generation managed by a separate script
+        system.addScript(new RelminthFleetManager(system, station));
 
         // Asteroid Belt
         system.addAsteroidBelt(planet1, 150, 600f, 150f, 40, 60, Terrain.ASTEROID_BELT, "Relminth Shards");
@@ -100,6 +77,7 @@ public class Relminth {
         params.source = DebrisFieldSource.MIXED;
         params.baseSalvageXP = 500; // base XP for scavenging in field
         SectorEntityToken debris = system.addTerrain(Terrain.DEBRIS_FIELD, params);
+        debris.setName("Relminth Debris Field");
         debris.setDiscoverable(true);
         debris.setCircularOrbit(planet1, 45, 400, 45); // orbit with the station
         debris.setId("relminth_debris");
