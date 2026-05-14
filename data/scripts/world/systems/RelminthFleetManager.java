@@ -11,6 +11,7 @@ import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
+import com.fs.starfarer.api.util.Misc;
 
 import java.util.Random;
 
@@ -37,6 +38,16 @@ public class RelminthFleetManager implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        if (Global.getSector().getPlayerFleet() != null && Global.getSector().getPlayerFleet().getContainingLocation() == system) {
+            if (!Global.getSector().getMemoryWithoutUpdate().getBoolean("$ae_relminth_entry_seen")) {
+                Global.getSector().getCampaignUI().addMessage(
+                    "Upon entering the system, you're greeted by a vast ship graveyard — the shattered remains of a valiant yet tragic final battle against the overwhelming might of the Dominion of Man. In this forgotten backwater system, ruined warships drift silently through the void, their doomed stand long erased from the sector's annals.",
+                    Misc.getTextColor()
+                );
+                Global.getSector().getMemoryWithoutUpdate().set("$ae_relminth_entry_seen", true);
+            }
+        }
+
         if (fleet == null || !fleet.isAlive() || !system.getFleets().contains(fleet)) {
             spawnFleet();
         } else {
@@ -90,9 +101,15 @@ public class RelminthFleetManager implements EveryFrameScript {
         fleet.getFleetData().addFleetMember("hailfyre_overdriven").getVariant().addTag(Tags.SHIP_RECOVERABLE);
         fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
 
-        // Ensure commander is on the first ship
-        if (fleet.getCommander() != null && !fleet.getFleetData().getMembersListCopy().isEmpty()) {
-            fleet.getFleetData().getMembersListCopy().get(0).setCaptain(fleet.getCommander());
+        // Ensure commander is an AI core
+        com.fs.starfarer.api.characters.PersonAPI aiCore = Global.getSector().getFaction("relminth").createRandomPerson();
+        aiCore.setAICoreId(com.fs.starfarer.api.impl.campaign.ids.Commodities.ALPHA_CORE);
+        aiCore.setPortraitSprite(Global.getSettings().getSpriteName("characters", "alpha_core"));
+        aiCore.setName(new com.fs.starfarer.api.characters.FullName("Custodian", "Core", com.fs.starfarer.api.characters.FullName.Gender.ANY));
+        fleet.setCommander(aiCore);
+
+        if (!fleet.getFleetData().getMembersListCopy().isEmpty()) {
+            fleet.getFleetData().getMembersListCopy().get(0).setCaptain(aiCore);
         }
 
         Random rand = new Random();

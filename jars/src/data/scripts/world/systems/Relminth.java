@@ -21,6 +21,9 @@ import com.fs.starfarer.api.impl.campaign.procgen.NebulaEditor;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldParams;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldSource;
 import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
+import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.PerShipData;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.ShipCondition;
 import com.fs.starfarer.api.util.Misc;
 
 import java.awt.Color;
@@ -70,18 +73,43 @@ public class Relminth {
 
         // Debris Field
         DebrisFieldParams params = new DebrisFieldParams(
-            300f, // field radius - in pixels
+            500f, // field radius - in pixels
             1f, // density, from 0 to 1
             100000f, // duration in days 
             0f); // days the field will keep generating glowing pieces
         params.source = DebrisFieldSource.MIXED;
-        params.baseSalvageXP = 500; // base XP for scavenging in field
+        params.baseSalvageXP = 800; // base XP for scavenging in field
         SectorEntityToken debris = system.addTerrain(Terrain.DEBRIS_FIELD, params);
         debris.setName("Relminth Graveyard");
         debris.setDiscoverable(true);
         debris.setCircularOrbit(planet1, 60, 400, 45); // orbit with the station, but slightly offset
         debris.setId("relminth_debris");
         debris.addTag("relminth_graveyard");
+
+        // Additional vast debris fields
+        DebrisFieldParams params2 = new DebrisFieldParams(250f, 0.8f, 100000f, 0f);
+        params2.source = DebrisFieldSource.MIXED;
+        SectorEntityToken debris2 = system.addTerrain(Terrain.DEBRIS_FIELD, params2);
+        debris2.setCircularOrbit(planet1, 75, 420, 50);
+
+        DebrisFieldParams params3 = new DebrisFieldParams(350f, 0.6f, 100000f, 0f);
+        params3.source = DebrisFieldSource.MIXED;
+        SectorEntityToken debris3 = system.addTerrain(Terrain.DEBRIS_FIELD, params3);
+        debris3.setCircularOrbit(planet1, 30, 380, 40);
+
+        // Physical Wrecks
+        DerelictShipData tremorData = new DerelictShipData(new PerShipData("tremor_assault", ShipCondition.BATTERED, 0f), false);
+        SectorEntityToken wreck1 = system.addCustomEntity("relminth_wreck_1", "Tremor Wreck", Entities.WRECK, Factions.NEUTRAL, tremorData);
+        if (wreck1 != null) { wreck1.setCircularOrbit(planet1, 55, 410, 45); wreck1.setDiscoverable(true); wreck1.addTag("relminth_graveyard"); }
+
+        DerelictShipData kindlingData = new DerelictShipData(new PerShipData("kindling_cs", ShipCondition.BATTERED, 0f), false);
+        SectorEntityToken wreck2 = system.addCustomEntity("relminth_wreck_2", "Kindling Wreck", Entities.WRECK, Factions.NEUTRAL, kindlingData);
+        if (wreck2 != null) { wreck2.setCircularOrbit(planet1, 65, 390, 45); wreck2.setDiscoverable(true); wreck2.addTag("relminth_graveyard"); }
+
+        DerelictShipData hailfyreData = new DerelictShipData(new PerShipData("hailfyre_elite", ShipCondition.BATTERED, 0f), false);
+        SectorEntityToken wreck3 = system.addCustomEntity("relminth_wreck_3", "Hailfyre Wreck", Entities.WRECK, Factions.NEUTRAL, hailfyreData);
+        if (wreck3 != null) { wreck3.setCircularOrbit(planet1, 45, 430, 45); wreck3.setDiscoverable(true); wreck3.addTag("relminth_graveyard"); }
+
 
         // Generate hyperspace jump points and clean up hyperspace
         system.autogenerateHyperspaceJumpPoints(true, true);

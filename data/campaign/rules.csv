@@ -6,26 +6,20 @@ FireAll aeRelminthStationOptions","Your fleet draws alongside the derelict Relmi
 aeRelminthOptionLore,aeRelminthStationOptions,"$tag:relminth_research_station score:1000
 !$ae_relminth_lore_read",,,100:aeExploreLore1:Access the station's corrupted databanks,
 aeRelminthLore1Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore1",,"You slice into the facility's decaying mainframes. The initial logs detail the 'Relminth Rebellion'. Situated in an early colonization wave closer to Old Earth, Relminth was a prosperous world that dared to declare independence from the Domain of Man. Facing the relentless industrial might of the Domain's automated war fleets, the rebels were forced to innovate or perish.",aeExploreLore2:Continue reading about their war effort,
+$option == aeExploreLore1",,"You slice into the facility's decaying mainframes. The initial logs detail the 'Fall of Relminth'. This was no prosperous world declaring independence; it was a high-security, temporary remote research base for the Domain of Man. They weren't pirates, rogue warlords, or Luddic fanatics. The architects of Relminth were visionaries—brilliant shipwrights, engineers, and researchers.",aeExploreLore2:Continue reading,
 aeRelminthLore2Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore2",,"The records boast of genius local designers who mixed standard Domain technology with improvised, highly effective features. Ships like the linebreaking Tremor-class cruiser and the Hailfyre frigate were born here. Their crowning achievement was defeating an overconfident IX Battlegroup commander, famously destroying a Falcon cruiser with a strategic barrage of newly-invented Blacksmith missiles.",aeExploreLore3:Read about the designers' philosophy,
+$option == aeExploreLore2",,"These visionaries realized the Domain intended to lock their technological marvels inside classified data-vaults, burying generations of progress under rigid bureaucracy and strict censorship. Their secession wasn't driven by madness or greed. It was a desperate, doomed attempt to secure their existence in the historical record before the Domain erased them entirely.",aeExploreLore3:Read about their defiance,
 aeRelminthLore3Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore3",,"A subsection of the databanks is dedicated to the design philosophy of the rebellion's chief engineer. The logs describe a man obsessed with what he called 'improvised excellence' — taking standardized Domain components and recombining them in ways the original manufacturers never intended. He believed that rigid doctrine was the Domain's greatest weakness, and that a smaller force willing to break every rule of conventional ship design could exploit it.
-
-His notes reference the Kindling-class destroyer as his proudest compromise: a defensive hull built from mismatched parts, its civilian-grade bow welded onto a military-standard stern. ""It shouldn't work,"" he wrote. ""But it does. And that's the point.""",aeExploreLore4:Read about the Domain's retaliation,
+$option == aeExploreLore3",,"The databanks detail their frantic efforts. They repurposed the base's prototyping arrays, deploying their experimental hulls and revolutionary weapon systems so their creations, their ideals, and the memory of their worlds wouldn't vanish into the dark. Ships like the linebreaking Tremor-class cruiser and the Hailfyre frigate were born from this desperate defiance.",aeExploreLore4:Read about the Domain's retaliation,
 aeRelminthLore4Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore4",,"However, their defiance was short-lived. To crush the rebellion and make an example of them, the Domain dispatched a massive follow-up assault, far larger than any local defense could reasonably repel. The ensuing battles were legendary, with the Relminth rebels using experimental fighter wings and Kindling destroyers to inflict devastating casualties on the Domain's seemingly endless fleets.",aeExploreLore5:Read a researcher's personal log,
+$option == aeExploreLore4",,"But advanced engineering was an insufficient defense against the staggering, unfeeling mass of the Domain. Relminth wasn't defeated through superior tactics; it was systematically annihilated. The Domain answered their rebellion with overwhelming industrial attrition, deploying endless waves of mass-produced armadas and apocalyptic orbital bombardments to grind the system into orbital debris.",aeExploreLore5:Read a researcher's personal log,
 aeRelminthLore5Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore5",,"Buried among the official records, you find a personal log entry from one of the station's researchers, dated to the final days of the rebellion:
-
-""They've broken through the outer perimeter. We can see the flashes from here — the Kindlings are holding, but for how long? Maren says we have maybe forty hours before they reach orbital range. I've started encrypting the schematics. If nothing else survives, let the blueprints survive. Let someone, someday, know that we fought back. That we built something worth fighting for.""
-
-The entry ends abruptly. No further personal logs exist.",aeExploreLore6:Continue to the rebellion's end,
+$option == aeExploreLore5",,"Buried among the tactical data, a researcher's personal log highlights the tragedy: The defenders fielded highly advanced, bespoke warships, yet the Domain simply overwhelmed them with sheer, inexhaustible tonnage, trading thousands of standard hulls for every Arsenal prototype they destroyed. Every hard-fought tactical victory the Relminth fleets secured merely adjusted the timeline of their inevitable destruction.",aeExploreLore6:Continue to the rebellion's end,
 aeRelminthLore6Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
-$option == aeExploreLore6",,"Despite their brilliant tactical victories and superior localized technology, the rebels were slowly bled dry of resources and manpower. The Domain's strategy shifted from engagement to brutal attrition. Recognizing the inevitable, the lead researchers at this station began furiously compiling their schematics and blueprints, hoping to preserve their legacy before the Domain could wipe them from history.",aeExploreLore7:Read the final entry,
+$option == aeExploreLore6",,"In the end, the system didn't burn because its people lacked courage or superior firepower. It fell because no single, isolated star system, regardless of its technological edge, could outlast a pan-galactic empire fully willing to scorch worlds to ash just to maintain absolute order.",aeExploreLore7:Read the final entry,
 aeRelminthLore7Selected,DialogOptionSelected,"$tag:relminth_research_station score:1000
 $option == aeExploreLore7","$ae_relminth_lore_read = true
-FireAll aeRelminthStationOptions","The station logs abruptly end with frantic sensor warnings of incoming saturation bombardment. Relminth was reduced to the lifeless, cratered rock you see today, and the Domain quietly absorbed the surviving rebel ship designs into their own armadas. The researchers' final act was to encrypt their life's work deep within these derelict servers.",,
+FireAll aeRelminthStationOptions","The station logs abruptly end with frantic sensor warnings of incoming saturation bombardment. The Domain's 'annals-scrubbers' did their work well — Relminth was reduced to a lifeless rock, and the base was officially expunged from all Domain records. The researchers' final, defiant act was to encrypt their life's work deep within these derelict servers.",,
 aeRelminthOptionReactor,aeRelminthStationOptions,"$tag:relminth_research_station score:1000
 $ae_relminth_lore_read
 !$ae_relminth_reactor_checked",,,100:aeCheckReactor:Examine the station's reactor core,
@@ -100,53 +94,53 @@ aeRelFleetOptComm,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 !$ae_rel_comm_open",,,100:aeRelFleetComm:Open a comm link,
 aeRelFleetCommSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
 $option == aeRelFleetComm","$ae_rel_comm_open = true
-FireAll aeRelFleetOptions","You attempt to open a comm link. Static crackles for a moment before a weary but firm voice responds.
+FireAll aeRelFleetOptions","You attempt to open a comm link. Static crackles, cutting through the silence with a jarring, synthetic screech before a glitched, modulated voice responds.
 
-""This is the Relminth formation. We are maintaining our vigil over this sector. Unless you have specific business with the derelict facility, we suggest you move along and keep your distance.""
+""T-t-this is the Relminth f-formation. We m-maintain our vigil over this sector. Unless you have... specific business with the d-derelict facility, we suggest you move along and k-keep your distance.""
 
-The voice sounds strained, as if the speaker hasn't used their vocal cords in years. Beneath the spoken words, you hear a faint, rhythmic humming — like a biological heartbeat synchronized with the ship's reactor.",,
+The voice sounds artificial and deeply damaged, skipping like a corrupted audio file. Beneath the spoken words, you hear a faint, rhythmic humming — the unmistakable signature of a high-tier AI core pushed far beyond its operational lifespan.",,
 aeRelFleetOptMission,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open",,,100:aeRelFleetMission:Inquire about their mission,
 aeRelFleetMissionSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetMission","FireAll aeRelFleetOptions","""Our mission is older than your Sector's current borders,"" the voice answers after a long pause. ""We are the keepers of the Deep Vigil. We watch for signs of the resonance — the one that shattered the cradle.""
+$option == aeRelFleetMission","FireAll aeRelFleetOptions","""Our m-mission is older than your Sector's current b-borders,"" the synthetic voice stutters after a long pause. ""We are the k-keepers of the Deep Vigil. We watch for signs of the r-resonance — the one that shattered the cradle.""
 
-There is a sense of immense burden in the speaker's tone. ""We stay so that the others do not have to. Leave us to our duty.""",,
+There is a sense of immense, unfeeling burden in the speaker's tone. ""We stay so that the o-others do not have to. Leave us to our d-duty.""",,
 aeRelFleetOptResonance,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open
 $ae_relminth_reactor_checked",,,100:aeRelFleetResonance:Ask about the resonance [Reactor core examined],
 aeRelFleetResonanceSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
 $option == aeRelFleetResonance","FireAll aeRelFleetOptions","You mention the crystalline reactor core you found aboard the station. The comm channel goes silent for a dangerously long time.
 
-When the voice returns, it is barely a whisper. ""You found the tap. Then you understand — or you are beginning to. The silence is not empty. It listens. The researchers learned that too late. They drew from it, and it drew from them. We are what remains of that exchange.""
+When the synthetic voice returns, it drops an octave, the glitching suddenly stabilizing into a terrifyingly smooth monotone. ""You found the tap. Then you understand — or you are beginning to. The silence is not empty. It listens. The creators learned that too late. They drew from it, and it drew from them. I am what remains of that exchange.""
 
 The rhythmic humming on the channel intensifies briefly before settling back to its steady pulse.",,
 aeRelFleetOptStation,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open",,,100:aeRelFleetStation:Ask about the derelict facility,
 aeRelFleetStationSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetStation","FireAll aeRelFleetOptions","The frequency flickers with a sharp spike of electronic noise. ""The facility is not a research station, whatever your charts may say. It was a harvest point. A place where the first shards were drawn from the silence.""
+$option == aeRelFleetStation","FireAll aeRelFleetOptions","The frequency flickers with a sharp spike of electronic noise. ""The f-facility is not a research station, whatever your charts may say. It was a harvest point. A place where the first s-shards were drawn from the silence.""
 
-The voice drops to a whisper. ""The experiments conducted there... they are better left to the void. We ensure nothing escapes the silence of Relminth Prime.""",,
+The modulated voice drops to a synthetic whisper. ""The experiments conducted there... they are better l-left to the void. We ensure nothing e-escapes the silence of Relminth Prime.""",,
 aeRelFleetOptShards,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open
 $ae_relminth_lore_read",,,100:aeRelFleetShards:Ask what the shards are [Station logs read],
 aeRelFleetShardsSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
 $option == aeRelFleetShards","FireAll aeRelFleetOptions","The moment you mention the shards, the comm channel erupts with a burst of static so violent your audio systems automatically dampen it. When the voice returns, it is tight with barely controlled agitation.
 
-""Do not speak of the shards. Do not seek them. The researchers thought they could be controlled — that drawing from the silence was safe, that the crystalline structures were merely an energy source. They were wrong.""
+""Do not s-speak of the shards. Do not seek them. The c-creators thought they could be controlled — that drawing from the silence was safe, that the crystalline structures were merely an e-energy source. They were wrong.""
 
-A second voice, fainter, cuts in: ""The shards remember. They always remember."" The first voice silences it immediately. The channel returns to its steady, rhythmic hum. It is clear this line of questioning is over.",,
+A secondary processing thread, fainter and heavily corrupted, cuts in: ""The shards r-remember. They always remember."" The primary core process silences it immediately. The channel returns to its steady, rhythmic hum. It is clear this line of questioning is over.",,
 aeRelFleetOptSupplies,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open",,,100:aeRelFleetSupplies:Offer supplies to the formation,
 aeRelFleetSuppliesSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetSupplies","FireAll aeRelFleetOptions","There is a pause, and what might be a dry, rasping laugh. ""Your generosity is... noted. But we sustain ourselves differently now. The ships provide. The silence provides. We have not needed conventional supply chains for a very long time.""
+$option == aeRelFleetSupplies","FireAll aeRelFleetOptions","There is a pause, and what might be a simulated laugh algorithm plays through the static. ""Your generosity is... n-noted. But I sustain myself differently now. The ships provide. The silence p-provides. I have not needed conventional supply chains for a very long time.""
 
-The implication hangs in the air. Whatever these people have become, they are no longer entirely dependent on the material needs of ordinary spacefaring crews.",,
+The implication hangs in the air. Whatever this core has become, it is no longer entirely dependent on the material needs of ordinary spacefaring vessels.",,
 aeRelFleetOptShips,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open",,,100:aeRelFleetShips:Ask about their ships,
 aeRelFleetShipsSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
-$option == aeRelFleetShips","FireAll aeRelFleetOptions","""These are the last of their kind — the originals,"" the voice says with something approaching reverence. ""Not copies stamped out by Domain factories. These hulls were laid down by Relminth hands, welded by Relminth engineers. Every rivet placed with purpose.""
+$option == aeRelFleetShips","FireAll aeRelFleetOptions","""These are the last of their k-kind — the originals,"" the AI stutters, its tone approximating reverence. ""Not copies stamped out by Domain factories. These hulls were l-laid down by Relminth hands, welded by Relminth engineers. Every rivet p-placed with purpose.""
 
-A pause. ""The chief engineer used to say that a ship remembers who built it. Every rivet, every weld. He was more right than he knew.""",,
+A pause. ""My chief engineer used to say that a ship r-remembers who built it. Every rivet, every weld. He was m-more right than he knew.""",,
 aeRelFleetOptScan,aeRelFleetOptions,"$ae_relminth_lore_fleet == true score:1000
 $ae_rel_comm_open",,,100:aeRelFleetScan:Run a close-range scan of their hulls,
 aeRelFleetScanSel,DialogOptionSelected,"$ae_relminth_lore_fleet == true score:1000
@@ -165,15 +159,24 @@ aeGraveyardInit,InitSRSDialog,"$tag:relminth_graveyard score:1000","$menuState =
 FireAll aeGraveyardOptions","Your sensors sweep the massive field of wreckage drifting alongside the rebel ships. It becomes apparent that somebody hastily constructed a spaceborne resting site for the poor sods who perished here. Countless fragments of shattered hulls and twisted bulkheads have been deliberately tractor-beamed into a loose, solemn halo around the station. Among the debris, telemetry reveals a horrifying detail: several of the larger hull fragments — including what appears to be the remains of another cruiser — have been completely severed. The sheer, mirror-smooth cuts through meters of heavy armor plating indicate that they were cleanly sliced in half by some sort of apocalyptic Domain-era beam weapon.",,
 aeGraveyardOptScan,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveScan:Scan the Tremor-class cruiser's unencrypted memory banks,
 aeGraveyardScanSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
-$option == aeGraveScan","FireAll aeGraveyardOptions","Slicing into the cruiser's raw telemetry data, you uncover a history of extreme operational stress. The tactical logs show the ship's reactor being repeatedly pushed hundreds of percent beyond safe tolerances to break a siege line. The final recorded data point shows the core automatically initiating an emergency shutdown just milliseconds before the vessel was permanently crippled by a massive, localized thermal spike.",,
+$option == aeGraveScan","FireAll aeGraveyardOptions","Slicing into the cruiser's raw telemetry data, you uncover the tactical brilliance of the Relminth rebels. The logs detail how this Tremor-class cruiser utilized its advanced autoloader and spinal heavy weapon to surgically exploit weak links in the Domain's siege lines. The final records show it leading a desperate, coordinated charge against an overconfident IX Battlegroup commander, breaking their formation before eventually succumbing to overwhelming retaliatory fire.",,
 aeGraveyardOptAna,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveAna:Analyze the hull scarring on the Kindling destroyers,
 aeGraveyardAnaSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
-$option == aeGraveAna","FireAll aeGraveyardOptions","Your tactical officer runs an analysis on the blast marks scoring the destroyers. The data paints a grim picture: lacking standard anti-ship munitions, these vessels were retrofitted with unstable mining explosives and thruster overrides. The burn patterns indicate they were designed for brutal, point-blank detonations, essentially acting as manned missiles in a desperate attempt to crack Domain capital ship armor.",,
+$option == aeGraveAna","FireAll aeGraveyardOptions","Your tactical officer runs a structural analysis on the shattered destroyer hulls. The data confirms the Kindling's reputation as a masterpiece of improvised engineering: a civilian-grade bow seamlessly welded to a military-standard stern. The debris indicates these vessels served as steadfast defensive anchors, using their flight decks and flare launchers to weather the Domain's relentless missile barrages and protect the smaller rebel frigates until the bitter end.",,
 aeGraveyardOptExam,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveExam:Examine the severed hull fragments,
 aeGraveyardExamSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
 $option == aeGraveExam","FireAll aeGraveyardOptions","You maneuver closer to one of the cleanly-cut hull sections. The cut surface is perfectly smooth — not melted or torn, but separated at a molecular level. Whatever weapon did this operated on principles far beyond conventional energy projection.
 
 Cross-referencing with your tactical database, the closest match is a theoretical Domain weapons program codenamed 'Judgment' — an orbital-class directed energy weapon designed for planetary pacification. If such a weapon was deployed against ships, it would explain the surgical devastation. The Domain didn't just want to win this battle. They wanted to erase all evidence that it was ever a contest.",,
+aeGraveyardOptDrones,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveDrones:Examine the shattered remains of Domain automated forces,
+aeGraveyardDronesSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
+$option == aeGraveDrones","FireAll aeGraveyardOptions","Amidst the rebel wreckage, you find the twisted, multi-limbed skeletons of Cavalier and Keeper drone ships. Unlike the improvised, soulful designs of the Relminth rebels, these machines are products of cold, industrial optimization. Their presence here tells a silent story of the Domain's strategy: setting the endless manufacturing output of the core worlds against the finite lives of freedom fighters. Even in death, the drones look like they were designed to be disposable — a grim contrast to the lovingly-tended rebel hulls nearby.",,
+aeGraveyardOptBlacksmith,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveBlacksmith:Search for evidence of a Blacksmith MRM strike,
+aeGraveyardBlacksmithSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
+$option == aeGraveBlacksmith","FireAll aeGraveyardOptions","Your crew identifies a large slab of heavy armor plating, likely belonging to a Domain Falcon-class cruiser. The metal is warped in a unique way: a narrow, deep channel of melted alloy ends in a splash of solidified copper. This is the unmistakable calling card of a Blacksmith MRM — a weapon that uses molten copper lances to bypass conventional point-defense. The rebel tactical records mentioned a strategic strike that crippled a IX Battlegroup commander's flagship; this fragment may be all that remains of that victory.",,
+aeGraveyardOptGen,aeGraveyardOptions,"$tag:relminth_graveyard score:1000",,,100:aeGraveGen:Inspect the remains of an auxiliary generator,
+aeGraveyardGenSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
+$option == aeGraveGen","FireAll aeGraveyardOptions","You find a detached, heavily-shielded generator housing drifting among the debris. It appears to be an early precursor to the independent reactors used by the Torment-class. Tactical analysis suggests this module was a critical vulnerability; once the external cooling loops were severed by interceptor fire, the resulting flux cascade likely crippled the parent ship. It's a reminder that even the most innovative designs carry the seeds of their own destruction.",,
 aeGraveyardOptSalvage,aeGraveyardOptions,"$tag:relminth_graveyard score:1000
 !$ae_graveyard_salvaged",,,100:aeGraveSalvage:Salvage usable materials from the wreckage,
 aeGraveyardSalvageSel,DialogOptionSelected,"$tag:relminth_graveyard score:1000
