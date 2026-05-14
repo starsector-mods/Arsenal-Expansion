@@ -71,22 +71,19 @@ aeRelminthPrimeOpen,OpenInteractionDialog,"$id == relminth_prime score:1000","Sh
 FireBest InitSRSDialog",,,
 aeRelminthPrimeInit,InitSRSDialog,"$id == relminth_prime score:1000","$menuState = main 0
 FireAll aeRelminthPrimeOptions","The surface of Relminth Prime is nothing but a charred, lifeless expanse of craters and radioactive glass. The Domain's saturation bombardment was so thorough that the crust itself was shattered in places, exposing veins of molten rock that have long since cooled into jagged obsidian ridges. No colonization will ever be possible here.",,
-aeRelminthPrimeOptCraters,aeRelminthPrimeOptions,"$id == relminth_prime score:1000
-!$ae_relminth_craters_scanned",,,100:aeRelPrimeCraters:Scan the bombardment craters,
+aeRelminthPrimeOptCraters,aeRelminthPrimeOptions,"$id == relminth_prime score:1000",,,100:aeRelPrimeCraters:Scan the bombardment craters,
 aeRelminthPrimeCratersSel,DialogOptionSelected,"$id == relminth_prime score:1000
 $option == aeRelPrimeCraters","$ae_relminth_craters_scanned = true
 FireAll aeRelminthPrimeOptions","Your sensors map the crater patterns across the planet's surface. The bombardment was conducted in three distinct waves — the first targeted military installations, the second struck civilian population centers, and the third was a systematic grid pattern designed to ensure nothing survived.
 
 Weapon signature analysis reveals a mix of standard kinetic bombardment munitions and something far more exotic: concentrated thermal lances consistent with an orbital-class beam weapon of extraordinary power. The same weapon type appears to have been responsible for the cleanly-severed hull fragments in the nearby debris field. Whatever the Domain deployed here, it was designed to make an example that would echo across the stars.",,
-aeRelminthPrimeOptRuins,aeRelminthPrimeOptions,"$id == relminth_prime score:1000
-!$ae_relminth_ruins_searched",,,100:aeRelPrimeRuins:Search for surface ruins,
+aeRelminthPrimeOptRuins,aeRelminthPrimeOptions,"$id == relminth_prime score:1000",,,100:aeRelPrimeRuins:Search for surface ruins,
 aeRelminthPrimeRuinsSel,DialogOptionSelected,"$id == relminth_prime score:1000
 $option == aeRelPrimeRuins","$ae_relminth_ruins_searched = true
 FireAll aeRelminthPrimeOptions","Beneath the layers of radioactive glass, your deep-penetrating scanners detect the faint outlines of what was once a thriving civilization. The ghostly shapes of city blocks, transit networks, and industrial districts are still visible — fossilized in the planet's vitrified crust like insects trapped in amber.
 
 One signature stands out: a massive underground complex, likely a shipyard or heavy manufacturing facility. Its deepest levels may have partially survived the bombardment, though the radiation levels make any recovery operation impossible with current technology. This was where the Hailfyre autofactory once operated, producing the rebel frigates that would later be absorbed into Domain fleets.",,
-aeRelminthPrimeOptLand,aeRelminthPrimeOptions,"$id == relminth_prime score:1000
-!$ae_relminth_landing_attempted",,,100:aeRelPrimeLand:Attempt to land,
+aeRelminthPrimeOptLand,aeRelminthPrimeOptions,"$id == relminth_prime score:1000",,,100:aeRelPrimeLand:Attempt to land,
 aeRelminthPrimeLandSel,DialogOptionSelected,"$id == relminth_prime score:1000
 $option == aeRelPrimeLand","$ae_relminth_landing_attempted = true
 FireAll aeRelminthPrimeOptions","Your navigation officer plots a landing trajectory, but the readings come back immediately prohibitive. The surface radiation exceeds safe exposure limits by a factor of several hundred — even with full environmental shielding, your crew would begin experiencing acute symptoms within minutes of landing.

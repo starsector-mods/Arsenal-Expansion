@@ -44,17 +44,17 @@ public class RelminthFleetManager implements EveryFrameScript {
             if (!fleet.getMemoryWithoutUpdate().getBoolean("$ae_relminth_repositioned")) {
                 SectorEntityToken planet = system.getEntityById("relminth_prime");
                 if (planet != null) {
-                    fleet.setCircularOrbit(planet, 90f, 400f, 45f);
+                    fleet.setCircularOrbit(planet, 45f, 600f, 45f);
                 } else {
-                    fleet.setLocation(station.getLocation().x + 200f, station.getLocation().y + 200f);
+                    fleet.setLocation(station.getLocation().x + 300f, station.getLocation().y + 300f);
                 }
                 fleet.clearAssignments();
-                fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");
+                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
                 fleet.getMemoryWithoutUpdate().set("$ae_relminth_repositioned", true);
             }
 
             if (fleet.getCurrentAssignment() == null) {
-                fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");
+                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
             }
         }
     }
@@ -109,14 +109,14 @@ public class RelminthFleetManager implements EveryFrameScript {
         
         SectorEntityToken planet = system.getEntityById("relminth_prime");
         if (planet != null) {
-            fleet.setCircularOrbit(planet, 90f, 400f, 45f); // 45 degrees ahead of station
+            fleet.setCircularOrbit(planet, 45f, 600f, 45f); // Further out than station
         } else {
-            fleet.setLocation(station.getLocation().x + 200f, station.getLocation().y + 200f);
+            fleet.setLocation(station.getLocation().x + 300f, station.getLocation().y + 300f);
         }
         
         fleet.addTag("relminth_lore_fleet_tag");
         system.addEntity(fleet);
         
-        fleet.addAssignment(FleetAssignment.HOLD, station, 1000000f, "Drifting");
+        fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
     }
 }

@@ -79,7 +79,7 @@ public class Relminth {
         SectorEntityToken debris = system.addTerrain(Terrain.DEBRIS_FIELD, params);
         debris.setName("Relminth Graveyard");
         debris.setDiscoverable(true);
-        debris.setCircularOrbit(planet1, 45, 400, 45); // orbit with the station
+        debris.setCircularOrbit(planet1, 60, 400, 45); // orbit with the station, but slightly offset
         debris.setId("relminth_debris");
         debris.addTag("relminth_graveyard");
 
