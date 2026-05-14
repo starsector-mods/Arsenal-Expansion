@@ -1,4 +1,5 @@
 CREDITS:
+Inventor Raccoon for the original mod
 Alex, David and Stian for creating Starsector
 AxleMC131 for various kindly donated/free to use sprites
 Medikohl and HELMUT for creating the original versions of sprites I updated
