@@ -60,12 +60,13 @@ public class RelminthFleetManager implements EveryFrameScript {
                     fleet.setLocation(station.getLocation().x + 300f, station.getLocation().y + 300f);
                 }
                 fleet.clearAssignments();
-                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
+                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Holding Orbit in Asteroid Field");
                 fleet.getMemoryWithoutUpdate().set("$ae_relminth_repositioned", true);
             }
 
-            if (fleet.getCurrentAssignment() == null) {
-                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
+            if (fleet.getCurrentAssignment() == null || !"Holding Orbit in Asteroid Field".equals(fleet.getCurrentAssignment().getCustom())) {
+                fleet.clearAssignments();
+                fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Holding Orbit in Asteroid Field");
             }
         }
     }
@@ -134,6 +135,6 @@ public class RelminthFleetManager implements EveryFrameScript {
         fleet.addTag("relminth_lore_fleet_tag");
         system.addEntity(fleet);
         
-        fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Drifting");
+        fleet.addAssignment(FleetAssignment.HOLD, null, 1000000f, "Holding Orbit in Asteroid Field");
     }
 }
