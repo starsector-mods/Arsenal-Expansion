@@ -1,3 +1,10 @@
+Version 1.5.7 (May 15 2026) - Classic Branch
+- Removed the Sierra and Omicron content, including associated factions, ships, systems, abilities, and hullmods
+- Added "Rugged" hullmod to ships
+- Added "Ballistic Rangefinder" to Vanquish built-in hullmods
+- Updated projectile trails and overhauled mission map layout
+- Updated sprite loading paths and adjusted ship/module data definitions
+
 Version 1.5.6 (May 12 2026)
 - Updated to 0.98a-RC8
 - Removed all IX Battlegroup content (ships, variants, system, and faction)
