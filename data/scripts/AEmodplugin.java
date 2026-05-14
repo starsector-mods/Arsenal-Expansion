@@ -76,6 +76,13 @@ public class AEmodplugin extends BaseModPlugin {
                     relminth.addScript(new RelminthFleetManager(relminth, station));
                 }
             }
+
+            // Retroactively tag the debris field for the graveyard interaction
+            SectorEntityToken debris = relminth.getEntityById("relminth_debris");
+            if (debris != null && !debris.hasTag("relminth_graveyard")) {
+                debris.addTag("relminth_graveyard");
+                debris.setName("Relminth Graveyard");
+            }
         }
     }
 

@@ -83,6 +83,7 @@ public class RelminthFleetManager implements EveryFrameScript {
         fleet.setNoFactionInName(true); // Don't show "Relminth Derelict Formation"
         
         fleet.getFleetData().addFleetMember("tremor_assault").getVariant().addTag(Tags.SHIP_RECOVERABLE);
+        fleet.getFleetData().addFleetMember("torment_strike").getVariant().addTag(Tags.SHIP_RECOVERABLE);
         fleet.getFleetData().addFleetMember("kindling_cs").getVariant().addTag(Tags.SHIP_RECOVERABLE);
         fleet.getFleetData().addFleetMember("kindling_lancer").getVariant().addTag(Tags.SHIP_RECOVERABLE);
         fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);

@@ -77,10 +77,11 @@ public class Relminth {
         params.source = DebrisFieldSource.MIXED;
         params.baseSalvageXP = 500; // base XP for scavenging in field
         SectorEntityToken debris = system.addTerrain(Terrain.DEBRIS_FIELD, params);
-        debris.setName("Relminth Debris Field");
+        debris.setName("Relminth Graveyard");
         debris.setDiscoverable(true);
         debris.setCircularOrbit(planet1, 45, 400, 45); // orbit with the station
         debris.setId("relminth_debris");
+        debris.addTag("relminth_graveyard");
 
         // Generate hyperspace jump points and clean up hyperspace
         system.autogenerateHyperspaceJumpPoints(true, true);
