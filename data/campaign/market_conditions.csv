@@ -1,0 +1,2 @@
+name,id,tags,planetary,decivRemove,script,desc,icon,order
+Abandoned Station,ae_relminth_abandoned_station,,,TRUE,com.fs.starfarer.api.impl.campaign.econ.AbandonedStation,The station is fairly pristine and shows no signs of looting for spare parts.,graphics/icons/markets/abandoned.png,130

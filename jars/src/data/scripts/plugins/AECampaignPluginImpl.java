@@ -23,6 +23,9 @@ public class AECampaignPluginImpl extends BaseCampaignPlugin {
 		if (interactionTarget.hasTag("relminth_graveyard")) {
 			return new PluginPick<InteractionDialogPlugin>(new RuleBasedInteractionDialogPluginImpl(), PickPriority.MOD_SPECIFIC);
 		}
+		if (interactionTarget.hasTag("relminth_ruin")) {
+			return new PluginPick<InteractionDialogPlugin>(new RuleBasedInteractionDialogPluginImpl(), PickPriority.MOD_SPECIFIC);
+		}
 		return null;
 	}
 }

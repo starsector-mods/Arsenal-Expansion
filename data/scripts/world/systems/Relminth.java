@@ -7,6 +7,7 @@ import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.campaign.JumpPointAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.Conditions;
@@ -111,8 +112,51 @@ public class Relminth {
         if (wreck3 != null) { wreck3.setCircularOrbit(planet1, 45, 430, 45); wreck3.setDiscoverable(true); wreck3.addTag("relminth_graveyard"); }
 
 
+        // Custom jump point closer to the center
+        JumpPointAPI jumpPoint = com.fs.starfarer.api.Global.getFactory().createJumpPoint("relminth_jump", "Relminth Jump-point");
+        jumpPoint.setCircularOrbit(system.getEntityById("relminth"), 180, 4000f, 200);
+        jumpPoint.setRelatedPlanet(planet1);
+        jumpPoint.setStandardWormholeToHyperspaceVisual();
+        system.addEntity(jumpPoint);
+
+        // Makeshift Warning Beacon
+        SectorEntityToken beacon = system.addCustomEntity("relminth_beacon", "Makeshift Warning Beacon", Entities.WARNING_BEACON, Factions.NEUTRAL);
+        if (beacon != null) {
+            beacon.setCircularOrbitPointingDown(system.getEntityById("relminth"), 180 + 10, 4000f, 200);
+            beacon.setCustomDescriptionId("ae_makeshift_warning_beacon");
+        }
+        
+        // Inactive Gate
+        SectorEntityToken gate = system.addCustomEntity("relminth_gate", "Relminth Gate", Entities.INACTIVE_GATE, Factions.NEUTRAL);
+        if (gate != null) {
+            gate.setCircularOrbit(system.getEntityById("relminth"), 270, 4500f, 300);
+            gate.addTag("relminth_ruin");
+        }
+        
+        // Makeshift Structures
+        SectorEntityToken relay = system.addCustomEntity("relminth_relay", "Makeshift Comm Relay", "ae_relminth_relay", Factions.NEUTRAL);
+        if (relay != null) {
+            relay.setCircularOrbitPointingDown(system.getEntityById("relminth"), 45, 2500f, 120);
+            relay.addTag("relminth_ruin");
+            relay.getMemoryWithoutUpdate().set(MemFlags.OBJECTIVE_NON_FUNCTIONAL, true);
+        }
+        
+        SectorEntityToken buoy = system.addCustomEntity("relminth_buoy", "Makeshift Nav Buoy", "ae_relminth_buoy", Factions.NEUTRAL);
+        if (buoy != null) {
+            buoy.setCircularOrbitPointingDown(system.getEntityById("relminth"), 135, 3200f, 150);
+            buoy.addTag("relminth_ruin");
+            buoy.getMemoryWithoutUpdate().set(MemFlags.OBJECTIVE_NON_FUNCTIONAL, true);
+        }
+        
+        SectorEntityToken array = system.addCustomEntity("relminth_sensor", "Makeshift Sensor Array", "ae_relminth_array", Factions.NEUTRAL);
+        if (array != null) {
+            array.setCircularOrbitPointingDown(system.getEntityById("relminth"), 315, 3500f, 180);
+            array.addTag("relminth_ruin");
+            array.getMemoryWithoutUpdate().set(MemFlags.OBJECTIVE_NON_FUNCTIONAL, true);
+        }
+
         // Generate hyperspace jump points and clean up hyperspace
-        system.autogenerateHyperspaceJumpPoints(true, true);
+        system.autogenerateHyperspaceJumpPoints(false, false);
         
         HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
         NebulaEditor editor = new NebulaEditor(plugin);

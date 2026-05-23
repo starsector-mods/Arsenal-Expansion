@@ -4,8 +4,8 @@
 		"contrailParticleSizeMult":4,
 		"contrailParticleDuration":1,
 		"contrailParticleFinalSizeMult":2.5,
-		"contrailMaxSpeedMult":0.5f,
-		"contrailAngularVelocityMult":0f,
+		"contrailMaxSpeedMult":0.5,
+		"contrailAngularVelocityMult":0,
 		"contrailColor":[165,100,255,25],
 		"contrailCampaignColor":[165,100,255,25],
 		"type":"GLOW" # GLOW or SMOKE
