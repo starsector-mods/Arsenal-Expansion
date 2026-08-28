@@ -103,9 +103,7 @@ public class RelminthFleetManager implements EveryFrameScript {
         fleet.getFleetData().addFleetMember("hailfyre_elite").getVariant().addTag(Tags.SHIP_RECOVERABLE);
 
         // Ensure commander is an AI core
-        com.fs.starfarer.api.characters.PersonAPI aiCore = Global.getSector().getFaction("relminth").createRandomPerson();
-        aiCore.setAICoreId(com.fs.starfarer.api.impl.campaign.ids.Commodities.ALPHA_CORE);
-        aiCore.setPortraitSprite(Global.getSettings().getSpriteName("characters", "alpha_core"));
+        com.fs.starfarer.api.characters.PersonAPI aiCore = Misc.getAICoreOfficerPlugin(com.fs.starfarer.api.impl.campaign.ids.Commodities.ALPHA_CORE).createPerson(com.fs.starfarer.api.impl.campaign.ids.Commodities.ALPHA_CORE, "relminth", new Random());
         aiCore.setName(new com.fs.starfarer.api.characters.FullName("Custodian", "Core", com.fs.starfarer.api.characters.FullName.Gender.ANY));
         fleet.setCommander(aiCore);
 
