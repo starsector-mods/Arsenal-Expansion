@@ -9,6 +9,5 @@
 	"spriteName":"graphics/ships/ae_pigeon_d.png",
 	"tags":["pirates, independent, scavengers"],
 	"builtInMods":["degraded_engines","faulty_grid"],
-	"builtInWeapons":{
-    },
+	"builtInWeapons":{}
 }

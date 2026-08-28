@@ -18,6 +18,5 @@
 	"removeBuiltInMods":[], 		# hullmod ids
 	"removeBuiltInWeapons":[], 		# weapon slot ids
 	"builtInMods":["fourteenth"],
-	"builtInWeapons":{
-    },
+	"builtInWeapons":{}
 }

@@ -9,6 +9,5 @@
 	"spriteName":"graphics/ships/ae_scrapper_d.png",
 	"tags":["pirates"],
 	"builtInMods":[],
-	"builtInWeapons":{
-    },
+	"builtInWeapons":{}
 }
