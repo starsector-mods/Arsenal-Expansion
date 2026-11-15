@@ -4,7 +4,7 @@
     "author": "Inventor Raccoon & the volkflower",
     "version": "1.5.7",
     "description": "A collection of ships and fighter wings added to the Sector",
-    "gameVersion": "0.98a-RC8",
+    "gameVersion": "0.98.5a-RC6",
     "dependencies": [
         {
             "id": "lw_lazylib",
