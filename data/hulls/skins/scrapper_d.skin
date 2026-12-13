@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 1,
 	"baseHullId":"ae_scrapper",
 	"skinHullId":"scrapper_d",
 	"hullName":"Scrapper (D)",

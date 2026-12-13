@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 1,
 	"baseHullId":"ae_pigeon",
 	"skinHullId":"pigeon_d",
 	"hullName":"Pigeon (D)",
