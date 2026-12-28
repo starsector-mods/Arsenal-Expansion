@@ -3,7 +3,7 @@ package data.hullmods;
 
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 
-public class RelminthAutoloader extends com.fs.starfarer.api.combat.BaseHullMod
+public class HailfyreAutoloader extends com.fs.starfarer.api.combat.BaseHullMod
 {
   public static final float ROF_BONUS = 40.0F;
   public static final float FLUX_REDUCTION = 30.0F;

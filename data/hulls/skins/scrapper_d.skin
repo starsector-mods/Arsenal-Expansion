@@ -1,14 +1,19 @@
 {
-	"parts/dmod": 1,
-	"baseHullId":"ae_scrapper",
-	"skinHullId":"scrapper_d",
-	"hullName":"Scrapper (D)",
-	"descriptionId":"ae_scrapper",
-	"descriptionPrefix":"Ships that would be decomissioned in quieter times now see widespread use throughout the Sector. The hull designation for such ships is usually tagged with a \"D\", for \"damaged\" or \"defective\".",
-	"fleetPoints":5,
-	"baseValueMult":.7,
-	"spriteName":"graphics/ships/ae_scrapper_d.png",
-	"tags":["pirates"],
-	"builtInMods":[],
-	"builtInWeapons":{}
+    "parts/dmod": 1,
+    "baseHullId": "ae_scrapper",
+    "skinHullId": "scrapper_d",
+    "hullName": "Scrapper (D)",
+    "descriptionId": "ae_scrapper",
+    "descriptionPrefix": "Ships that would be decomissioned in quieter times now see widespread use throughout the Sector. The hull designation for such ships is usually tagged with a \"D\", for \"damaged\" or \"defective\".",
+    "fleetPoints": 4,
+    "ordnancePoints": 45,
+    "baseValueMult": 0.7,
+    "spriteName": "graphics/ships/ae_scrapper_d.png",
+    "tags": [
+        "pirates"
+    ],
+    "builtInMods": [
+        "degraded_engines"
+    ],
+    "builtInWeapons": {}
 }

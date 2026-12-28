@@ -1,26 +1,54 @@
 {
-	"specClass":"beam",
-	#"beamEffect":"com.fs.starfarer.api.impl.combat.IonBeamEffect",
-	"id":"ae_gravitonlance",
-	"type":"ENERGY",
-	"size":"SMALL",
-	"turretSprite":"graphics/weapons/ae_gravitonlance_turret.png",
-	"turretGlowSprite":"graphics/weapons/ae_gravitonlance_turret_glow.png",
-	"hardpointSprite":"graphics/weapons/ae_gravitonlance_turret.png",
-	"hardpointGlowSprite":"graphics/weapons/ae_gravitonlance_turret_glow.png",
-	"turretOffsets":[10, 0],
-	"turretAngleOffsets":[0],
-	"hardpointOffsets":[15, 0],
-	"hardpointAngleOffsets":[0],
-	"fringeColor":[5,135,175,255],
-	"coreColor":[200,225,255,255],
-	"glowColor":[25,215,255,255],
-	"width":16.0,
-	"textureType":ROUGH,
-	#"textureType":["graphics/fx/beam_chunky_fringe.png","graphics/fx/beam_chunky_core.png"],
-	"textureScrollSpeed":72.0,
-	"pixelsPerTexel":5.0,
-	"pierceSet":[PROJECTILE_FF,PROJECTILE_NO_FF,PROJECTILE_FIGHTER,MISSILE_FF,MISSILE_NO_FF],
-	#"fireSoundOne":"phase_beam_intro",
-	"fireSoundTwo":"phase_beam_loop",	
+    "specClass": "beam",
+    "id": "ae_gravitonlance",
+    "type": "ENERGY",
+    "size": "SMALL",
+    "turretSprite": "graphics/weapons/ae_gravitonlance_turret.png",
+    "turretGlowSprite": "graphics/weapons/ae_gravitonlance_turret_glow.png",
+    "hardpointSprite": "graphics/weapons/ae_gravitonlance_turret.png",
+    "hardpointGlowSprite": "graphics/weapons/ae_gravitonlance_turret_glow.png",
+    "turretOffsets": [
+        10,
+        0
+    ],
+    "turretAngleOffsets": [
+        0
+    ],
+    "hardpointOffsets": [
+        15,
+        0
+    ],
+    "hardpointAngleOffsets": [
+        0
+    ],
+    "fringeColor": [
+        5,
+        135,
+        175,
+        255
+    ],
+    "coreColor": [
+        200,
+        225,
+        255,
+        255
+    ],
+    "glowColor": [
+        25,
+        215,
+        255,
+        255
+    ],
+    "width": 16.0,
+    "textureType": "ROUGH",
+    "textureScrollSpeed": 72.0,
+    "pixelsPerTexel": 5.0,
+    "pierceSet": [
+        "PROJECTILE_FF",
+        "PROJECTILE_NO_FF",
+        "PROJECTILE_FIGHTER",
+        "MISSILE_FF",
+        "MISSILE_NO_FF"
+    ],
+    "fireSoundTwo": "phase_beam_loop"
 }

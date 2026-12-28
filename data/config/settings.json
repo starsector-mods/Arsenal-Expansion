@@ -1,29 +1,30 @@
 {
-    "plugins":{
-		"AEProjectileTrailHandlerPlugin":"data.scripts.plugins.AEProjectileTrailHandlerPlugin"
-	},  
-	"ruleCommandPackages":[
-		"data.scripts.campaign.rulecmd"
-	],
-
-	"redMinionTextColor":[255,0,0,255],
-	
-	"designTypeColors":{
-		"Relminth":[245,150,30,255]
-	},
-	
-	"graphics":{
-		"AE_fx":{
-			"projectile_trail_standard":"graphics/fx/ae_projectile_contrail.png",
-			"projectile_trail_fuzzy":"graphics/fx/ae_projectile_contrail_fuzzy.png",
-			"projectile_trail_weave":"graphics/fx/ae_projectile_contrail_weave.png",
-			"ae_effectcircle1":"graphics/fx/ae_effectcircle1.png"
-		},
-		"AE_portraits":{
-			"portrait_red":"graphics/portraits/ae_portrait_red.png"
-		},
-		"blueprint_packages":{
-			"ae_relminth_package":"graphics/icons/cargo/ae_blueprint_relminth.png"
-		}
-	}
+    "plugins": {
+        "AEProjectileTrailHandlerPlugin": "data.scripts.plugins.AEProjectileTrailHandlerPlugin"
+    },
+    "redMinionTextColor": [
+        255,
+        0,
+        0,
+        255
+    ],
+    "designTypeColors": {
+        "Relminth": [
+            245,
+            150,
+            30,
+            255
+        ]
+    },
+    "graphics": {
+        "AE_fx": {
+            "projectile_trail_standard": "graphics/fx/ae_projectile_contrail.png",
+            "projectile_trail_fuzzy": "graphics/fx/ae_projectile_contrail_fuzzy.png",
+            "projectile_trail_weave": "graphics/fx/ae_projectile_contrail_weave.png",
+            "ae_effectcircle1": "graphics/fx/ae_effectcircle1.png"
+        },
+        "AE_portraits": {
+            "portrait_red": "graphics/portraits/ae_portrait_red.png"
+        }
+    }
 }

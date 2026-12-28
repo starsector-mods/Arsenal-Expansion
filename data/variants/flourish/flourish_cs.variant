@@ -1,56 +1,59 @@
 {
-  "displayName": "Close Support",
-  "fluxCapacitors": 7,
-  "fluxVents": 8,
-  "goalVariant": true,
-  "hullId": "ae_flourish",
-  "hullMods": [
-    "targetingunit",
-    "stabilizedshieldemitter"
-  ],
-  "permaMods": [],
-  "quality": 0.5,
-  "variantId": "flourish_cs",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "railgun",
-        "WS 003": "railgun"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 001": "ae_pulserocket",
-        "WS 004": "ae_pulserocket"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 007": "ae_autoblaster"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 005": "lrpdlaser",
-        "WS 006": "lrpdlaser"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "wings": [],
-  "modules": [
-		{"WS 010": "ae_flourish_undershield"},
-    ]
+    "displayName": "Close Support",
+    "fluxCapacitors": 7,
+    "fluxVents": 8,
+    "goalVariant": true,
+    "hullId": "ae_flourish",
+    "hullMods": [
+        "targetingunit",
+        "stabilizedshieldemitter"
+    ],
+    "permaMods": [],
+    "quality": 0.5,
+    "variantId": "flourish_cs",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "railgun",
+                "WS 003": "railgun"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "ae_pulserocket",
+                "WS 004": "ae_pulserocket"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 007": "ae_autoblaster"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 005": "lrpdlaser",
+                "WS 006": "lrpdlaser"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {}
+        }
+    ],
+    "wings": [],
+    "modules": [
+        {
+            "WS 010": "ae_flourish_undershield"
+        }
+    ],
+    "sMods": []
 }

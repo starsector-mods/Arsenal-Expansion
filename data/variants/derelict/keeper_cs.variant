@@ -1,33 +1,36 @@
 {
-  "displayName": "Close Support",
-  "fluxCapacitors": 4,
-  "fluxVents": 5,
-  "hullId": "ae_keeper",
-  "hullMods": [
-    "missleracks"
-  ],
-  "quality": 0,
-  "variantId": "keeper_cs",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 001": "pilum"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "ae_miniflak",
-        "WS 003": "vulcan",
-        "WS 004": "vulcan"
-      }
-    }
-  ],
-  "wings": [
+    "displayName": "Close Support",
+    "fluxCapacitors": 4,
+    "fluxVents": 5,
+    "hullId": "ae_keeper",
+    "hullMods": [
+        "missleracks"
+    ],
+    "quality": 0,
+    "variantId": "keeper_cs",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "pilum"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "ae_miniflak",
+                "WS 003": "vulcan",
+                "WS 004": "vulcan"
+            }
+        }
+    ],
+    "wings": [
         "brattice_wing",
         "parapet_wing"
-  ]
+    ],
+    "goalVariant": true,
+    "permaMods": [],
+    "sMods": []
 }

@@ -10,6 +10,9 @@ public class DecoyWeapons extends com.fs.starfarer.api.combat.BaseHullMod {
     public DecoyWeapons() {}
 
     public void applyEffectsBeforeShipCreation(com.fs.starfarer.api.combat.ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getBeamWeaponDamageMult().modifyPercent(id, 1f - (DAMAGE_REDUCTION));
+        stats.getBeamWeaponDamageMult().modifyMult(id, 0f);
+        stats.getBallisticWeaponDamageMult().modifyMult(id, 0f);
+        stats.getEnergyWeaponDamageMult().modifyMult(id, 0f);
+        stats.getMissileWeaponDamageMult().modifyMult(id, 0f);
     }
 }

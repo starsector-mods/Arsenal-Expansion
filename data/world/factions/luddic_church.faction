@@ -1,8 +1,7 @@
 {
-    "priorityShips":{
-		"hulls":[
-			"ae_vanquish",
-		],
-	},
-},
-
+    "priorityShips": {
+        "hulls": [
+            "ae_vanquish"
+        ]
+    }
+}

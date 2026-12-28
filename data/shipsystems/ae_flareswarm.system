@@ -1,10 +1,8 @@
 {
-	"id":"ae_flareswarm",
-	"type":"WEAPON",
-	"aiType":"CUSTOM",
-	
-	"aiScript":"data.shipsystems.scripts.ai.AESwarmFlareLauncherAI",
-	
-	"weaponDataId":"ae_flarelauncher_swarm",
-	"outOfUsesSound":"gun_out_of_ammo",
+    "id": "ae_flareswarm",
+    "type": "WEAPON",
+    "aiType": "CUSTOM",
+    "aiScript": "data.shipsystems.scripts.ai.AESwarmFlareLauncherAI",
+    "weaponDataId": "ae_flarelauncher_swarm",
+    "outOfUsesSound": "gun_out_of_ammo"
 }

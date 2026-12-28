@@ -1,1 +1,1 @@
-name,id,category,tags,baseChance,rare,illegal,econ icon,dynamic,basePrice,demandClass,baseValue,order,icon,sound id pickup,sound id drop,stack size,stackable,player selectable,utility,extra data
+name,id,demand class,base price,sell price mult,export value,price variability,utility,origin,tags,stack size,cargo space,icon,sound id,sound id drop,order,economyTier,econUnitOrigUnused,econUnit,baseRaidDanger,eU * base value,iconWidthMult,plugin,desc

@@ -1,64 +1,65 @@
 {
-  "displayName": "Assault",
-  "fluxCapacitors": 32,
-  "fluxVents": 50,
-  "goalVariant": true,
-  "hullId": "ae_theseus",
-  "hullMods": [
-    "targetingunit"
-  ],
-  "permaMods": [],
-  "quality": 0,
-  "variantId": "theseus_assault",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 001": "squall"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 012": "heatseeker",
-        "WS 013": "heatseeker"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "autopulse",
-        "WS 003": "autopulse"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 006": "heavyneedler",
-        "WS 007": "heavyneedler",
-        "WS 010": "ae_autoblaster",
-        "WS 011": "ae_autoblaster",
-        "WS 014": "ae_autoblaster",
-        "WS 015": "ae_autoblaster"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 004": "guardian",
-        "WS 005": "guardian",
-        "WS 008": "heavyburst",
-        "WS 009": "heavyburst",
-        "WS 016": "pdburst",
-        "WS 017": "pdburst",
-        "WS 018": "pdburst"
-      }
-    }
-  ],
-  "wings": []
+    "displayName": "Assault",
+    "fluxCapacitors": 43,
+    "fluxVents": 50,
+    "goalVariant": true,
+    "hullId": "ae_theseus",
+    "hullMods": [
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "quality": 0,
+    "variantId": "theseus_assault",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "squall"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 012": "heatseeker",
+                "WS 013": "heatseeker"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "autopulse",
+                "WS 003": "autopulse"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "heavyneedler",
+                "WS 007": "heavyneedler",
+                "WS 010": "ae_autoblaster",
+                "WS 011": "ae_autoblaster",
+                "WS 014": "ae_autoblaster",
+                "WS 015": "ae_autoblaster"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 004": "guardian",
+                "WS 005": "guardian",
+                "WS 008": "heavyburst",
+                "WS 009": "heavyburst",
+                "WS 016": "pdburst",
+                "WS 017": "pdburst",
+                "WS 018": "pdburst"
+            }
+        }
+    ],
+    "wings": [],
+    "sMods": []
 }

@@ -1,23 +1,32 @@
 {
-	"parts/dmod": 1,
-	"baseHullId":"ae_pigeon",
-	"skinHullId":"pigeon_xiv",
-	"hullName":"Pigeon (XIV)",
-	"hullDesignation":"Corvette",
-	"descriptionId":"ae_pigeon",
-	"coversColor":[132,124,120,255],
-	"descriptionPrefix":"A survivor of the original 14th Domain Battlegroup which founded the Hegemony, this courier was used to safely deliver key personel and cargo. Radical structural modifications performed using pre-Collapse industrial technology allowed it to take part in heavy combat.",
-	"fleetPoints":5,
-	"ordnancePoints":40,
-	"baseValueMult":1.5,
-	"systemId":"ae_courierjets",
-	"tags":["XIV_bp"],
-	"tech":"XIV Battlegroup",
-	"spriteName":"graphics/ships/ae_pigeon_xiv.png",
-	"removeWeaponSlots":[], 		# ids
-	"removeEngineSlots":[], 		# indices, as engine slots have no id in the .ship file
-	"removeBuiltInMods":[], 		# hullmod ids
-	"removeBuiltInWeapons":[], 		# weapon slot ids
-	"builtInMods":["fourteenth"],
-	"builtInWeapons":{}
+    "parts/dmod": 1,
+    "baseHullId": "ae_pigeon",
+    "skinHullId": "pigeon_xiv",
+    "hullName": "Pigeon (XIV)",
+    "hullDesignation": "Corvette",
+    "descriptionId": "ae_pigeon",
+    "coversColor": [
+        132,
+        124,
+        120,
+        255
+    ],
+    "descriptionPrefix": "A survivor of the original 14th Domain Battlegroup which founded the Hegemony, this courier was used to safely deliver key personel and cargo. Radical structural modifications performed using pre-Collapse industrial technology allowed it to take part in heavy combat.",
+    "fleetPoints": 5,
+    "ordnancePoints": 45,
+    "baseValueMult": 1.5,
+    "systemId": "ae_courierjets",
+    "tags": [
+        "XIV_bp"
+    ],
+    "tech": "XIV Battlegroup",
+    "spriteName": "graphics/ships/ae_pigeon_xiv.png",
+    "removeWeaponSlots": [],
+    "removeEngineSlots": [],
+    "removeBuiltInMods": [],
+    "removeBuiltInWeapons": [],
+    "builtInMods": [
+        "fourteenth"
+    ],
+    "builtInWeapons": {}
 }

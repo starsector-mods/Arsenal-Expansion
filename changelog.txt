@@ -1,8 +1,22 @@
-Version 1.5.6 (May 12 2026)
+Version 1.5.6 - 0.98.5a-RC10 Maintenance (December 28 2026)
+- Rebased on Arsenal-Expansion-v1.5.6.zip and removed Relminth campaign-layer additions while keeping Relminth ships, weapons, wings, descriptions, and design type colors
+- Removed unused ae_relminth_package blueprint item/icon and replaced inert ae_relminth_bp tags with rare_bp
+- Updated mod_info.json gameVersion to 0.98.5a-RC10 and updated CSV schemas (ship_data.csv 59 cols with Domain-grade Parts costs, descriptions.csv 8 cols, commodities.csv 24 cols, special_items.csv 16 cols, salvage_entity_gen_data.csv 19 cols)
+- Set tier=0 on the 8 SYSTEM-hinted fighter/drone/decoy-only weapons while keeping ae_artillery, ae_miniflak, and ae_autoblaster mountable
+- Fixed WillowAi attachment ID (ae_willow_pdm), target-picker bounds, null check, and proximity fuse splash distance
+- Fixed AESympatheticSubsystemsScript and AESympatheticSubsystemsSmallScript singleton state leaks, missing unapply(), modifier key collision, and per-frame ring spawning
+- Fixed RepairDrones description params, DecoyWeapons 0% damage across all weapon types, AEFighterFieldOperations range bonus and description, SlammerDrive/DamperDash/AuxiliaryJets State.OUT fade-out, EvasiveManeuver key/alpha/time handling, AIOverride sound loop and glow cleanup, AEProjectileTrailHandlerPlugin cleanup, PowerRedirect ramp, and FluxGenerator constant usage
+- Removed obsolete ae_settings.ini, incomplete ae_flarelauncher_am_fighter entry, and dead/unreferenced Java stubs
+- Fixed hailfyre_elite (55/55 OP), theseus_assault (310/310 OP), drone_overlord legacy mods key, goalVariant flags, default_ship_roles.json coverage, pigeon_d/pigeon_xiv/scrapper_d skins, LOW_TECH_FIGHTER engine style, arsenalexp_light_data.csv typo/flash cols, stale tips, and strict JSON formatting across all 148 data/config files
+- Rebuilt raccoonarms.jar cleanly on Java 17 (major version 61) with no stale Relminth classes
+
+Version 1.5.6 (May 15 2026) - Classic Branch
+- Removed the Sierra and Omicron content, including associated factions, ships, systems, abilities, and hullmods
+- Added "Rugged" hullmod to ships
+- Added "Ballistic Rangefinder" to Vanquish built-in hullmods
+- Updated projectile trails and overhauled mission map layout
+- Updated sprite loading paths and adjusted ship/module data definitions
 - Updated to 0.98a-RC8
-- Removed all IX Battlegroup content (ships, variants, system, and faction)
-- Removed the "Promise" quest and associated scripts entirely
-- Recompiled JAR using Java 17 build script
 
 Version 1.5.5 (June 5 2022)
 - Increased version number to 0.95.1a

@@ -1,41 +1,48 @@
 {
-  "animationType": "MUZZLE_FLASH",
-  "barrelMode": "ALTERNATING",
-  "displayArcRadius": 400,
-  "fireSoundTwo": "flak_fire",
-  "hardpointAngleOffsets": [
-    0
-  ],
-  "hardpointOffsets": [
-    17.5,
-    0
-  ],
-  "hardpointSprite": "graphics/weapons/ae_miniflak_hardpoint_base.png",
-  "hardpointGunSprite":"graphics/weapons/ae_miniflak_hardpoint_recoil.png",
-  "id": "ae_miniflak",
-  "muzzleFlashSpec": {
-    "length": 20,
-    "particleColor": [
-      255,
-      155,
-      75,
-      225
+    "animationType": "MUZZLE_FLASH",
+    "barrelMode": "ALTERNATING",
+    "displayArcRadius": 400,
+    "fireSoundTwo": "flak_fire",
+    "hardpointAngleOffsets": [
+        0
     ],
-    "particleCount": 20,
-    "particleDuration": 0.25,
-    "particleSizeMin": 12,
-    "particleSizeRange": 16,
-    "spread": 15
-  },
-  "projectileSpecId": "ae_miniflak_shot",
-  "renderHints": [RENDER_BARREL_BELOW],
-  "size": "SMALL",
-  "specClass": "projectile",
-  "textureType": ROUGH,
-  "turretAngleOffsets": [0],
-  "turretOffsets": [12, 0],
-  "turretSprite": "graphics/weapons/ae_miniflak_turret_base.png",
-  "turretGunSprite":"graphics/weapons/ae_miniflak_turret_recoil.png",
-  "visualRecoil":6.0,  # the gun sprites are only used if this is non-0
-  "type": "BALLISTIC"
+    "hardpointOffsets": [
+        17.5,
+        0
+    ],
+    "hardpointSprite": "graphics/weapons/ae_miniflak_hardpoint_base.png",
+    "hardpointGunSprite": "graphics/weapons/ae_miniflak_hardpoint_recoil.png",
+    "id": "ae_miniflak",
+    "muzzleFlashSpec": {
+        "length": 20,
+        "particleColor": [
+            255,
+            155,
+            75,
+            225
+        ],
+        "particleCount": 20,
+        "particleDuration": 0.25,
+        "particleSizeMin": 12,
+        "particleSizeRange": 16,
+        "spread": 15
+    },
+    "projectileSpecId": "ae_miniflak_shot",
+    "renderHints": [
+        "RENDER_BARREL_BELOW"
+    ],
+    "size": "SMALL",
+    "specClass": "projectile",
+    "textureType": "ROUGH",
+    "turretAngleOffsets": [
+        0
+    ],
+    "turretOffsets": [
+        12,
+        0
+    ],
+    "turretSprite": "graphics/weapons/ae_miniflak_turret_base.png",
+    "turretGunSprite": "graphics/weapons/ae_miniflak_turret_recoil.png",
+    "visualRecoil": 6.0,
+    "type": "BALLISTIC"
 }

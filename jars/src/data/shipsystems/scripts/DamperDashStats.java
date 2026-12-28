@@ -12,6 +12,13 @@ public class DamperDashStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
     if (state == State.OUT) {
       stats.getMaxSpeed().unmodify(id);
       stats.getMaxTurnRate().unmodify(id);
+      stats.getAcceleration().modifyPercent(id, 150.0F * effectLevel);
+      stats.getDeceleration().modifyPercent(id, 150.0F * effectLevel);
+      stats.getTurnAcceleration().modifyFlat(id, 20.0F * effectLevel);
+      stats.getTurnAcceleration().modifyPercent(id, 150.0F * effectLevel);
+      stats.getHullDamageTakenMult().modifyMult(id, 1.0F - 0.5F * effectLevel);
+      stats.getArmorDamageTakenMult().modifyMult(id, 1.0F - 0.5F * effectLevel);
+      stats.getEmpDamageTakenMult().modifyMult(id, 1.0F - 0.5F * effectLevel);
     } else {
       stats.getMaxSpeed().modifyFlat(id, 50.0F);
       stats.getAcceleration().modifyPercent(id, 150.0F * effectLevel);

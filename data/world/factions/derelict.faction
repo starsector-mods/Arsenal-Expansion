@@ -1,7 +1,7 @@
 {
-	"knownHullMods":{
-		"hullMods":[
-		    "converted_hangar",
-		],
-	},
-},
+    "knownHullMods": {
+        "hullMods": [
+            "converted_hangar"
+        ]
+    }
+}

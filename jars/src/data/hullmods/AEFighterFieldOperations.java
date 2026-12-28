@@ -19,7 +19,7 @@ public class AEFighterFieldOperations  extends BaseHullMod {
     public static final int SUPPORT_COST_INCREASE = 4;
 
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getFighterWingRange().modifyPercent(id, 0.5f);
+        stats.getFighterWingRange().modifyPercent(id, 50f);
         stats.getDynamic().getMod(Stats.BOMBER_COST_MOD).modifyFlat(id, BOMBER_COST_INCREASE);
         stats.getDynamic().getMod(Stats.FIGHTER_COST_MOD).modifyFlat(id, ALL_FIGHTER_COST_INCREASE);
         stats.getDynamic().getMod(Stats.INTERCEPTOR_COST_MOD).modifyFlat(id, ALL_FIGHTER_COST_INCREASE);
@@ -39,14 +39,14 @@ public class AEFighterFieldOperations  extends BaseHullMod {
     }
 
     public String getDescriptionParam(int index, HullSize hullSize) {
-        if (index == 0) return "25%/50%/50%/75%";
+        if (index == 0) return "4/5/5/10";
         if (index == 1) return "support fighters";
         if (index == 2) return "fighters";
         if (index == 3) return "interceptors";
         if (index == 4) return "bombers";
-        if (index == 5) return "2";
-        if (index == 6) return "30" + "%";
-        if (index == 7) return "50" + "%";
+        if (index == 5) return "50%";
+        if (index == 6) return "30%";
+        if (index == 7) return "50%";
         return null;
     }
 

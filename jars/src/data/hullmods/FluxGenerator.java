@@ -44,8 +44,8 @@ public class FluxGenerator extends com.fs.starfarer.api.combat.BaseHullMod
   }
   
   private void applyStats(float fluxRatio, ShipAPI ship) {
-    ship.getMutableStats().getFluxDissipation().modifyMult(GEN_MOD, 1.0F - fluxRatio * 0.3F);
-    ship.getMutableStats().getFluxCapacity().modifyMult(GEN_MOD, 1.0F - fluxRatio * 0.3F);
+    ship.getMutableStats().getFluxDissipation().modifyMult(GEN_MOD, 1.0F - fluxRatio * FLUX_PENALTY);
+    ship.getMutableStats().getFluxCapacity().modifyMult(GEN_MOD, 1.0F - fluxRatio * FLUX_PENALTY);
   }
   public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
     if (index == 0) return "30";

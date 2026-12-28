@@ -141,35 +141,27 @@ public class WillowAi
     WeaponAPI weapon = missile.getWeapon();
     Map<Integer, MissileAPI> PRIORITYLIST = new HashMap<>();
     Map<Integer, MissileAPI> OTHERSLIST = new HashMap<>();
-    int i = 1;int u = 1;
+    int priorityIdx = 1;
+    int otherIdx = 1;
     List<MissileAPI> potentialTargets = AIUtils.getNearbyEnemyMissiles(missile, 500.0F);
     
-    for (MissileAPI m : potentialTargets)
-    {
-
-
-
-
-
-
-
-      if (Math.abs(MathUtils.getShortestRotation(weapon.getCurrAngle(), VectorUtils.getAngle(weapon.getLocation(), m.getLocation()))) < 10.0F)
-      {
-        PRIORITYLIST.put(Integer.valueOf(u), m);
-        u++;
+    for (MissileAPI m : potentialTargets) {
+      if (weapon != null && Math.abs(MathUtils.getShortestRotation(weapon.getCurrAngle(), VectorUtils.getAngle(weapon.getLocation(), m.getLocation()))) < 10.0F) {
+        PRIORITYLIST.put(Integer.valueOf(priorityIdx), m);
+        priorityIdx++;
       } else {
-        OTHERSLIST.put(Integer.valueOf(i), m);
-        i++;
+        OTHERSLIST.put(Integer.valueOf(otherIdx), m);
+        otherIdx++;
       }
     }
     
     if (!PRIORITYLIST.containsValue((MissileAPI)theTarget)) {
       if (!PRIORITYLIST.isEmpty()) {
-        int chooser = Math.round((float)Math.random() * (i - 1) + 0.5F);
-        theTarget = (CombatEntityAPI)PRIORITYLIST.get(Integer.valueOf(chooser));
+        int chooser = MathUtils.getRandomNumberInRange(1, PRIORITYLIST.size());
+        theTarget = PRIORITYLIST.get(Integer.valueOf(chooser));
       } else if (!OTHERSLIST.isEmpty()) {
-        int chooser = Math.round((float)Math.random() * (u - 1) + 0.5F);
-        theTarget = (CombatEntityAPI)OTHERSLIST.get(Integer.valueOf(chooser));
+        int chooser = MathUtils.getRandomNumberInRange(1, OTHERSLIST.size());
+        theTarget = OTHERSLIST.get(Integer.valueOf(chooser));
       }
     }
     return theTarget;
@@ -200,7 +192,7 @@ public class WillowAi
 
 
 
-        float dist = MathUtils.getDistanceSquared(missile.getLocation(), target.getLocation());
+        float dist = MathUtils.getDistanceSquared(missile.getLocation(), cm.getLocation());
         engine.applyDamage(
           cm, 
           cm.getLocation(), 

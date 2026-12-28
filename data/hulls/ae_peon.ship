@@ -30,7 +30,7 @@
         -10.5,
         13
       ],
-      "style": "LOW_TECH_FIGHTER",
+      "style": "LOW_TECH",
       "width": 7
     },
     {
@@ -41,7 +41,7 @@
         -10.5,
         -13
       ],
-      "style": "LOW_TECH_FIGHTER",
+      "style": "LOW_TECH",
       "width": 7
     },
     {
@@ -52,7 +52,7 @@
         -18.5,
         -0
       ],
-      "style": "LOW_TECH_FIGHTER",
+      "style": "LOW_TECH",
       "width": 8
     }
   ],

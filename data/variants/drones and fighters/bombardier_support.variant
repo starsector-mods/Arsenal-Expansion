@@ -1,28 +1,27 @@
 {
-  "displayName": "Fire Support Bomber",
-  "fluxCapacitors": 0,
-  "fluxVents": 0,
-  "goalVariant": true,
-  "hullId": "ae_bombardier",
-  "hullMods": [],
-  "permaMods": [],
-  "quality": 0.5,
-  "variantId": "bombardier_support",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "ae_artillery"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 001": "vulcan"
-      }
-    }
-  ],
-  "wings": []
+    "displayName": "Fire Support Bomber",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullId": "ae_bombardier",
+    "hullMods": [],
+    "permaMods": [],
+    "quality": 0.5,
+    "variantId": "bombardier_support",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "ae_artillery"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "vulcan"
+            }
+        }
+    ],
+    "wings": []
 }

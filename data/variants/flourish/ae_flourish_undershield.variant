@@ -1,10 +1,12 @@
 {
-  "displayName": "Protective",
-  "fluxCapacitors": 0,
-  "fluxVents": 0,
-  "hullId": "ae_flourish_undershield",
-  "hullMods": [],
-  "quality": 0,
-  "variantId": "ae_flourish_undershield",
-  "weaponGroups": []
+    "displayName": "Protective",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullId": "ae_flourish_undershield",
+    "hullMods": [],
+    "quality": 0,
+    "variantId": "ae_flourish_undershield",
+    "weaponGroups": [],
+    "permaMods": [],
+    "sMods": []
 }

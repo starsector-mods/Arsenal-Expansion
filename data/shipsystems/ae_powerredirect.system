@@ -1,28 +1,25 @@
 {
-	"id":"ae_powerredirect",
-	"type":"SHIELD_MOD",
-	"aiType":"FORTRESS_SHIELD",
-	
-	"statsScript":"data.shipsystems.scripts.PowerRedirectStats",
-	
-	"shieldRingColor":[255,255,255,255],
-	"shieldInnerColor":[153,255,255,155],
-	"shieldThicknessMult":1.2,
-	"shieldFluctuationMult":1.2,
-	
-	#"weaponGlowColor":[153,255,255,0],
-	#"weaponTypes":[ENERGY, BALLISTIC, MISSILE],
-	
-	#"engineGlowColor":[153,255,255,255],
-	
-	"soundFilterType":"LOWPASS",
-	"soundFilterGain":0.75,
-	"soundFilterGainHF":0.0,
-
-	"loopSound":"system_fortress_shield_loop",
-	"outOfUsesSound":"gun_out_of_ammo",	
-	
+    "id": "ae_powerredirect",
+    "type": "SHIELD_MOD",
+    "aiType": "FORTRESS_SHIELD",
+    "statsScript": "data.shipsystems.scripts.PowerRedirectStats",
+    "shieldRingColor": [
+        255,
+        255,
+        255,
+        255
+    ],
+    "shieldInnerColor": [
+        153,
+        255,
+        255,
+        155
+    ],
+    "shieldThicknessMult": 1.2,
+    "shieldFluctuationMult": 1.2,
+    "soundFilterType": "LOWPASS",
+    "soundFilterGain": 0.75,
+    "soundFilterGainHF": 0.0,
+    "loopSound": "system_fortress_shield_loop",
+    "outOfUsesSound": "gun_out_of_ammo"
 }
-
-
-

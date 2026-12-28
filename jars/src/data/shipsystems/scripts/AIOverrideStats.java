@@ -33,26 +33,26 @@ public class AIOverrideStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
       float jitterLevel = effectLevel;
       float maxRangeBonus = 5.0F;
       float jitterRangeBonus = jitterLevel * maxRangeBonus;
+      boolean playedLoop = false;
       for (ShipAPI fighter : getFighters(ship))
         if (!fighter.isHulk()) {
           MutableShipStatsAPI fStats = fighter.getMutableStats();
-          
-
-
 
           fStats.getDamageToFighters().modifyMult(id, 1.0F + 0.35F * effectLevel);
           fStats.getMaxSpeed().modifyMult(id, 1.0F + 0.35F * effectLevel);
           fStats.getAcceleration().modifyMult(id, 1.0F + 0.35F * effectLevel);
           fStats.getDeceleration().modifyMult(id, 1.0F + 0.35F * effectLevel);
           fStats.getTurnAcceleration().modifyMult(id, 1.0F + 0.35F * effectLevel);
-          
-          if (jitterLevel > 0.0F)
-          {
+
+          if (jitterLevel > 0.0F) {
             fighter.setWeaponGlow(effectLevel, Misc.setAlpha(JITTER_UNDER_COLOR, 255), EnumSet.allOf(com.fs.starfarer.api.combat.WeaponAPI.WeaponType.class));
-            
+
             fighter.setJitterUnder(KEY_JITTER, JITTER_COLOR, jitterLevel, 3, 0.0F, jitterRangeBonus);
-            fighter.setJitter(KEY_JITTER, JITTER_UNDER_COLOR, jitterLevel, 2, 0.0F, 0.0F + jitterRangeBonus * 1.0F);
-            Global.getSoundPlayer().playLoop("system_targeting_feed_loop", ship, 1.0F, 1.0F, fighter.getLocation(), fighter.getVelocity());
+            fighter.setJitter(KEY_JITTER, JITTER_UNDER_COLOR, jitterLevel, 2, 0.0F, jitterRangeBonus);
+            if (!playedLoop) {
+              Global.getSoundPlayer().playLoop("system_targeting_feed_loop", ship, 1.0F, 1.0F, ship.getLocation(), ship.getVelocity());
+              playedLoop = true;
+            }
           }
         }
     }
@@ -88,6 +88,7 @@ public class AIOverrideStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
         fStats.getAcceleration().unmodify(id);
         fStats.getDeceleration().unmodify(id);
         fStats.getTurnAcceleration().unmodify(id);
+        fighter.setWeaponGlow(0.0F, Misc.setAlpha(JITTER_UNDER_COLOR, 255), EnumSet.allOf(com.fs.starfarer.api.combat.WeaponAPI.WeaponType.class));
       }
     }
   }

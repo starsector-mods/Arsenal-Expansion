@@ -1,9 +1,8 @@
 {
-	"hullFrequency":{
-		"hulls":{
-			"ae_flourish":10,
-			"ae_theseus":5,
-		},
-	},
-},
-
+    "hullFrequency": {
+        "hulls": {
+            "ae_flourish": 10,
+            "ae_theseus": 5
+        }
+    }
+}

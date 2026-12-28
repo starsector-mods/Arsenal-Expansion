@@ -1,25 +1,24 @@
 {
-  "displayName": "Warp Fighter",
-  "fluxCapacitors": 0,
-  "fluxVents": 0,
-  "goalVariant": true,
-  "hullId": "ae_daemon",
-  "hullMods": [
-    "no_weapon_flux",
-    "advancedshieldemitter"
-  ],
-  "permaMods": [],
-  "quality": 0,
-  "variantId": "daemon_fighter",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 001": "ae_autoblaster",
-        "WS 002": "ae_autoblaster"
-      }
-    }
-  ],
-  "wings": []
+    "displayName": "Warp Fighter",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullId": "ae_daemon",
+    "hullMods": [
+        "no_weapon_flux",
+        "advancedshieldemitter"
+    ],
+    "permaMods": [],
+    "quality": 0,
+    "variantId": "daemon_fighter",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "ae_autoblaster",
+                "WS 002": "ae_autoblaster"
+            }
+        }
+    ],
+    "wings": []
 }

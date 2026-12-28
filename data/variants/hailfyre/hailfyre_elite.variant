@@ -1,47 +1,48 @@
 {
-  "displayName": "Elite",
-  "fluxCapacitors": 10,
-  "fluxVents": 10,
-  "goalVariant": true,
-  "hullId": "ae_hailfyre",
-  "hullMods": [
-    "stabilizedshieldemitter",
-    "targetingunit"
-  ],
-  "permaMods": [],
-  "quality": 0.6,
-  "variantId": "hailfyre_elite",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 001": "heavyac"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 002": "harpoon_single",
-        "WS 003": "sabot_single"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 004": "lightag",
-        "WS 005": "lightag"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 006": "ae_miniflak"
-      }
-    }
-  ],
-  "wings": []
+    "displayName": "Elite",
+    "fluxCapacitors": 8,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "ae_hailfyre",
+    "hullMods": [
+        "stabilizedshieldemitter",
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "quality": 0.6,
+    "variantId": "hailfyre_elite",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "heavyac"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 002": "harpoon_single",
+                "WS 003": "sabot_single"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 004": "lightag",
+                "WS 005": "lightag"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "ae_miniflak"
+            }
+        }
+    ],
+    "wings": [],
+    "sMods": []
 }

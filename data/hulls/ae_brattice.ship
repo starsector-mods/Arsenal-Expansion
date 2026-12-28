@@ -27,7 +27,7 @@
         -9.5,
         4.5
       ],
-      "style": "LOW_TECH_FIGHTER",
+      "style": "LOW_TECH",
       "width": 5
     },
     {
@@ -38,7 +38,7 @@
         -9.5,
         -4.5
       ],
-      "style": "LOW_TECH_FIGHTER",
+      "style": "LOW_TECH",
       "width": 5
     }
   ],

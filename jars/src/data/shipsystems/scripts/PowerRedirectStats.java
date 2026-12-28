@@ -12,13 +12,11 @@ public class PowerRedirectStats extends com.fs.starfarer.api.impl.combat.BaseShi
   public PowerRedirectStats() {}
   
   public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
-    effectLevel = 1.0F;
-    stats.getShieldDamageTakenMult().modifyMult(id, SHIELD_DAMAGE_MULT * effectLevel);
-    stats.getEnergyShieldDamageTakenMult().modifyMult(id, EN_DAMAGE_MULT * effectLevel);
-    stats.getKineticShieldDamageTakenMult().modifyMult(id, KE_DAMAGE_MULT * effectLevel);
-    stats.getHighExplosiveShieldDamageTakenMult().modifyMult(id, HE_DAMAGE_MULT * effectLevel);
-    stats.getMaxSpeed().modifyMult(id, SPEED_MULT * effectLevel);
-
+    stats.getShieldDamageTakenMult().modifyMult(id, 1.0F - (1.0F - SHIELD_DAMAGE_MULT) * effectLevel);
+    stats.getEnergyShieldDamageTakenMult().modifyMult(id, 1.0F - (1.0F - EN_DAMAGE_MULT) * effectLevel);
+    stats.getKineticShieldDamageTakenMult().modifyMult(id, 1.0F - (1.0F - KE_DAMAGE_MULT) * effectLevel);
+    stats.getHighExplosiveShieldDamageTakenMult().modifyMult(id, 1.0F - (1.0F - HE_DAMAGE_MULT) * effectLevel);
+    stats.getMaxSpeed().modifyMult(id, 1.0F - (1.0F - SPEED_MULT) * effectLevel);
   }
   
   public void unapply(MutableShipStatsAPI stats, String id) {

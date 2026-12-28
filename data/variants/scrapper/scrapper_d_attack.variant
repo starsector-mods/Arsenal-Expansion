@@ -1,37 +1,40 @@
 {
-  "displayName": "Attack",
-  "fluxCapacitors": 8,
-  "fluxVents": 10,
-  "hullId": "scrapper_d",
-  "hullMods": [
-    "extendedshieldemitter"
-  ],
-  "quality": 0,
-  "variantId": "scrapper_d_attack",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 003": "lightag",
-        "WS 004": "lightdualac"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 001": "sabot",
-        "WS 002": "harpoon"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 005": "ae_miniflak",
-        "WS 006": "lightdualmg"
-      }
-    }
-  ]
+    "displayName": "Attack",
+    "fluxCapacitors": 8,
+    "fluxVents": 10,
+    "hullId": "scrapper_d",
+    "hullMods": [
+        "extendedshieldemitter"
+    ],
+    "quality": 0,
+    "variantId": "scrapper_d_attack",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "lightag",
+                "WS 004": "lightdualac"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "sabot",
+                "WS 002": "harpoon"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 005": "ae_miniflak",
+                "WS 006": "lightdualmg"
+            }
+        }
+    ],
+    "goalVariant": true,
+    "permaMods": [],
+    "sMods": []
 }

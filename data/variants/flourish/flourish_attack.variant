@@ -1,56 +1,59 @@
 {
-  "displayName": "Fast Attack",
-  "fluxCapacitors": 7,
-  "fluxVents": 10,
-  "goalVariant": true,
-  "hullId": "ae_flourish",
-  "hullMods": [
-    "unstable_injector"
-  ],
-  "permaMods": [],
-  "quality": 0.5,
-  "variantId": "flourish_attack",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "irpulse",
-        "WS 003": "irpulse"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 001": "swarmer",
-        "WS 004": "swarmer"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 006": "amblaster"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 005": "ioncannon"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 007": "pdburst"
-      }
-    }
-  ],
-  "wings": [],
-  "modules": [
-		{"WS 010": "ae_flourish_undershield"},
-    ]
+    "displayName": "Fast Attack",
+    "fluxCapacitors": 7,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "ae_flourish",
+    "hullMods": [
+        "unstable_injector"
+    ],
+    "permaMods": [],
+    "quality": 0.5,
+    "variantId": "flourish_attack",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "irpulse",
+                "WS 003": "irpulse"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "swarmer",
+                "WS 004": "swarmer"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "amblaster"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 005": "ioncannon"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 007": "pdburst"
+            }
+        }
+    ],
+    "wings": [],
+    "modules": [
+        {
+            "WS 010": "ae_flourish_undershield"
+        }
+    ],
+    "sMods": []
 }

@@ -27,11 +27,11 @@ public class RepairDrones extends BaseHullMod
   }
   
   public String getDescriptionParam(int index, HullSize hullSize) {
-    if (index == 0) return "10";
-    if (index == 1) return "1";
-    if (index == 2) return "0.75";
-    if (index == 3) return "0.6";
-    if (index == 4) return "0.4";
+    if (index == 0) return "1";
+    if (index == 1) return "0.75";
+    if (index == 2) return "0.6";
+    if (index == 3) return "0.4";
+    if (index == 4) return "40";
     return null;
   }
 }

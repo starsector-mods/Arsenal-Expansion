@@ -1,55 +1,63 @@
-// a bit of this is relying on Tartiflette's code - I'd probably credit him for this rather than me. I just adapted it into a slightly more straightforward format
+// Adapted from Tartiflette's area buff ship system pattern
 package data.shipsystems.scripts;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
-import org.magiclib.util.MagicRender;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
+import org.magiclib.util.MagicRender;
 
-import java.awt.*;
-import java.util.ArrayList;
+import java.awt.Color;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AESympatheticSubsystemsSmallScript extends BaseShipSystemScript {
 
-    private ShipAPI ship;
-    private ShipSystemAPI system;
-    protected Object STATUSKEY1 = new Object();
-    private final IntervalUtil timer = new IntervalUtil(3f, 4f);
-    private List<ShipAPI> buffed = new ArrayList<>();
-    public final float BUFF_RANGE = 0.25f;
+    private static final float RANGE = 475f;
+    private static final float RING_DIAMETER = 1250f;
+    private static final String BUFF_PREFIX = "sympatheticsubsystems_small_";
+    private static final String RING_TIMER_PREFIX = "ae_symp_small_ring_";
 
-    protected void maintainStatus(ShipAPI ship, State state, float effectLevel) {
-        float level = effectLevel;
+    @SuppressWarnings("unchecked")
+    private Set<ShipAPI> getBuffedSet(CombatEngineAPI engine, String buffKey) {
+        Object existing = engine.getCustomData().get(buffKey);
+        if (existing instanceof Set) {
+            return (Set<ShipAPI>) existing;
+        }
+        Set<ShipAPI> set = new HashSet<>();
+        engine.getCustomData().put(buffKey, set);
+        return set;
     }
 
+    private IntervalUtil getRingTimer(CombatEngineAPI engine, String timerKey) {
+        Object existing = engine.getCustomData().get(timerKey);
+        if (existing instanceof IntervalUtil) {
+            return (IntervalUtil) existing;
+        }
+        IntervalUtil timer = new IntervalUtil(0.45f, 0.55f);
+        timer.forceIntervalElapsed();
+        engine.getCustomData().put(timerKey, timer);
+        return timer;
+    }
+
+    @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
-
-        float level = effectLevel;
-
-        if (stats.getEntity() instanceof ShipAPI) {
-            ship = (ShipAPI) stats.getEntity();
-            id = id + "_" + ship.getId();
-        } else {
+        if (!(stats.getEntity() instanceof ShipAPI)) {
+            return;
+        }
+        CombatEngineAPI engine = Global.getCombatEngine();
+        if (engine == null || engine.isPaused()) {
             return;
         }
 
-        boolean visible = MagicRender.screenCheck(0.1f, ship.getLocation());
-
-        maintainStatus(ship, state, effectLevel);
-
-        // range
-        List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, 475);
-        List<ShipAPI> previous = new ArrayList<>(buffed);
-
-        if (Global.getCombatEngine().isPaused()) {
-            return;
-        }
+        ShipAPI ship = (ShipAPI) stats.getEntity();
+        String buffKey = BUFF_PREFIX + ship.getId();
+        String timerKey = RING_TIMER_PREFIX + ship.getId();
 
         if (state == State.COOLDOWN || state == State.IDLE) {
             unapply(stats, id);
@@ -57,92 +65,99 @@ public class AESympatheticSubsystemsSmallScript extends BaseShipSystemScript {
         }
 
         if (state == State.ACTIVE || state == State.IN) {
-
-            //for (ShipAPI affected : nearby){
-            //    applyBuff(affected, ship, level, visible);
-            //}
-
-            MagicRender.objectspace(
-                    // this needs to be loaded in settings.json, and then you can just stick in the file path
-                    Global.getSettings().getSprite("AE_fx", "ae_effectcircle1"),
-                    // what the ring will be centered on. In this case, the ship using the system. what "ship" means
-                    // was determined in the second part of this public void thingamajig.
-                    ship,
-                    new Vector2f(),
-                    new Vector2f(),
-                    // the radius of the circle will be about half this
-                    new Vector2f(1250, 1250),
-                    new Vector2f(-100, -100),
-                    0,
-                    120,
-                    // set to true to make the ring turn with the ship
-                    false,
-                    // the color, obviously. I don't think the alpha value really works, instead I'm using a
-                    // very transparent sprite
-                    new Color(155, 155, 0, 55),
-                    true,
-                    0.5f,
-                    0f,
-                    0.5f,
-                    true
-            );
+            IntervalUtil ringTimer = getRingTimer(engine, timerKey);
+            ringTimer.advance(engine.getElapsedInLastFrame());
+            if (ringTimer.intervalElapsed() && MagicRender.screenCheck(0.1f, ship.getLocation())) {
+                MagicRender.objectspace(
+                        Global.getSettings().getSprite("AE_fx", "ae_effectcircle1"),
+                        ship,
+                        new Vector2f(),
+                        new Vector2f(),
+                        new Vector2f(RING_DIAMETER, RING_DIAMETER),
+                        new Vector2f(-100f, -100f),
+                        0f,
+                        120f,
+                        false,
+                        new Color(155, 155, 0, 55),
+                        true,
+                        0.5f,
+                        0f,
+                        0.5f,
+                        true
+                );
+            }
         }
 
         if (state == State.ACTIVE) {
+            Set<ShipAPI> buffed = getBuffedSet(engine, buffKey);
+            List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, RANGE);
+            Set<ShipAPI> current = new HashSet<>(nearby);
 
-            if(!nearby.isEmpty()){
-                for(ShipAPI affected : nearby){
-                    //new affected ship
-                    if(!previous.contains(affected)){
-                        applyBuff(affected, ship, level, visible);
-                        buffed.add(affected);
-                    }
-                    //affected ship already present
-                    if(previous.contains(affected)){
-                        previous.remove(affected);
-                        //in case another Ascension tried to remove the Leech form that ship
-                        applyBuff(affected, ship, level, visible);
-                    }
-                }
-                //remaining ships get unleeched
-                if(!previous.isEmpty()){
-                    for(ShipAPI s : previous){
-                        buffed.remove(s);
-                        unapplyBuff(s);
-                    }
-                }
-            } else if(!buffed.isEmpty()){
-                //no ship in range, make sure to unleech all ships
-                for(ShipAPI affected : buffed){
-                    unapplyBuff(affected);
-                }
-                buffed.clear();
+            for (ShipAPI affected : current) {
+                applyBuff(affected, buffKey);
             }
 
+            buffed.removeIf(s -> {
+                if (!current.contains(s)) {
+                    unapplyBuff(s, buffKey);
+                    return true;
+                }
+                return false;
+            });
+
+            buffed.addAll(current);
         }
     }
 
-    private void applyBuff(ShipAPI ship, ShipAPI source, float level, boolean visible){
-        ship.setJitter(ship, Color.YELLOW, 0.1f, 3, 5);
-        ship.getMutableStats().getMaxSpeed().modifyFlat("sympatheticsubsystems", 15);
-        ship.getMutableStats().getZeroFluxSpeedBoost().modifyFlat("sympatheticsubsystems", -15);
-        ship.getMutableStats().getShieldDamageTakenMult().modifyMult("sympatheticsubsystems", 0.9f);
-        ship.getMutableStats().getShieldUpkeepMult().modifyMult("sympatheticsubsystems", 0.75f);
-        ship.getMutableStats().getPhaseCloakActivationCostBonus().modifyMult("sympatheticsubsystems", 0.75f);
-        ship.getMutableStats().getPhaseCloakUpkeepCostBonus().modifyMult("sympatheticsubsystems", 0.8f);
-        ship.getMutableStats().getCRLossPerSecondPercent().modifyMult("sympatheticsubsystems", 0.75f);
+    @Override
+    public void unapply(MutableShipStatsAPI stats, String id) {
+        if (!(stats.getEntity() instanceof ShipAPI)) {
+            return;
+        }
+        CombatEngineAPI engine = Global.getCombatEngine();
+        if (engine == null) {
+            return;
+        }
+
+        ShipAPI ship = (ShipAPI) stats.getEntity();
+        String buffKey = BUFF_PREFIX + ship.getId();
+        String timerKey = RING_TIMER_PREFIX + ship.getId();
+
+        Object existing = engine.getCustomData().remove(buffKey);
+        if (existing instanceof Set) {
+            for (Object obj : (Set<?>) existing) {
+                if (obj instanceof ShipAPI) {
+                    unapplyBuff((ShipAPI) obj, buffKey);
+                }
+            }
+        }
+        engine.getCustomData().remove(timerKey);
     }
 
-    private void unapplyBuff(ShipAPI ship){
-        ship.getMutableStats().getMaxSpeed().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getZeroFluxSpeedBoost().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getShieldDamageTakenMult().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getShieldUpkeepMult().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getPhaseCloakActivationCostBonus().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getPhaseCloakUpkeepCostBonus().unmodify("sympatheticsubsystems");
-        ship.getMutableStats().getCRLossPerSecondPercent().unmodify("sympatheticsubsystems");
+    private void applyBuff(ShipAPI target, String buffKey) {
+        target.setJitter(target, Color.YELLOW, 0.1f, 3, 5);
+        MutableShipStatsAPI s = target.getMutableStats();
+        s.getMaxSpeed().modifyFlat(buffKey, 15f);
+        s.getZeroFluxSpeedBoost().modifyFlat(buffKey, -15f);
+        s.getShieldDamageTakenMult().modifyMult(buffKey, 0.9f);
+        s.getShieldUpkeepMult().modifyMult(buffKey, 0.75f);
+        s.getPhaseCloakActivationCostBonus().modifyMult(buffKey, 0.75f);
+        s.getPhaseCloakUpkeepCostBonus().modifyMult(buffKey, 0.8f);
+        s.getCRLossPerSecondPercent().modifyMult(buffKey, 0.75f);
     }
 
+    private void unapplyBuff(ShipAPI target, String buffKey) {
+        MutableShipStatsAPI s = target.getMutableStats();
+        s.getMaxSpeed().unmodify(buffKey);
+        s.getZeroFluxSpeedBoost().unmodify(buffKey);
+        s.getShieldDamageTakenMult().unmodify(buffKey);
+        s.getShieldUpkeepMult().unmodify(buffKey);
+        s.getPhaseCloakActivationCostBonus().unmodify(buffKey);
+        s.getPhaseCloakUpkeepCostBonus().unmodify(buffKey);
+        s.getCRLossPerSecondPercent().unmodify(buffKey);
+    }
+
+    @Override
     public StatusData getStatusData(int index, State state, float effectLevel) {
         if (index == 0) {
             return new StatusData("enhancing allies' performance", false);

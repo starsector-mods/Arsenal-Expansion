@@ -36,9 +36,6 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
     //Used when doing dual-core sprites
     private Map<DamagingProjectileAPI, Float> projectileTrailIDs2 = new WeakHashMap<>();
 
-    //Used for the Equity
-    private Map<DamagingProjectileAPI, Float> projectileTrailIDs3 = new WeakHashMap<>();
-
     //--------------------------------------THESE ARE ALL MAPS FOR DIFFERENT VISUAL STATS FOR THE TRAILS: THEIR NAMES ARE FAIRLY SELF_EXPLANATORY---------------------------------------------------
     private static final Map<String, Float> TRAIL_DURATIONS_IN = new HashMap<String, Float>();
     static {
@@ -117,6 +114,7 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
     public void init(CombatEngineAPI engine) {
         //Reinitialize the lists
         projectileTrailIDs.clear();
+        projectileTrailIDs2.clear();
     }
 
     @Override
@@ -156,7 +154,7 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
                         TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), true,
                         TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null, com.fs.starfarer.api.combat.CombatEngineLayers.CONTRAILS_LAYER, 1f);
 
-            if (specID.contains("ae_edict_shot")) {
+            if ("ae_edict_shot".equals(specID)) {
                 //If we haven't already started a second trail for this projectile, get an ID for it
                 if (projectileTrailIDs2.get(proj) == null) {
                     projectileTrailIDs2.put(proj, MagicTrailPlugin.getUniqueID());

@@ -11,8 +11,11 @@ public class SlammerDriveStats extends com.fs.starfarer.api.impl.combat.BaseShip
   public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
     if (state == State.OUT) {
       stats.getMaxSpeed().unmodify(id);
+      stats.getAcceleration().unmodify(id);
+      stats.getHullDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);
+      stats.getArmorDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);
+      stats.getEmpDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);
     } else {
-      effectLevel = 1.0F;
       stats.getHullDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);
       stats.getArmorDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);
       stats.getEmpDamageTakenMult().modifyMult(id, 1.0F - 0.75F * effectLevel);

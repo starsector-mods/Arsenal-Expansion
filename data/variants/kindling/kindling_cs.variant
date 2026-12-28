@@ -1,46 +1,47 @@
 {
-  "displayName": "Close Support",
-  "fluxCapacitors": 14,
-  "fluxVents": 14,
-  "goalVariant": true,
-  "hullId": "ae_kindling",
-  "hullMods": [
-    "targetingunit"
-  ],
-  "permaMods": [],
-  "quality": 0.5,
-  "variantId": "kindling_cs",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 001": "hveldriver"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 003": "ae_artillery"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "gravitonbeam"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 004": "lrpdlaser"
-      }
-    }
-  ],
-  "wings": [
-    "swallow_wing"
-  ]
+    "displayName": "Close Support",
+    "fluxCapacitors": 14,
+    "fluxVents": 14,
+    "goalVariant": true,
+    "hullId": "ae_kindling",
+    "hullMods": [
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "quality": 0.5,
+    "variantId": "kindling_cs",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "hveldriver"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 003": "ae_artillery"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "gravitonbeam"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 004": "lrpdlaser"
+            }
+        }
+    ],
+    "wings": [
+        "swallow_wing"
+    ],
+    "sMods": []
 }

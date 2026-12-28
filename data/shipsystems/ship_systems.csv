@@ -14,6 +14,5 @@ Flicker Escort,ae_flickerescort,,,,,,,,1,0.1,0,,0,0,,,,,,,,,,,,,graphics/icons/h
 Evasive Maneuver,ae_evasivemaneuver,,,,,,,,,,0.1,2,0.1,3,,,,,TRUE,,,,TRUE,TRUE,,,graphics/icons/hullsys/phase_cloak.png
 EMP Emitter (Fighter),ae_emp_fighter,,,,,,0.2,,,,0.3,4,0.3,6.5,,,,,TRUE,,,,TRUE,,,,graphics/icons/hullsys/emp_emitter.png
 Projection,ae_projection,,,,,,,,,,2,0,0.5,8,,,,,,,,,,,,,graphics/icons/hullsys/displacer.png
-Flare Launcher,ae_flarelauncher_am_fighter,,,,,,,,,,,,,5,,,,,,,,,,,,,graphics/icons/hullsys/flare_launcher.png
 Plasma Burn (Single),ae_microburn_single,1,,,,,,,,,0.5,0.5,0.5,10,,,,,,,TRUE,TRUE,,,,,graphics/icons/hullsys/burn_drive.png
 Phase Skimmer,ae_dreamskimmer,,,,,,,,3,0.1,0.25,,0.25,0,,TRUE,,TRUE,,,,,,,,,graphics/icons/hullsys/displacer.png

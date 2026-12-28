@@ -1,73 +1,76 @@
 {
-  "displayName": "Elite",
-  "fluxCapacitors": 11,
-  "fluxVents": 40,
-  "goalVariant": true,
-  "hullId": "ae_vanquish",
-  "hullMods": [
-    "targetingunit",
-    "stabilizedshieldemitter",
-    "turretgyros"
-  ],
-  "permaMods": [],
-  "quality": 0.8,
-  "variantId": "vanquish_elite",
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 001": "gauss",
-        "WS 002": "gauss"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS 003": "harpoonpod",
-        "WS 011": "heatseeker"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 006": "heavymauler",
-        "WS 008": "heavymauler",
-        "WS 012": "railgun",
-        "WS 014": "lightag",
-        "WS 016": "lightag",
-        "WS 018": "railgun"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 007": "heavymauler",
-        "WS 009": "heavymauler",
-        "WS 013": "railgun",
-        "WS 015": "lightag",
-        "WS 017": "lightag",
-        "WS 019": "railgun"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 004": "dualflak",
-        "WS 005": "dualflak",
-        "WS 010": "dualflak",
-        "WS 020": "lightmg",
-        "WS 021": "lightmg",
-        "WS 022": "lightmg",
-        "WS 023": "lightmg",
-        "WS 024": "vulcan",
-        "WS 025": "vulcan"
-      }
-    }
-  ],
-  "wings": ["talon_wing"]
+    "displayName": "Elite",
+    "fluxCapacitors": 11,
+    "fluxVents": 40,
+    "goalVariant": true,
+    "hullId": "ae_vanquish",
+    "hullMods": [
+        "targetingunit",
+        "stabilizedshieldemitter",
+        "turretgyros"
+    ],
+    "permaMods": [],
+    "quality": 0.8,
+    "variantId": "vanquish_elite",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 001": "gauss",
+                "WS 002": "gauss"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 003": "harpoonpod",
+                "WS 011": "heatseeker"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "heavymauler",
+                "WS 008": "heavymauler",
+                "WS 012": "railgun",
+                "WS 014": "lightag",
+                "WS 016": "lightag",
+                "WS 018": "railgun"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 007": "heavymauler",
+                "WS 009": "heavymauler",
+                "WS 013": "railgun",
+                "WS 015": "lightag",
+                "WS 017": "lightag",
+                "WS 019": "railgun"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 004": "dualflak",
+                "WS 005": "dualflak",
+                "WS 010": "dualflak",
+                "WS 020": "lightmg",
+                "WS 021": "lightmg",
+                "WS 022": "lightmg",
+                "WS 023": "lightmg",
+                "WS 024": "vulcan",
+                "WS 025": "vulcan"
+            }
+        }
+    ],
+    "wings": [
+        "talon_wing"
+    ],
+    "sMods": []
 }
