@@ -1,6 +1,6 @@
 {
     "displayName": "Fast Attack",
-    "fluxCapacitors": 7,
+    "fluxCapacitors": 10,
     "fluxVents": 10,
     "goalVariant": true,
     "hullId": "ae_flourish",

@@ -1,7 +1,7 @@
 {
     "displayName": "Attack",
     "fluxCapacitors": 9,
-    "fluxVents": 7,
+    "fluxVents": 9,
     "goalVariant": true,
     "hullId": "ae_pigeon",
     "hullMods": [],

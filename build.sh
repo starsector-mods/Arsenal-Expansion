@@ -26,6 +26,6 @@ find jars/src -name "*.java" | sort > sources.txt
 
 javac -encoding UTF-8 -Xlint:-options --release 17 -sourcepath "" -implicit:none -cp "$CLASSPATH" -d bin @sources.txt
 jar cf jars/raccoonarms.jar -C bin .
-rm -rf bin
+rm -rf bin sources.txt
 
 echo "Jar built successfully: jars/raccoonarms.jar"

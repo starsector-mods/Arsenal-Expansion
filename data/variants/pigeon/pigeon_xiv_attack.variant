@@ -1,7 +1,7 @@
 {
     "displayName": "Assault",
     "fluxCapacitors": 10,
-    "fluxVents": 7,
+    "fluxVents": 10,
     "goalVariant": true,
     "hullId": "pigeon_xiv",
     "hullMods": [],

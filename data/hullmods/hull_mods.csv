@@ -1,11 +1,5 @@
 name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
-Fighter Field Operations,ae_fighterfieldops,,,,,,,,TRUE,,0,0,0,0,data.hullmods.AEFighterFieldOperations,"Outfitted with a small fighter bay, this frigate is capable of fielding small craft during combat, albeit far less effectively than a true carrier.
-
-Fighter ordnance point costs are increased by %s for %s, %s, %s and %s respectively. Fighter wing range increased by %s, speed reduced by %s, and damage taken increased by %s.","Fighters cost additional ordnance points, are slower and take more damage.",,graphics/hullmods/converted_hangar.png
-Enhanced Sensors,ae_enhancedsensors,,,,,,,,TRUE,,0,0,0,0,data.hullmods.EnhancedSensors,Increases sensor strength by %s points.,Increases sensor strength.,,graphics/hullmods/high_res_sensors.png
 Micro Flux Shunt,ae_microfluxshunt,,,,,,,,TRUE,,5,10,15,25,data.hullmods.MicroFluxShunt,"Allows the ship to dissipate hard flux at %s/%s/%s/%s percent of the normal rate while shields are on, depending on hull size.",Allows dissipation of hard flux while shields are up.,,graphics/hullmods/flux_shunt.png
-Repair Drones,ae_repairdrones,,,,,,,,TRUE,,8,15,25,35,data.hullmods.RepairDrones,"Spider-like drones are released into hull breaches, repairing at a rate of %s/%s/%s/%s percent of the ship's max hull per second, up to %s percent of max hull.",Slowly regenerate hull during combat.,,graphics/hullmods/repairdrones.png
-Drone Bay,ae_dronebay,,,,,,,,TRUE,,0,0,0,0,data.hullmods.DroneBay,"This ship has been modified to launch autonomous drones, adding one drone bay.",Adds one fighter bay.,,graphics/hullmods/converted_hangar.png
 Flux Reactor,ae_fluxgenerator,,,,,,,,TRUE,,0,0,0,0,data.hullmods.FluxGenerator,"The Torment has an auxiliary reactor that grants an additional shield, but can be attacked and destroyed during combat, which shuts down the secondary shield and reduces flux dissipation and capacity by %s percent.
 
 The secondary shield has %s capacity, %s dissipation and has a %s efficiency.
@@ -15,5 +9,4 @@ Increased Explosion,ae_increasedexplosion,,,,,,,,TRUE,TRUE,0,0,0,0,data.hullmods
 No Venting,ae_noventing,,,,,,,,TRUE,TRUE,0,0,0,0,data.hullmods.NoVenting,"I really don't need to explain what a hullmod called ""No Venting"" does.",Figure it out yourself.,,graphics/hullmods/flux_coil_adjunct.png
 Advanced Autoloader,ae_hailfyreautoloader,,,,,,,,TRUE,,0,0,0,0,data.hullmods.HailfyreAutoloader,"A specialised autoloader installed into the Hailfyre allows for the accelerated loading of lower-caliber projectiles. Ballistic weapons fire %s percent more quickly and with a %s percent reduction in both flux cost and recoil, but each projectile does %s percent less damage.","Ballistic weapons fire more quicky, with less flux cost, recoil and damage.",,graphics/hullmods/hailfyreautoloader.png
 Decoy Weapons,ae_decoyweapons,,,,,,,,TRUE,TRUE,0,0,0,0,data.hullmods.DecoyWeapons,The Mimic's decoys are armed with marshmallow cannons and laser pointers.,No damage.,,graphics/hullmods/high_res_sensors.png
-Unstable Injector,ae_ui_fighter,,,,,,,,TRUE,,0,0,0,0,data.hullmods.AEUIFighter,Unstable Injector but for fighters.,Unstable Injector but for fighters.,,graphics/hullmods/unstable_injector.png
 Anti-Fighter Targeting,ae_aftargeting,,,,,,,,TRUE,,0,0,0,0,data.hullmods.AEAntiFighterTargeting,Damage versus fighters is increased.,Damage versus fighters is increased.,,graphics/hullmods/high_res_sensors.png

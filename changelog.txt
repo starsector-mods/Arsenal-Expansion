@@ -6,6 +6,9 @@ Version 1.5.7 (December 29 2026)
 - Fixed tooltip/HUD mismatches: ae_edict arc damage (25% -> 40%), Sympathetic Subsystems range and ring diameters (950su / 1930f and 475su / 965f), ae_fighteraioverride damage-vs-fighters text, and ae_pulserocket highlight (25 -> 25%)
 - Wired ae_lancecannon to its custom ae_lancecannon_fire sound, removed redundant duplicate ae_edict_shot trail and dead maps in AEProjectileTrailHandlerPlugin, added FIGHTER/DEFAULT null guard in MicroFluxShunt, and removed duplicate addNebula in the test mission
 - Fixed typos across descriptions.csv, hull_mods.csv, and pigeon/scrapper .skin files
+- Removed 11 empty campaign/faction stub files, dead settings.json trail key, 5 unused hidden hullmods/classes, unused ae_microburn_single system, and 3 unused weapon definitions (sprites preserved)
+- Tuned ship_data.csv for 0.98.5a parity (NEVER_DODGE_MISSILES on Vanquish, Low Tech on upgraded Borer, salMult 0.5 on Pigeon and Vanquish) and topped off under-budget combat variants with vents/capacitors within hull-size caps
+- Added raccoonarms.version Version Checker metadata, expanded .gitignore, updated build.sh cleanup, and updated readme.txt maintenance note
 - Rebuilt raccoonarms.jar on Java 17 (major version 61)
 
 Version 1.5.6 - 0.98.5a-RC10 Maintenance (December 28 2026)

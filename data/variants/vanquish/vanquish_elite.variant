@@ -1,7 +1,7 @@
 {
     "displayName": "Elite",
     "fluxCapacitors": 11,
-    "fluxVents": 40,
+    "fluxVents": 42,
     "goalVariant": true,
     "hullId": "ae_vanquish",
     "hullMods": [

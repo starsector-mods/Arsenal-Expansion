@@ -1,0 +1,9 @@
+{
+    "masterVersionFile": "https://raw.githubusercontent.com/starsector-mods/Arsenal-Expansion/main/raccoonarms.version",
+    "modName": "Arsenal Expansion",
+    "modVersion": {
+        "major": 1,
+        "minor": 5,
+        "patch": 7
+    }
+}

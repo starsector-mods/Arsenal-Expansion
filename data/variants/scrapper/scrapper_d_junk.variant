@@ -1,6 +1,6 @@
 {
     "displayName": "Junk",
-    "fluxCapacitors": 9,
+    "fluxCapacitors": 10,
     "fluxVents": 10,
     "hullId": "scrapper_d",
     "hullMods": [

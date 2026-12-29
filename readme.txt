@@ -15,3 +15,5 @@ Everything else in Arsenal Expansion comes from either myself, sprite dumps or f
 If Starsector has updated beyond 0.95.1a and I have not updated Arsenal Expansion to support it, feel free to update it to the current version and share that updated version of the mod.
 
 Thanks, Inventor Raccoon
+
+Community maintenance update for Starsector 0.98.5a-RC10 (Java 17) maintained under Inventor Raccoon's update permission above.

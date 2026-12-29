@@ -1,7 +1,7 @@
 {
     "displayName": "Attack",
     "fluxCapacitors": 8,
-    "fluxVents": 25,
+    "fluxVents": 28,
     "goalVariant": true,
     "hullId": "ae_cavalier",
     "hullMods": [

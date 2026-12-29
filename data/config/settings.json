@@ -12,7 +12,6 @@
     },
     "graphics": {
         "AE_fx": {
-            "projectile_trail_standard": "graphics/fx/ae_projectile_contrail.png",
             "projectile_trail_fuzzy": "graphics/fx/ae_projectile_contrail_fuzzy.png",
             "projectile_trail_weave": "graphics/fx/ae_projectile_contrail_weave.png",
             "ae_effectcircle1": "graphics/fx/ae_effectcircle1.png"

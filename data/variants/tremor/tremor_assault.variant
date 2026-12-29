@@ -1,7 +1,7 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 20,
-    "fluxVents": 28,
+    "fluxCapacitors": 23,
+    "fluxVents": 30,
     "goalVariant": true,
     "hullId": "ae_tremor",
     "hullMods": [
