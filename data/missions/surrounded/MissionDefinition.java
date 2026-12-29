@@ -1,6 +1,8 @@
 package data.missions.surrounded;
 
+import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetGoal;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.impl.campaign.ids.StarTypes;
 import com.fs.starfarer.api.mission.FleetSide;
@@ -14,12 +16,13 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.initFleet(FleetSide.ENEMY, "ISS", FleetGoal.ATTACK, true);
 		
 		api.setFleetTagline(FleetSide.PLAYER, "Your fleet");
-		api.setFleetTagline(FleetSide.ENEMY, "ISS Poor Sod");
+		api.setFleetTagline(FleetSide.ENEMY, "Sparring fleet");
 		
 		api.addBriefingItem("Try out ships in the simulator.");
-		api.addBriefingItem("Enjoy!");
+		api.addBriefingItem("Includes Vanquish variants, Vatinae test carrier, and flanking sparring ships.");
 		
 		api.addToFleet(FleetSide.PLAYER, "vanquish_outdated", FleetMemberType.SHIP, true);
+		api.addToFleet(FleetSide.PLAYER, "vanquish_elite", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "theseus_assault", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "cavalier_attack", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "tremor_assault", FleetMemberType.SHIP, false);
@@ -36,7 +39,19 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.addToFleet(FleetSide.PLAYER, "scrapper_d_junk", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Strike", FleetMemberType.SHIP, false);
+		FleetMemberAPI vatinaeCarrier = api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
+		if (vatinaeCarrier != null && vatinaeCarrier.getVariant() != null) {
+			ShipVariantAPI testVariant = vatinaeCarrier.getVariant().clone();
+			testVariant.setVariantDisplayName("Vatinae Test");
+			testVariant.setWingId(0, "vatinae_wing");
+			vatinaeCarrier.setVariant(testVariant, false, false);
+		}
 		
+		api.addToFleet(FleetSide.ENEMY, "dominator_Assault", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.ENEMY, "eagle_Balanced", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.ENEMY, "hammerhead_Balanced", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.ENEMY, "omen_PD", FleetMemberType.SHIP, false);
+		api.addToFleet(FleetSide.ENEMY, "hound_Standard", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.ENEMY, "lasher_Assault", FleetMemberType.SHIP, "ISS Poor Sod", false);
 		
 		float width = 12000f;
