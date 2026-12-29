@@ -11,6 +11,9 @@
         ]
     },
     "graphics": {
+        "blueprint_packages": {
+            "relminth_package": "graphics/icons/cargo/package_midline.png"
+        },
         "AE_fx": {
             "projectile_trail_fuzzy": "graphics/fx/ae_projectile_contrail_fuzzy.png",
             "projectile_trail_weave": "graphics/fx/ae_projectile_contrail_weave.png",

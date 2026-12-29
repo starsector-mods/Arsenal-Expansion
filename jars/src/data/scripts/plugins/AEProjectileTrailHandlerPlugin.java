@@ -30,6 +30,8 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
     //A map for known projectiles and their IDs: should be cleared in init
     private Map<DamagingProjectileAPI, Float> projectileTrailIDs = new WeakHashMap<>();
+    //Cache trail sprites per projectile spec ID to avoid repeated getSprite() lookups per frame
+    private final Map<String, SpriteAPI> spriteCache = new HashMap<>();
 
     //--------------------------------------THESE ARE ALL MAPS FOR DIFFERENT VISUAL STATS FOR THE TRAILS: THEIR NAMES ARE FAIRLY SELF_EXPLANATORY---------------------------------------------------
     private static final Map<String, Float> TRAIL_DURATIONS_IN = new HashMap<String, Float>();
@@ -95,8 +97,9 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
     @Override
     public void init(CombatEngineAPI engine) {
-        //Reinitialize the list
+        //Reinitialize the list and sprite cache
         projectileTrailIDs.clear();
+        spriteCache.clear();
     }
 
     @Override
@@ -123,7 +126,14 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
                 continue;
             }
             String specID = proj.getProjectileSpecId();
-            SpriteAPI spriteToUse = Global.getSettings().getSprite("AE_fx", TRAIL_SPRITES.get(specID));
+            SpriteAPI spriteToUse = spriteCache.get(specID);
+            if (spriteToUse == null) {
+                spriteToUse = Global.getSettings().getSprite("AE_fx", TRAIL_SPRITES.get(specID));
+                if (spriteToUse == null) {
+                    continue;
+                }
+                spriteCache.put(specID, spriteToUse);
+            }
 
             //If we haven't already started a trail for this projectile, get an ID for it
             if (projectileTrailIDs.get(proj) == null) {

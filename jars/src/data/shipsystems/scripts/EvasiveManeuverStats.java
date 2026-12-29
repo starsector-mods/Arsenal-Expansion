@@ -1,6 +1,7 @@
 package data.shipsystems.scripts;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
@@ -31,8 +32,12 @@ public class EvasiveManeuverStats extends BaseShipSystemScript {
       return;
     }
     if (effectLevel > 0.0F) {
+      CombatEngineAPI engine = Global.getCombatEngine();
+      if (engine == null) {
+        return;
+      }
       String text = getMaxTimeMult(playerShip.getMutableStats()) > 1.0F ? "time flow altered" : "phased";
-      Global.getCombatEngine().maintainStatusForPlayerShip(
+      engine.maintainStatusForPlayerShip(
           STATUSKEY2,
           cloak.getSpecAPI().getIconSpriteName(),
           cloak.getDisplayName(),
@@ -46,15 +51,19 @@ public class EvasiveManeuverStats extends BaseShipSystemScript {
     if (!(stats.getEntity() instanceof ShipAPI)) {
       return;
     }
+    CombatEngineAPI engine = Global.getCombatEngine();
+    if (engine == null) {
+      return;
+    }
     ShipAPI ship = (ShipAPI) stats.getEntity();
-    boolean player = ship == Global.getCombatEngine().getPlayerShip();
+    boolean player = ship == engine.getPlayerShip();
     String key = id + "_" + ship.getId();
 
     if (player) {
       maintainStatus(ship, state, effectLevel);
     }
 
-    if (Global.getCombatEngine().isPaused()) {
+    if (engine.isPaused()) {
       return;
     }
 
@@ -71,9 +80,9 @@ public class EvasiveManeuverStats extends BaseShipSystemScript {
       float shipTimeMult = 1.0F + (getMaxTimeMult(stats) - 1.0F) * effectLevel;
       stats.getTimeMult().modifyMult(key, shipTimeMult);
       if (player && shipTimeMult > 1.0F) {
-        Global.getCombatEngine().getTimeMult().modifyMult(key, 1.0F / shipTimeMult);
+        engine.getTimeMult().modifyMult(key, 1.0F / shipTimeMult);
       } else {
-        Global.getCombatEngine().getTimeMult().unmodify(key);
+        engine.getTimeMult().unmodify(key);
       }
     }
   }
@@ -86,7 +95,10 @@ public class EvasiveManeuverStats extends BaseShipSystemScript {
     ShipAPI ship = (ShipAPI) stats.getEntity();
     String key = id + "_" + ship.getId();
 
-    Global.getCombatEngine().getTimeMult().unmodify(key);
+    CombatEngineAPI engine = Global.getCombatEngine();
+    if (engine != null) {
+      engine.getTimeMult().unmodify(key);
+    }
     stats.getTimeMult().unmodify(key);
 
     ship.setPhased(false);

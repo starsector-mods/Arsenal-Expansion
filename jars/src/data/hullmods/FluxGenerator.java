@@ -14,7 +14,8 @@ public class FluxGenerator extends com.fs.starfarer.api.combat.BaseHullMod
   public FluxGenerator() {}
   
   public void advanceInCombat(ShipAPI ship, float amount) {
-    if ((com.fs.starfarer.api.Global.getCombatEngine().isPaused()) || (ship == null) || (ship.getOriginalOwner() == -1)) {
+    com.fs.starfarer.api.combat.CombatEngineAPI engine = com.fs.starfarer.api.Global.getCombatEngine();
+    if (engine == null || engine.isPaused() || ship == null || ship.getOriginalOwner() == -1) {
       return;
     }
     if (!ship.isAlive()) {
@@ -34,7 +35,11 @@ public class FluxGenerator extends com.fs.starfarer.api.combat.BaseHullMod
     if (modules != 0.0F)
     {
       float fluxRatio = 1.0F - alive / modules;
-      applyStats(fluxRatio, ship);
+      if (fluxRatio <= 0.0F) {
+        removeStats(ship);
+      } else {
+        applyStats(fluxRatio, ship);
+      }
     }
   }
   

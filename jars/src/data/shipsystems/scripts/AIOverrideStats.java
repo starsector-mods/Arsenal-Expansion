@@ -1,6 +1,7 @@
 package data.shipsystems.scripts;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -60,8 +61,12 @@ public class AIOverrideStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
   
   private List<ShipAPI> getFighters(ShipAPI carrier) {
     List<ShipAPI> result = new java.util.ArrayList<>();
+    CombatEngineAPI engine = Global.getCombatEngine();
+    if (engine == null) {
+      return result;
+    }
 
-    for (ShipAPI ship : Global.getCombatEngine().getShips()) {
+    for (ShipAPI ship : engine.getShips()) {
       if ((ship.isFighter()) && 
         (ship.getWing() != null) && 
         (ship.getWing().getSourceShip() == carrier)) {

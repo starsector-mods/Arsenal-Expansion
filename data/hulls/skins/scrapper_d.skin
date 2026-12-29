@@ -10,7 +10,8 @@
     "baseValueMult": 0.7,
     "spriteName": "graphics/ships/ae_scrapper_d.png",
     "tags": [
-        "pirates"
+        "pirates",
+        "hide_in_codex"
     ],
     "builtInMods": [
         "degraded_engines"

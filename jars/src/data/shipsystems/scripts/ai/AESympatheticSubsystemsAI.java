@@ -6,6 +6,8 @@ import com.fs.starfarer.api.combat.ShipSystemAIScript;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
+import data.shipsystems.scripts.AESympatheticSubsystemsScript;
+import data.shipsystems.scripts.AESympatheticSubsystemsSmallScript;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -25,16 +27,19 @@ public class AESympatheticSubsystemsAI implements ShipSystemAIScript{
 
     @Override
     public void advance(float amount, Vector2f missileDangerDir, Vector2f collisionDangerDir, ShipAPI target){
-        if(engine.isPaused()){
+        if(engine == null || engine.isPaused() || ship == null || system == null){
             return;
         }
 
         timer.advance(amount);
         if(timer.intervalElapsed()){
-            if(!system.isActive() && AIUtils.canUseSystemThisFrame(ship) && !AIUtils.getNearbyEnemies(ship, 3000).isEmpty() && !AIUtils.getNearbyAllies(ship, 1200).isEmpty()){
+            float range = "ae_sympatheticsystemssmall".equals(system.getId())
+                    ? AESympatheticSubsystemsSmallScript.RANGE
+                    : AESympatheticSubsystemsScript.RANGE;
+            if(!system.isActive() && AIUtils.canUseSystemThisFrame(ship) && !AIUtils.getNearbyEnemies(ship, 3000).isEmpty() && !AIUtils.getNearbyAllies(ship, range).isEmpty()){
                 ship.useSystem();
             }
-            if(system.isActive() && AIUtils.canUseSystemThisFrame(ship) && AIUtils.getNearbyAllies(ship, 1200).isEmpty()){
+            if(system.isActive() && AIUtils.canUseSystemThisFrame(ship) && AIUtils.getNearbyAllies(ship, range).isEmpty()){
                 ship.useSystem();
             }
         }
