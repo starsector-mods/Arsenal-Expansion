@@ -154,8 +154,12 @@ public class AEAntiShipMineBaysStats extends BaseShipSystemScript {
         for (int i = 0, size = ships.size(); i < size; i++) {
             ShipAPI s = ships.get(i);
             if (s == null || s.getOwner() == owner || !s.isAlive() || s.isHulk()
-                    || s.isFighter() || s.isDrone() || s.isShuttlePod() || s.isPhased()
-                    || s.getLocation() == null) {
+                    || s.isDrone() || s.isShuttlePod() || s.isPhased() || s.getLocation() == null) {
+                continue;
+            }
+            ShipAPI.HullSize hs = s.getHullSize();
+            if (hs != ShipAPI.HullSize.FRIGATE && hs != ShipAPI.HullSize.DESTROYER
+                    && hs != ShipAPI.HullSize.CRUISER && hs != ShipAPI.HullSize.CAPITAL_SHIP) {
                 continue;
             }
             float edgeDist = MathUtils.getDistance(mineLoc, s.getLocation()) - s.getCollisionRadius() - mineRadius;

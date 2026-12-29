@@ -65,12 +65,17 @@ public class AEAntiShipMineBaysAI implements ShipSystemAIScript {
             if (enemy == null
                     || !enemy.isAlive()
                     || enemy.isHulk()
-                    || enemy.isFighter()
                     || enemy.isDrone()
+                    || enemy.isShuttlePod()
                     || enemy.isPhased()
                     || enemy.isStation()
                     || enemy.isStationModule()
                     || enemy.getLocation() == null) {
+                continue;
+            }
+            ShipAPI.HullSize hs = enemy.getHullSize();
+            if (hs != ShipAPI.HullSize.FRIGATE && hs != ShipAPI.HullSize.DESTROYER
+                    && hs != ShipAPI.HullSize.CRUISER && hs != ShipAPI.HullSize.CAPITAL_SHIP) {
                 continue;
             }
             float edgeDist = MathUtils.getDistance(ship.getLocation(), enemy.getLocation())
