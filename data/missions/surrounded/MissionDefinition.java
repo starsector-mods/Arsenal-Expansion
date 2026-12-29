@@ -47,7 +47,6 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		float minY = -height/2;
 		
 		api.addNebula(minX + width * 0.5f, minY + height * 0.5f, 2000);
-		api.addNebula(minX + width * 0.5f, minY + height * 0.5f, 2000);
 
 		api.addObjective(minX + width * 0.25f, minY + height * 0.25f, "nav_buoy");
 		api.addObjective(minX + width * 0.75f, minY + height * 0.25f, "comm_relay");

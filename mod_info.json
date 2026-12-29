@@ -2,7 +2,7 @@
     "id": "raccoonarms",
     "name": "Arsenal Expansion",
     "author": "Inventor Raccoon & the volkflower",
-    "version": "1.5.6",
+    "version": "1.5.7",
     "description": "A collection of ships and fighter wings added to the Sector",
     "gameVersion": "0.98.5a-RC10",
     "dependencies": [

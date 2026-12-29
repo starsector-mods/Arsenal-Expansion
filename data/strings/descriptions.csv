@@ -1,6 +1,6 @@
 id,type,text1,text2,text3,text4,text5,notes
 ae_reaver,SHIP,"A heavy assault fighter built to take on large warships, the Reaver is armed with almost frigate-level weaponry, strong defenses and two Wasp interceptors that ensure it cannot be swarmed by other fighters.",,,,,
-ae_bombardier,SHIP,"Based on the Pirahna bomber, the Bomboardier fires long streams of kinetic missiles from equally long range, pressuring hostile ships and their shields, and also effectively distracting point-defense systems with many small and fast moving targets. It cannot stray far from its carrier, relying on it for targeting feeds.",,,,,
+ae_bombardier,SHIP,"Based on the Piranha bomber, the Bombardier fires long streams of kinetic missiles from equally long range, pressuring hostile ships and their shields, and also effectively distracting point-defense systems with many small and fast moving targets. It cannot stray far from its carrier, relying on it for targeting feeds.",,,,,
 ae_torment,SHIP,"An anvil to the Hammerhead's, well, hammer, the Torment-class is a highly defensive destroyer able to more easily stand its ground than most of its peers, boasting heavy armor and missiles that punish careless attackers. The Torment has remarkably good reactor performance for its cost, partly due to an auxiliary generator attached to its back, which both increases the rate at which flux is dissipated and provides an additional shield, meaning the Torment is often protected in situations where others would be left highly vulnerable, such as during overloads and while actively venting. However, the Torment is slow and aside from its missiles, it has rather weak direct firepower.
 
 The independent nature of the generator can be a liability - it is vulnerable to enemy weapons fire during combat, and if it is destroyed the Torment suffers a large reduction in combat capability. As a result, the Torment is highly vulnerable to rear attacks, and a serious lack of rear-facing firepower does not help matters.
@@ -22,7 +22,7 @@ ae_flourish,SHIP,"A nimble attack frigate with the capability to mount both ball
 Sharing many similarities to the earlier Lasher-class, the Flourish is a Domain-created update of its aged predecessor, with changes to reflect the strike-focused doctrine of its creation. Additional funding by the Tri-Tachyon corporation secured them several copies of its UAC, and within the Persean Sector it is a common sight within their fleets.",,,,,
 ae_tremor,SHIP,"A protective drive system and spinal heavy weapon give the Tremor assault cruiser a lot of punch and the capability to easily exploit weak links in enemy lines to create an opening. It suffers from a vulnerability to larger cruisers that can chase it down and to strikes from its unprotected flanks.
 
-Records state that the Tremor-class was first used by the rebellious world Relminth back when the Domain still existed, in a colonisation wave much closer to Old Earth. It was created by a genious ship designer who mixed and matched Domain technology with his own, more improvised features. The Tremor gained notoriety when a ship of its class led a rebel fleet against a Domain IX Battlegroup fleet, defeating their overconfident yet outmatched commander.
+Records state that the Tremor-class was first used by the rebellious world Relminth back when the Domain still existed, in a colonisation wave much closer to Old Earth. It was created by a genius ship designer who mixed and matched Domain technology with his own, more improvised features. The Tremor gained notoriety when a ship of its class led a rebel fleet against a Domain fleet, defeating their overconfident yet outmatched commander.
 
 When the rebels eventually surrendered (or according to what the public were told, failed against the might of a followup assault), the Domain saw the value of this linebreaking cruiser and added it to their own collection.",,,,,
 ae_hailfyre,SHIP,"Cut from the same cloth as the Tremor cruiser, the Hailfyre was adapted by the Domain after use by rebel forces, to fill the role of an assault frigate within their fleet. It has a flexible weapons loadout (likely so the rebels could ensure they could fully outfit it when weapon choice was limited), and its blend of light and heavy frigate elements give it flexibility in combat.
@@ -33,7 +33,7 @@ Two Hailfyre-class frigates took part in the Relminth Rebellion, where they serv
 ae_kindling,SHIP,"Offering respectable firepower and a flight deck, the Kindling-class brings sturdiness to smaller fleets, improving their control over the battlefield with an anchor that can help relieve pressure from its harder hitting allies. Domain-updated flare launchers mean that using missiles against the Kindling is most often a waste of ammo.
 
 Developed in the later stages of the Relminth Rebellion, this destroyer was the first defensive destroyer developed during that era, eventually succeeded in spirit by the Torment. Its somewhat improvised nature is clear in its design, as the front of the ship contrasts with the military-standard rear.",,,,,
-ae_vanquish,SHIP,"Originally designed as a command ship and fleet leader, at one point this hulking vesesel was widely refit and revamped by the Domain Navy into a full-fledged battleship, adding extremely thick armor and an overwhelming weapons array, although mobility suffered as a result. Weapon arcs are optimised for broadsiding.
+ae_vanquish,SHIP,"Originally designed as a command ship and fleet leader, at one point this hulking vessel was widely refit and revamped by the Domain Navy into a full-fledged battleship, adding extremely thick armor and an overwhelming weapons array, although mobility suffered as a result. Weapon arcs are optimised for broadsiding.
 
 The Vanquish-class, or Expedition-class as it was once known, has often been used in survey fleets and expeditionary forces, where it gained a reputation as a reliable flagship and foil to any pirates looking to potentially profit from a ""harmless"" mining group. Although the UACs available in the Sector do not feature the same sort of storage capacity as the old command ship variant, it still maintains higher than average auxiliary statistics.
 
@@ -62,12 +62,12 @@ Keeper-class drones were a later-designed answer to one of the main weaknesses o
 
 Keepers have a slightly more sophisticated AI, a requirement for it to effectively use its fighters. It can temporarily override the simple ""shoot at anything that flies"" targeting used by its fighters and improve combat effectiveness by piloting them itself.",,,,,
 ae_phosphor,SHIP,"An autonomous AI fighter, the Phosphor is armed with a railgun to fight shields and shielded fighters. Each one also comes with a swift Flicker escort to assist in fighting larger numbers of foes.",,,,,
-ae_lustrare,SHIP,"A remnant of the autonomous AI fleets developed by the TriTachyon Corporation. Illegal under Domain (and Hegemony) law, and an abomination to the Church of Galactic Redemption, the First AI War saw these creations purged from the Sector. At least that is how the official histories tell it.
+ae_lustrare,SHIP,"A remnant of the autonomous AI fleets developed by the Tri-Tachyon Corporation. Illegal under Domain (and Hegemony) law, and an abomination to the Church of Galactic Redemption, the First AI War saw these creations purged from the Sector. At least that is how the official histories tell it.
 
-Able to project force at a moment's notice, the Lustrare makes up for its lack-luster armament with the ability to temporarily distort the the flow of time to make the most of out any lapse in vigilance. Additionally, it fields a smaller wing of Phosphor fighters.",,,,,
+Able to project force at a moment's notice, the Lustrare makes up for its lackluster armament with the ability to temporarily distort the flow of time to make the most out of any lapse in vigilance. Additionally, it fields a smaller wing of Phosphor fighters.",,,,,
 ae_assaultpulser,WEAPON,"Fires barrages of energy bolts, pelting targets with laser fire. Short range and very inaccurate.",Assault,,,,
 ae_miniflak,WEAPON,"A small flak cannon, able to easily splash incoming missiles and light interceptors. Somewhat slower turn rate than most point-defense weapons.",Point Defense,,,,
-ae_miningcharge,WEAPON,"A launcher for dumbfire mining charges. Highly effective at deep-space mining, and perform acceptably as improvised anti-ship bombs.",Strike,,,,
+ae_miningcharge,WEAPON,"A launcher for dumbfire mining charges. Highly effective at deep-space mining, and performs acceptably as improvised anti-ship bombs.",Strike,,,,
 ae_artillery,WEAPON,Fires a long spray of kinetic ordnance that can pressure shields and deal hull damage. Mostly negated by armor.,Fire Support,,,,
 ae_pulserocket,WEAPON,An energy missile that disables systems and does high damage. Almost impossible to shoot down.,Assault,,,,
 ae_willow,WEAPON,Interceptor missile launcher with fast-moving munitions. Tracks and eliminates enemy missiles before moving on to larger targets.,Point Defense,,,,
@@ -75,7 +75,7 @@ ae_autoblaster,WEAPON,"Automatic blaster with a quick fire rate and respectable 
 
 Initially conceived from a process to downsize the Heavy Blaster and make it more flux-efficient, this small blaster is suitable for almost any anti-ship role.",Assault,,,,
 ae_gravitonlance,WEAPON,"Front-loaded kinetic beam weapon, specializing in shredding through the shields of high-tech fighter craft.",Anti-Shield,,,,
-ae_taclaser_lp,WEAPON,"Standard combat laser, useful at medium to long-ranges. A very flexible weapon, especially effective against unshielded targets.",Close Support,,,,
+ae_taclaser_lp,WEAPON,"Standard combat laser, useful at medium to long ranges. A very flexible weapon, especially effective against unshielded targets.",Close Support,,,,
 ae_miniionbeam,WEAPON,"Downscaled version of the full-sized Ion Beam, mounted as a secondary weapon for fighter craft.",,,,,
 ae_edict,WEAPON,"Harnessing the power of phase technology, the Edict fires a burst of three energy bolts that cause heavy structural damage and electromagnetic interference on impact. Direct hits to armor or hull will create arcs of energy that deal additional EMP damage and - unlike standard ion weapons - significant damage to armor and hull.
 
@@ -84,12 +84,12 @@ ae_blacksmith,WEAPON,"Two-stage missile that uses an explosive charge to launch 
 
 Resembling man-portable ""HEAT"" warheads, the Blacksmith MRM uses the same principle and scales it up to starship size, delivering molten fury wherever it is needed.
 
-The first recorded use of Blacksmiths was by the Relminth rebels, which leads many to conclude that it was developed by their array of weapon and starship design experts. It gained infamy when the IX Battlegroup lost a Falcon light cruiser to a strategic Blacksmith barrage during their battle with the rebels.",Close Support,,,,
+The first recorded use of Blacksmiths was by the Relminth rebels, which leads many to conclude that it was developed by their array of weapon and starship design experts. It gained infamy when the Domain lost a Falcon light cruiser to a strategic Blacksmith barrage during their battle with the rebels.",Close Support,,,,
 ae_blacksmith_pod,WEAPON,"Two-stage missile that uses an explosive charge to launch a molten copper lance at extreme speeds, bypassing point-defense and punching holes in armor. This pod can fire two Blacksmiths at once and is suitable for sustained combat.
 
 Resembling man-portable ""HEAT"" warheads, the Blacksmith MRM uses the same principle and scales it up to starship size, delivering molten fury wherever it is needed.
 
-The first recorded use of Blacksmiths was by the Relminth rebels, which leads many to conclude that it was developed by their array of weapon and starship design experts. It gained infamy when the IX Battlegroup lost a Falcon light cruiser to a strategic Blacksmith barrage during their battle with the rebels.",Close Support,,,,
+The first recorded use of Blacksmiths was by the Relminth rebels, which leads many to conclude that it was developed by their array of weapon and starship design experts. It gained infamy when the Domain lost a Falcon light cruiser to a strategic Blacksmith barrage during their battle with the rebels.",Close Support,,,,
 ae_blacksmith_phoenix,WEAPON,"Two-stage missile that uses an explosive charge to launch a molten copper lance at extreme speeds, bypassing point-defense and punching holes in armor.",Close Support,,,,
 ae_lancecannon,WEAPON,"Incredibly powerful exotic weapon that fires molten copper lances, obliterating armor with every shot. Difficult to install, and can only store a few lances at a time.
 
@@ -101,13 +101,13 @@ ae_flareswarm,SHIP_SYSTEM,"Fire flares in all directions, confusing and distract
 ae_overlord,SHIP_SYSTEM,This fighter is accompanied by two Wasp-class interceptors.,Drones,,,,
 ae_mimicry,SHIP_SYSTEM,The Mimic can deploy several harmless decoys that distract enemy ships.,Drones,,,,
 ae_courierjets,SHIP_SYSTEM,Temporarily increases speed and maneuverability while reducing incoming damage to the hull and armor. Prevents 0-flux speed bonus.,Defensive,,,,
-ae_fighteraioverride,SHIP_SYSTEM,"Temporarily take over deployed fighters' AI, improving mobility and damage.",Support,,,,
+ae_fighteraioverride,SHIP_SYSTEM,"Temporarily take over deployed fighters' AI, improving mobility and damage against fighters.",Support,,,,
 ae_flickerescort,SHIP_SYSTEM,This fighter is accompanied by a Flicker-class escort drone.,Drone,,,,
 ae_evasivemaneuver,SHIP_SYSTEM,Increase mobility and dodge all attacks for a brief moment.,Defensive,,,,
 ae_emp_fighter,SHIP_SYSTEM,"Activates an EMP generator, disabling nearby enemy missiles, fighters, weapons and engines.",Special,,,,
 ae_projection,SHIP_SYSTEM,"After a brief chargeup, the Daemon can reposition itself almost anywhere within its engagement range.",Movement,,,,
 ae_auxiliaryjets,SHIP_SYSTEM,Engages extra thrusters to greatly improve the ship's maneuverability. Also provides a slight boost to the ship's top speed.,Movement,,,,
-ae_sympatheticsystems,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 1200su.",Special,,,,
-ae_sympatheticsystemssmall,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 600su.",Special,,,,
-ae_microburn_single,SHIP_SYSTEM,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",Movement,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",,,
-ae_dreamskimmer,SHIP_SYSTEM,Teleports the ship forward in the direction it's traveling. The system slowly builds up to three charges which can then be expended in short order. Can be used while Phase Cloak is active.,,,,,
+ae_sympatheticsystems,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 950su.",Special,,,,
+ae_sympatheticsystemssmall,SHIP_SYSTEM,"Nearby allied ships receive improvements to in-combat speed, shield strength, phase cloak efficiency and combat readiness longevity. Generates some flux while in use. Effective range of approximately 475su.",Special,,,,
+ae_microburn_single,SHIP_SYSTEM,"Provides a brief engine boost, propelling the ship forward at an extreme velocity.",Movement,,,,
+ae_asmb,SHIP_SYSTEM,"Deploys six proximity mines along the ship's flanks and stern to deter flanking attacks and cover blind spots. Mines only trigger on enemy ships, do not damage friendly vessels, and persist until the battle ends. Each mine deals 750 high-explosive damage, has 400 hitpoints, and can be shot down by point-defense weapons. Up to 12 active mines may be deployed at a time.",Defensive,,,,

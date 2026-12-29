@@ -44,5 +44,5 @@
         ]
     },
     "projectileSpecId": "ae_cannonlance",
-    "fireSoundTwo": "heavy_mauler_fire"
+    "fireSoundTwo": "ae_lancecannon_fire"
 }

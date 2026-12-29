@@ -19,7 +19,7 @@ import java.util.Set;
 public class AESympatheticSubsystemsSmallScript extends BaseShipSystemScript {
 
     private static final float RANGE = 475f;
-    private static final float RING_DIAMETER = 1250f;
+    private static final float RING_DIAMETER = 965f;
     private static final String BUFF_PREFIX = "sympatheticsubsystems_small_";
     private static final String RING_TIMER_PREFIX = "ae_symp_small_ring_";
 

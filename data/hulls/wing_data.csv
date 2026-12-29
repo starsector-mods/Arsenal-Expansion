@@ -4,6 +4,7 @@ mimic_wing,mimic_fighter,"fighter4, fighter, high, auto_fighter, rare_bp, tritac
 mantidae_interceptor_wing,mantidae_interceptor,"interceptor3, interceptor, high, rare_bp, independent, tritachyon, persean, sindrian_diktat, lions_guard",3,,5,12,CLAW,4000,200,600,3,INTERCEPTOR,Interceptor,12,7000,,,,,,,,,,,,,
 mantidae_fighter_wing,mantidae_fighter,"fighter3, fighter, high, rare_bp, independent, tritachyon, persean, sindrian_diktat, lions_guard",3,,5,12,V,4000,500,,3,FIGHTER,Fighter,12,7000,,,,,,,,,,,,,
 mantidae_support_wing,mantidae_support,"bomber3, bomber, high, rare_bp, independent, tritachyon, persean, sindrian_diktat, lions_guard",3,,5,12,BOX,4000,1000,,4,SUPPORT,Support,12,7000,,,,,,,,,,,,,
+vatinae_wing,vatinae_fighter,"fighter4, fighter, high, rare_bp, tritachyon",3,,6,16,V,4000,450,,2,FIGHTER,Phase Fighter,15,9000,,,,,,,,,,,,,
 reaver_wing,reaver_fighter,"fighter4, fighter, high, rare_bp, tritachyon",3,,7,20,V,5000,500,-100,1,FIGHTER,Heavy Assault Fighter,20,12000,,,,,,,,,,,,,
 swallow_wing,swallow_fighter,"support2, fighter, mid, midline_bp, hegemony, independent, sindrian_diktat, lions_guard, persean, tritachyon, scavengers",2,,4,12,BOX,4000,200,,2,SUPPORT,Support,12,8000,,,,,,,,,,,,,
 phoenix_wing,phoenix_bomber,"bomber2, bomber, mid, rare_bp, hegemony, independent, sindrian_diktat, lions_guard, persean, scavengers",2,,6,16,V,6000,1000,,3,BOMBER,Multirole Bomber,15,8500,,,,,,,,,,,,,

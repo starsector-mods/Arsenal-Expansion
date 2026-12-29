@@ -1,3 +1,13 @@
+Version 1.5.7 (December 29 2026)
+- Restored Vatinae phase fighter (ae_vatinae, vatinae_fighter, vatinae_wing) using existing sprites, description, Ion Laser (ae_miniionbeam), Plasma Jets, and Phase Cloak
+- Restored Anti-Ship Mine Bays (ae_asmb) as a right-click defense system on the Vanquish (replaces shield slot, keeps Auxiliary Jets on F), deploying 6 no-friendly-fire, non-expiring proximity mines one at a time in 1-3-5-2-4-6 order across the flanks/stern (auto-removed when battle ends) with custom AI, resized sprite (64x64 / radius 14), and vanilla mine sounds; swapped stabilizedshieldemitter for armoredweapons on vanquish_elite
+- Added built-in Rugged Construction, Distributed Fire Control, and Delicate Machinery hullmods to the Vanquish
+- Removed all remaining 9th Battlegroup and Sierra quest references, unused ae_ninth hullmod/class, ae_dreamskimmer system, dead quest/portrait sprites, desktop.ini, and stale settings.json entries
+- Fixed tooltip/HUD mismatches: ae_edict arc damage (25% -> 40%), Sympathetic Subsystems range and ring diameters (950su / 1930f and 475su / 965f), ae_fighteraioverride damage-vs-fighters text, and ae_pulserocket highlight (25 -> 25%)
+- Wired ae_lancecannon to its custom ae_lancecannon_fire sound, removed redundant duplicate ae_edict_shot trail and dead maps in AEProjectileTrailHandlerPlugin, added FIGHTER/DEFAULT null guard in MicroFluxShunt, and removed duplicate addNebula in the test mission
+- Fixed typos across descriptions.csv, hull_mods.csv, and pigeon/scrapper .skin files
+- Rebuilt raccoonarms.jar on Java 17 (major version 61)
+
 Version 1.5.6 - 0.98.5a-RC10 Maintenance (December 28 2026)
 - Rebased on Arsenal-Expansion-v1.5.6.zip and removed Relminth campaign-layer additions while keeping Relminth ships, weapons, wings, descriptions, and design type colors
 - Removed unused ae_relminth_package blueprint item/icon and replaced inert ae_relminth_bp tags with rare_bp

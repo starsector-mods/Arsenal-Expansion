@@ -19,7 +19,12 @@ public class MicroFluxShunt extends BaseHullMod
   
   public MicroFluxShunt() {}
   
-  public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) { stats.getHardFluxDissipationFraction().modifyFlat(id, ((Float)mag.get(hullSize)).floatValue() * 0.01F); }
+  public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
+    Float bonus = mag.get(hullSize);
+    if (bonus != null) {
+      stats.getHardFluxDissipationFraction().modifyFlat(id, bonus * 0.01F);
+    }
+  }
   
   public String getDescriptionParam(int index, HullSize hullSize)
   {

@@ -2,12 +2,6 @@
     "plugins": {
         "AEProjectileTrailHandlerPlugin": "data.scripts.plugins.AEProjectileTrailHandlerPlugin"
     },
-    "redMinionTextColor": [
-        255,
-        0,
-        0,
-        255
-    ],
     "designTypeColors": {
         "Relminth": [
             245,
@@ -22,9 +16,6 @@
             "projectile_trail_fuzzy": "graphics/fx/ae_projectile_contrail_fuzzy.png",
             "projectile_trail_weave": "graphics/fx/ae_projectile_contrail_weave.png",
             "ae_effectcircle1": "graphics/fx/ae_effectcircle1.png"
-        },
-        "AE_portraits": {
-            "portrait_red": "graphics/portraits/ae_portrait_red.png"
         }
     }
 }

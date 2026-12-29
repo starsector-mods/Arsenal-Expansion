@@ -6,7 +6,7 @@
     "hullId": "ae_vanquish",
     "hullMods": [
         "targetingunit",
-        "stabilizedshieldemitter",
+        "armoredweapons",
         "turretgyros"
     ],
     "permaMods": [],

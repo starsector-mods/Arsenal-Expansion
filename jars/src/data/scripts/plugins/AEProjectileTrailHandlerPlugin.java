@@ -7,6 +7,7 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
+import data.shipsystems.scripts.AEAntiShipMineBaysStats;
 import org.lwjgl.util.vector.Vector2f;
 
 import org.magiclib.plugins.MagicTrailPlugin;
@@ -15,9 +16,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-
-import static org.lwjgl.opengl.GL11.GL_ONE;
-import static org.lwjgl.opengl.GL11.GL_SRC_ALPHA;
 
 public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
@@ -32,9 +30,6 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
     //A map for known projectiles and their IDs: should be cleared in init
     private Map<DamagingProjectileAPI, Float> projectileTrailIDs = new WeakHashMap<>();
-
-    //Used when doing dual-core sprites
-    private Map<DamagingProjectileAPI, Float> projectileTrailIDs2 = new WeakHashMap<>();
 
     //--------------------------------------THESE ARE ALL MAPS FOR DIFFERENT VISUAL STATS FOR THE TRAILS: THEIR NAMES ARE FAIRLY SELF_EXPLANATORY---------------------------------------------------
     private static final Map<String, Float> TRAIL_DURATIONS_IN = new HashMap<String, Float>();
@@ -85,18 +80,6 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
         TRAIL_OPACITIES.put("ae_blacksmith_lance", 0.8f);
         TRAIL_OPACITIES.put("ae_edict_shot", 0.4f);
     }
-    private static final Map<String, Integer> TRAIL_BLEND_SRC = new HashMap<String, Integer>();
-    static {
-        TRAIL_BLEND_SRC.put("ae_cannonlance", GL_SRC_ALPHA);
-        TRAIL_BLEND_SRC.put("ae_blacksmith_lance", GL_SRC_ALPHA);
-        TRAIL_BLEND_SRC.put("ae_edict_shot", GL_SRC_ALPHA);
-    }
-    private static final Map<String, Integer> TRAIL_BLEND_DEST = new HashMap<String, Integer>();
-    static {
-        TRAIL_BLEND_DEST.put("ae_cannonlance", GL_ONE);
-        TRAIL_BLEND_DEST.put("ae_blacksmith_lance", GL_ONE);
-        TRAIL_BLEND_DEST.put("ae_edict_shot", GL_ONE);
-    }
     private static final Map<String, Float> TRAIL_LOOP_LENGTHS = new HashMap<String, Float>();
     static {
         TRAIL_LOOP_LENGTHS.put("ae_cannonlance", -1f);
@@ -112,17 +95,20 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
 
     @Override
     public void init(CombatEngineAPI engine) {
-        //Reinitialize the lists
+        //Reinitialize the list
         projectileTrailIDs.clear();
-        projectileTrailIDs2.clear();
     }
 
     @Override
     public void advance (float amount, List<InputEventAPI> events) {
-        if (Global.getCombatEngine() == null || Global.getCombatEngine().isPaused()) {
+        if (Global.getCombatEngine() == null) {
             return;
         }
         CombatEngineAPI engine = Global.getCombatEngine();
+        AEAntiShipMineBaysStats.cleanupIfCombatOver(engine);
+        if (engine.isPaused()) {
+            return;
+        }
 
         //Runs once on each projectile that matches one of the IDs specified in our maps
         for (DamagingProjectileAPI proj : engine.getProjectiles()) {
@@ -153,17 +139,6 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
             0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
                         TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), true,
                         TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null, com.fs.starfarer.api.combat.CombatEngineLayers.CONTRAILS_LAYER, 1f);
-
-            if ("ae_edict_shot".equals(specID)) {
-                //If we haven't already started a second trail for this projectile, get an ID for it
-                if (projectileTrailIDs2.get(proj) == null) {
-                    projectileTrailIDs2.put(proj, MagicTrailPlugin.getUniqueID());
-                }
-                MagicTrailPlugin.addTrailMemberAdvanced(proj, projectileTrailIDs2.get(proj), spriteToUse, proj.getLocation(), 0f, 0f, proj.getFacing() - 180f,
-                        0f, 0f, START_SIZES.get(specID), END_SIZES.get(specID), TRAIL_START_COLORS.get(specID), TRAIL_END_COLORS.get(specID),
-                        TRAIL_OPACITIES.get(specID), TRAIL_DURATIONS_IN.get(specID), TRAIL_DURATIONS_MAIN.get(specID), TRAIL_DURATIONS_OUT.get(specID), true,
-                        TRAIL_LOOP_LENGTHS.get(specID), TRAIL_SCROLL_SPEEDS.get(specID), new Vector2f(0f, 0f), null, com.fs.starfarer.api.combat.CombatEngineLayers.CONTRAILS_LAYER, 1f);
-            }
 
         }
     }

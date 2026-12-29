@@ -97,7 +97,7 @@ public class AIOverrideStats extends com.fs.starfarer.api.impl.combat.BaseShipSy
   {
     if (index == 0)
     {
-      return new StatusData(Misc.getRoundedValueMaxOneAfterDecimal(1.0F + 35.0F * effectLevel * 0.01F) + "x fighter damage", false);
+      return new StatusData(Misc.getRoundedValueMaxOneAfterDecimal(1.0F + 35.0F * effectLevel * 0.01F) + "x damage vs fighters", false);
     }
     return null;
   }
