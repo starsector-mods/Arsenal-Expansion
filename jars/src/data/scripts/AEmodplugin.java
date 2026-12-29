@@ -8,8 +8,6 @@ import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import data.scripts.ai.WillowAi;
-import org.dark.shaders.light.LightData;
-import org.dark.shaders.util.ShaderLib;
 
 public class AEmodplugin extends BaseModPlugin {
 
@@ -26,8 +24,7 @@ public class AEmodplugin extends BaseModPlugin {
     @Override
     public void onApplicationLoad() {
         if (Global.getSettings().getModManager().isModEnabled("shaderLib")) {
-            ShaderLib.init();
-            LightData.readLightDataCSV("data/lights/arsenalexp_light_data.csv");
+            AEShaderLibCompat.init();
         }
     }
 }

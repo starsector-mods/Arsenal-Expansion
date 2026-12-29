@@ -101,9 +101,12 @@ public class AEAntiShipMineBaysStats extends BaseShipSystemScript {
                 return;
             }
 
+            float dt = engine.getElapsedInLastFrame() * stats.getTimeMult().getModifiedValue();
+            if (dt <= 0f) {
+                return;
+            }
             float countdown = engine.getCustomData().get(timerKey) instanceof Float
                     ? (Float) engine.getCustomData().get(timerKey) : 0f;
-            float dt = engine.getElapsedInLastFrame() * stats.getTimeMult().getModifiedValue();
             countdown -= dt;
             if (countdown > 0f) {
                 engine.getCustomData().put(timerKey, countdown);
@@ -135,8 +138,11 @@ public class AEAntiShipMineBaysStats extends BaseShipSystemScript {
                 }
             }
 
+            float nextCountdown = (nextStep == 0 || countdown <= -MINE_LAUNCH_INTERVAL)
+                    ? MINE_LAUNCH_INTERVAL
+                    : countdown + MINE_LAUNCH_INTERVAL;
             engine.getCustomData().put(idxKey, nextStep + 1);
-            engine.getCustomData().put(timerKey, MINE_LAUNCH_INTERVAL);
+            engine.getCustomData().put(timerKey, nextCountdown);
         }
     }
 

@@ -1,9 +1,12 @@
 {
     "masterVersionFile": "https://raw.githubusercontent.com/starsector-mods/Arsenal-Expansion/main/raccoonarms.version",
     "modName": "Arsenal Expansion",
+    "changelogURL": "https://raw.githubusercontent.com/starsector-mods/Arsenal-Expansion/main/changelog.txt",
+    "directDownloadURL": "https://github.com/starsector-mods/Arsenal-Expansion/releases/download/v1.5.7/Arsenal-Expansion-v1.5.7.zip",
     "modVersion": {
         "major": 1,
         "minor": 5,
         "patch": 7
-    }
+    },
+    "starsectorVersion": "0.98.5a-RC10"
 }

@@ -8,6 +8,8 @@ import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import data.shipsystems.scripts.AEAntiShipMineBaysStats;
+import org.lazywizard.lazylib.MathUtils;
+import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -16,6 +18,8 @@ import java.util.List;
 public class AEAntiShipMineBaysAI implements ShipSystemAIScript {
 
     private static final float DETECT_RANGE = 650f;
+    private static final float CLOSE_RANGE = 250f;
+    private static final float MIN_FLANK_ANGLE = 65f;
 
     private CombatEngineAPI engine;
     private ShipAPI ship;
@@ -53,9 +57,30 @@ public class AEAntiShipMineBaysAI implements ShipSystemAIScript {
     }
 
     private boolean hasNearbyEnemyShip(ShipAPI ship) {
+        if (ship.getLocation() == null) {
+            return false;
+        }
         List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, DETECT_RANGE);
         for (ShipAPI enemy : enemies) {
-            if (enemy != null && enemy.isAlive() && !enemy.isFighter() && !enemy.isHulk() && !enemy.isDrone()) {
+            if (enemy == null
+                    || !enemy.isAlive()
+                    || enemy.isHulk()
+                    || enemy.isFighter()
+                    || enemy.isDrone()
+                    || enemy.isPhased()
+                    || enemy.isStation()
+                    || enemy.isStationModule()
+                    || enemy.getLocation() == null) {
+                continue;
+            }
+            float edgeDist = MathUtils.getDistance(ship.getLocation(), enemy.getLocation())
+                    - ship.getCollisionRadius() - enemy.getCollisionRadius();
+            if (edgeDist <= CLOSE_RANGE) {
+                return true;
+            }
+            float angleToEnemy = VectorUtils.getAngle(ship.getLocation(), enemy.getLocation());
+            float relAngle = Math.abs(MathUtils.getShortestRotation(ship.getFacing(), angleToEnemy));
+            if (relAngle >= MIN_FLANK_ANGLE) {
                 return true;
             }
         }
