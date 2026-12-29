@@ -69,5 +69,23 @@
         "fallback": {
             "combatLarge": 1
         }
+    },
+    "carrierSmall": {
+        "keeper_cs": 10,
+        "kindling_lancer": 3,
+        "kindling_cs": 3,
+        "lustrare_attack": 8,
+        "clio_Escort": 4,
+        "clio_Strike": 4,
+        "fallback": {
+            "carrierMedium": 0.5
+        }
+    },
+    "carrierLarge": {
+        "vanquish_outdated": 5,
+        "vanquish_elite": 5,
+        "fallback": {
+            "carrierMedium": 1
+        }
     }
 }
