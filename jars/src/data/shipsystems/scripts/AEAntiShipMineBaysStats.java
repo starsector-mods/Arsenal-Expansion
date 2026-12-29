@@ -21,7 +21,7 @@ public class AEAntiShipMineBaysStats extends BaseShipSystemScript {
     public static final int MINES_PER_BURST = 6;
     public static final float MINE_LAUNCH_INTERVAL = 0.15f;
     public static final float LAUNCH_SPEED = 45f;
-    public static final float ARMING_TIME = 1.0f;
+    public static final float ARMING_TIME = 2.0f;
 
     // Alternating deployment order across the 6 flank/stern slots: 1, 3, 5, 2, 4, 6.
     private static final float[] BASE_ANGLES = {100f, 132f, 164f, 196f, 228f, 260f};

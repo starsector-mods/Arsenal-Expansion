@@ -31,9 +31,9 @@
     },
     "behaviorSpec": {
         "behavior": "PROXIMITY_FUSE",
-        "range": 150,
+        "range": 90,
         "slowToMaxSpeed": true,
-        "delay": 1.5,
+        "delay": 3.0,
         "pingSound": "mine_ping",
         "pingColor": [
             255,
