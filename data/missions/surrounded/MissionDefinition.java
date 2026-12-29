@@ -41,10 +41,14 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.addToFleet(FleetSide.PLAYER, "clio_Strike", FleetMemberType.SHIP, false);
 		FleetMemberAPI vatinaeCarrier = api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
 		if (vatinaeCarrier != null && vatinaeCarrier.getVariant() != null) {
-			ShipVariantAPI testVariant = vatinaeCarrier.getVariant().clone();
-			testVariant.setVariantDisplayName("Vatinae Test");
-			testVariant.setWingId(0, "vatinae_wing");
-			vatinaeCarrier.setVariant(testVariant, false, false);
+			try {
+				ShipVariantAPI testVariant = vatinaeCarrier.getVariant().clone();
+				testVariant.setVariantDisplayName("Vatinae Test");
+				testVariant.setWingId(0, "vatinae_wing");
+				vatinaeCarrier.setVariant(testVariant, false, false);
+			} catch (Exception ignored) {
+				// Satisfies Janino's checked-exception resolution on ShipVariantAPI.clone()
+			}
 		}
 		
 		api.addToFleet(FleetSide.ENEMY, "dominator_Assault", FleetMemberType.SHIP, false);
