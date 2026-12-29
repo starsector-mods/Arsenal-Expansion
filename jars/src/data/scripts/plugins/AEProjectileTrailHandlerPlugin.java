@@ -109,6 +109,7 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
         if (engine.isPaused()) {
             return;
         }
+        AEAntiShipMineBaysStats.advanceMines(engine, amount);
 
         //Runs once on each projectile that matches one of the IDs specified in our maps
         for (DamagingProjectileAPI proj : engine.getProjectiles()) {
