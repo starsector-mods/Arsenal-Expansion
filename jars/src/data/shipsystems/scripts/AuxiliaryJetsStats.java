@@ -15,13 +15,13 @@ public class AuxiliaryJetsStats extends BaseShipSystemScript {
 			stats.getTurnAcceleration().modifyFlat(id, 30f * effectLevel);
 			stats.getTurnAcceleration().modifyPercent(id, 200f * effectLevel);
 		} else {
-			stats.getMaxSpeed().modifyFlat(id, 30f);
+			stats.getMaxSpeed().modifyFlat(id, 30f * effectLevel);
 			stats.getAcceleration().modifyPercent(id, 200f * effectLevel);
 			stats.getDeceleration().modifyPercent(id, 200f * effectLevel);
 			stats.getTurnAcceleration().modifyFlat(id, 30f * effectLevel);
 			stats.getTurnAcceleration().modifyPercent(id, 200f * effectLevel);
-			stats.getMaxTurnRate().modifyFlat(id, 15f);
-			stats.getMaxTurnRate().modifyPercent(id, 100f);
+			stats.getMaxTurnRate().modifyFlat(id, 15f * effectLevel);
+			stats.getMaxTurnRate().modifyPercent(id, 100f * effectLevel);
 		}
 	}
 

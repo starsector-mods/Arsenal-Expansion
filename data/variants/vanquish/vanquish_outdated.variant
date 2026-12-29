@@ -1,13 +1,14 @@
 {
     "displayName": "Outdated",
-    "fluxCapacitors": 46,
+    "fluxCapacitors": 6,
     "fluxVents": 50,
     "goalVariant": true,
     "hullId": "ae_vanquish",
     "hullMods": [
         "dedicated_targeting_core",
         "auxiliarythrusters",
-        "turretgyros"
+        "turretgyros",
+        "heavyarmor"
     ],
     "permaMods": [],
     "quality": 0.5,

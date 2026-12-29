@@ -6,7 +6,7 @@ Swarm Flare Launcher,ae_flareswarm,,,,,,,,2,0.05,,,,5,,,,,,,,,,,,,graphics/icons
 Wasp Escorts,ae_overlord,,,,,,,,2,0.1,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_pd_high.png
 Mimicry,ae_mimicry,,,,,,,,6,0.1,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_pd_high.png
 Courier Jets,ae_courierjets,1,,,,,,,,,1,5,1,5,,,,,,,,,,,,,graphics/icons/hullsys/maneuvering_jets.png
-Auxiliary Jets,ae_auxiliaryjets,,,,,,,,,,1,5,1,10,,,,,,,,,,,,,graphics/icons/hullsys/maneuvering_jets.png
+Auxiliary Jets,ae_auxiliaryjets,,,,,,,,,,1,5,1,10,,,,,,,,,,,,movement,graphics/icons/hullsys/maneuvering_jets.png
 Sympathetic Subsystems,ae_sympatheticsystems,,,0.035,,,,,,,0.5,,0.5,0,TRUE,,,,,,,,,TRUE,,,graphics/icons/hullsys/fortress_shield.png
 Sympathetic Subsystems,ae_sympatheticsystemssmall,,,0.035,,,,,,,0.5,,0.5,0,TRUE,,,,,,,,,TRUE,,,graphics/icons/hullsys/fortress_shield.png
 AI Override,ae_fighteraioverride,,,,,,0.5,,,,0.5,15,0.5,10,,,,,,,,,,,,,graphics/icons/hullsys/targeting_feed.png

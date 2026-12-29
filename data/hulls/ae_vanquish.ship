@@ -58,8 +58,7 @@
   "builtInMods": [
     "ballistic_rangefinder",
     "rugged",
-    "distributed_fire_control",
-    "delicate"
+    "distributed_fire_control"
   ],
   "builtInWings": [
     "borer_ui_wing",
