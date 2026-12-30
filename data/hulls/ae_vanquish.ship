@@ -60,10 +60,7 @@
     "rugged",
     "distributed_fire_control"
   ],
-  "builtInWings": [
-    "borer_ui_wing",
-    "borer_ui_wing"
-  ],
+  "builtInWings": [],
   "center": [
     111,
     204

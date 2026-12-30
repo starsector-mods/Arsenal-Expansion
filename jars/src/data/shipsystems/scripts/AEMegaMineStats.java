@@ -1,0 +1,473 @@
+package data.shipsystems.scripts;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
+import com.fs.starfarer.api.combat.CollisionClass;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatEntityAPI;
+import com.fs.starfarer.api.combat.DamageType;
+import com.fs.starfarer.api.combat.EveryFrameCombatPlugin;
+import com.fs.starfarer.api.combat.MissileAPI;
+import com.fs.starfarer.api.combat.MutableShipStatsAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipSystemAPI;
+import com.fs.starfarer.api.combat.ShipSystemAPI.SystemState;
+import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
+import com.fs.starfarer.api.graphics.SpriteAPI;
+import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
+import com.fs.starfarer.api.input.InputEventAPI;
+import com.fs.starfarer.api.loading.DamagingExplosionSpec;
+import com.fs.starfarer.api.util.Misc;
+import com.fs.starfarer.api.util.WeightedRandomPicker;
+import org.lazywizard.lazylib.MathUtils;
+import org.lwjgl.util.vector.Vector2f;
+import org.magiclib.util.MagicRender;
+
+import java.awt.Color;
+import java.util.List;
+
+/**
+ * Low-Tech Mega Mine system (ae_mega_mine) for the right-click defense slot:
+ * teleports a single heavy 1200-HP Mega Mine to the cursor (or AI target) with a
+ * layered displacement rift / shockwave / arc VFX. After a 1.2s arming delay, it
+ * triggers when an enemy ship enters 160su (or at the end of its 8.0s fuse), winding
+ * up for 0.75s before detonating in a massive 1200-HE blast with no friendly fire.
+ */
+public class AEMegaMineStats extends BaseShipSystemScript {
+
+    public static final String MINE_WEAPON_ID = "ae_mega_mine_launcher";
+
+    public static final float MINE_RANGE = 1000f;
+    public static final float MIN_SPAWN_DIST = 85f;
+    public static final float MIN_SPAWN_DIST_FRIGATE = 115f;
+    public static final float FADE_IN_TIME = 0.45f;
+
+    public static final float MEGA_ARM_TIME = 1.20f;
+    public static final float MEGA_TRIGGER_RANGE = 160f;
+    public static final float MEGA_WINDUP_TIME = 0.75f;
+    public static final float MEGA_MAX_FUSE_TIME = 8.0f;
+    public static final float MEGA_DAMAGE = 1200f;
+    public static final float MEGA_RUPTURE_DAMAGE = 350f;
+    public static final float MEGA_BLAST_RADIUS = 360f;
+    public static final float MEGA_CORE_RADIUS = 220f;
+    public static final float MEGA_IDLE_SPIN = 45f;
+    public static final float MEGA_WINDUP_SPIN = 260f;
+
+    private static final String FIRED_KEY_PREFIX = "ae_mega_mine_fired_";
+    private static final Color JITTER_COLOR = new Color(255, 140, 50, 85);
+    private static final Color WARN_COLOR = new Color(255, 95, 35, 225);
+    private static final Color ARM_FLASH_COLOR = new Color(255, 175, 85, 235);
+    private static final Color RIFT_NEGATIVE_COLOR = new Color(45, 135, 190, 210);
+    private static final Color RIFT_SWIRL_COLOR = new Color(255, 130, 45, 195);
+    private static final Color RING_COLLAPSE_COLOR = new Color(255, 160, 70, 175);
+    private static final Color RING_EXPAND_COLOR = new Color(255, 115, 35, 150);
+    private static final Color ARC_FRINGE_COLOR = new Color(255, 110, 30, 220);
+    private static final Color ARC_CORE_COLOR = new Color(255, 235, 195, 255);
+    private static final Color EXPLOSION_PARTICLE_COLOR = new Color(255, 145, 55, 255);
+    private static final Color EXPLOSION_CORE_COLOR = new Color(255, 115, 35, 255);
+    private static final Vector2f ZERO_VEL = new Vector2f();
+
+    public static float getRange(ShipAPI ship) {
+        if (ship == null) {
+            return MINE_RANGE;
+        }
+        return ship.getMutableStats().getSystemRangeBonus().computeEffective(MINE_RANGE);
+    }
+
+    @Override
+    public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
+        if (!(stats.getEntity() instanceof ShipAPI)) {
+            return;
+        }
+        CombatEngineAPI engine = Global.getCombatEngine();
+        if (engine == null || engine.isPaused() || engine.isCombatOver()) {
+            return;
+        }
+        if (state == State.IN || effectLevel < 1f) {
+            return;
+        }
+
+        ShipAPI ship = (ShipAPI) stats.getEntity();
+        String firedKey = FIRED_KEY_PREFIX + ship.getId();
+        if (Boolean.TRUE.equals(engine.getCustomData().get(firedKey))) {
+            return;
+        }
+
+        Vector2f target = ship.getMouseTarget();
+        if (ship.getShipAI() != null && ship.getAIFlags().hasFlag(AIFlags.SYSTEM_TARGET_COORDS)) {
+            Object custom = ship.getAIFlags().getCustom(AIFlags.SYSTEM_TARGET_COORDS);
+            if (custom instanceof Vector2f) {
+                target = new Vector2f((Vector2f) custom);
+            }
+        }
+        if (target == null) {
+            return;
+        }
+        target = new Vector2f(target);
+
+        float dist = Misc.getDistance(ship.getLocation(), target);
+        float max = getRange(ship) + ship.getCollisionRadius();
+        if (dist > max) {
+            float dir = Misc.getAngleInDegrees(ship.getLocation(), target);
+            target = Misc.getUnitVectorAtDegreeAngle(dir);
+            target.scale(max);
+            Vector2f.add(target, ship.getLocation(), target);
+        }
+
+        target = findClearLocation(engine, target);
+        if (target == null) {
+            return;
+        }
+
+        engine.getCustomData().put(firedKey, Boolean.TRUE);
+        spawnMegaMine(engine, ship, target);
+    }
+
+    private void spawnMegaMine(CombatEngineAPI engine, ShipAPI source, Vector2f mineLoc) {
+        Vector2f currLoc = Misc.getPointAtRadius(mineLoc, 20f + (float) Math.random() * 25f);
+        float start = (float) Math.random() * 360f;
+        for (float angle = start; angle < start + 390f; angle += 30f) {
+            if (angle != start) {
+                Vector2f offset = Misc.getUnitVectorAtDegreeAngle(angle);
+                offset.scale(65f + (float) Math.random() * 30f);
+                currLoc = Vector2f.add(mineLoc, offset, new Vector2f());
+            }
+            for (MissileAPI other : engine.getMissiles()) {
+                if (!other.isMine()) {
+                    continue;
+                }
+                if (Misc.getDistance(currLoc, other.getLocation()) < other.getCollisionRadius() + 65f) {
+                    currLoc = null;
+                    break;
+                }
+            }
+            if (currLoc != null) {
+                break;
+            }
+        }
+        if (currLoc == null) {
+            currLoc = Misc.getPointAtRadius(mineLoc, 20f + (float) Math.random() * 25f);
+        }
+
+        CombatEntityAPI spawned = engine.spawnProjectile(
+                source, null, MINE_WEAPON_ID, currLoc, (float) Math.random() * 360f, null);
+        if (!(spawned instanceof MissileAPI)) {
+            return;
+        }
+        MissileAPI mine = (MissileAPI) spawned;
+        mine.setMine(true);
+        mine.setArmingTime(9999f);
+        mine.getVelocity().set(0f, 0f);
+        mine.fadeOutThenIn(FADE_IN_TIME);
+
+        float spinSign = Math.random() < 0.5 ? 1f : -1f;
+        mine.setAngularVelocity(spinSign * MEGA_IDLE_SPIN);
+
+        spawnTeleportVfx(engine, source, mine, currLoc);
+        Global.getSoundPlayer().playSound("proximity_charge_launcher_fire", 0.82f, 1.05f, currLoc, ZERO_VEL);
+
+        engine.addPlugin(createMegaMinePlugin(mine, source, spinSign));
+    }
+
+    private void spawnTeleportVfx(CombatEngineAPI engine, ShipAPI source, MissileAPI mine, Vector2f arrivalLoc) {
+        // 1. Subtle projector discharge on the launching ship's hull edge facing the target
+        if (source != null && source.getLocation() != null) {
+            float dirToMine = Misc.getAngleInDegrees(source.getLocation(), arrivalLoc);
+            float hullEdgeDist = Math.max(40f, source.getCollisionRadius() * 0.72f);
+            Vector2f emitterLoc = MathUtils.getPointOnCircumference(source.getLocation(), hullEdgeDist, dirToMine);
+            Vector2f shipVel = source.getVelocity() != null ? source.getVelocity() : ZERO_VEL;
+
+            engine.addHitParticle(emitterLoc, shipVel, 95f, 0.85f, 0.22f, ARM_FLASH_COLOR);
+            engine.addSmoothParticle(emitterLoc, shipVel, 140f, 0.55f, 0.30f, RIFT_SWIRL_COLOR);
+            for (int i = 0; i < 2; i++) {
+                float arcAngle = dirToMine + (i == 0 ? 32f : -32f) + MathUtils.getRandomNumberInRange(-10f, 10f);
+                Vector2f arcEnd = MathUtils.getPointOnCircumference(emitterLoc, 55f, arcAngle);
+                engine.spawnEmpArcVisual(emitterLoc, source, arcEnd, source, 10f, ARC_FRINGE_COLOR, ARC_CORE_COLOR);
+            }
+        }
+
+        // 2. Arrival displacement rift: collapsing dark-negative core + expanding amber plasma swirl
+        engine.addNegativeSwirlyNebulaParticle(
+                arrivalLoc, ZERO_VEL, 210f, 0.25f, 0.15f, 0.35f, 0.42f, RIFT_NEGATIVE_COLOR);
+        engine.addSwirlyNebulaParticle(
+                arrivalLoc, ZERO_VEL, 155f, 1.65f, 0.15f, 0.30f, 0.55f, RIFT_SWIRL_COLOR, true);
+        engine.addHitParticle(arrivalLoc, ZERO_VEL, 220f, 0.95f, 0.06f, 0.30f, ARC_CORE_COLOR);
+        engine.addSmoothParticle(arrivalLoc, ZERO_VEL, 290f, 0.65f, 0.10f, 0.45f, ARM_FLASH_COLOR);
+
+        // 3. Dual counter-rotating displacement rings using AE's effect circle sprite
+        if (MagicRender.screenCheck(0.25f, arrivalLoc)) {
+            SpriteAPI ringSprite = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+            if (ringSprite != null) {
+                float startAngle = MathUtils.getRandomNumberInRange(0f, 360f);
+                // Collapsing lock-in ring
+                MagicRender.battlespace(
+                        ringSprite,
+                        new Vector2f(arrivalLoc),
+                        new Vector2f(),
+                        new Vector2f(340f, 340f),
+                        new Vector2f(-520f, -520f),
+                        startAngle,
+                        180f,
+                        RING_COLLAPSE_COLOR,
+                        true,
+                        0.04f,
+                        0.10f,
+                        0.28f
+                );
+                // Expanding shockwave ring
+                MagicRender.battlespace(
+                        ringSprite,
+                        new Vector2f(arrivalLoc),
+                        new Vector2f(),
+                        new Vector2f(95f, 95f),
+                        new Vector2f(480f, 480f),
+                        startAngle + 45f,
+                        -140f,
+                        RING_EXPAND_COLOR,
+                        true,
+                        0.03f,
+                        0.08f,
+                        0.36f
+                );
+            }
+        }
+
+        // 4. Four radial crackling arcs snapping inward onto the materializing Mega Mine + radial sparks
+        float baseArcAngle = MathUtils.getRandomNumberInRange(0f, 360f);
+        for (int i = 0; i < 4; i++) {
+            float angle = baseArcAngle + i * 90f + MathUtils.getRandomNumberInRange(-18f, 18f);
+            float dist = MathUtils.getRandomNumberInRange(115f, 160f);
+            Vector2f outerPt = MathUtils.getPointOnCircumference(arrivalLoc, dist, angle);
+            engine.spawnEmpArcVisual(outerPt, null, arrivalLoc, mine, 14f, ARC_FRINGE_COLOR, ARC_CORE_COLOR);
+        }
+        for (int i = 0; i < 10; i++) {
+            float sparkAngle = MathUtils.getRandomNumberInRange(0f, 360f);
+            float sparkSpeed = MathUtils.getRandomNumberInRange(90f, 210f);
+            Vector2f sparkVel = MathUtils.getPointOnCircumference(new Vector2f(), sparkSpeed, sparkAngle);
+            Vector2f sparkPos = MathUtils.getPointOnCircumference(arrivalLoc,
+                    MathUtils.getRandomNumberInRange(12f, 38f), sparkAngle);
+            engine.addHitParticle(sparkPos, sparkVel,
+                    MathUtils.getRandomNumberInRange(8f, 16f), 0.9f,
+                    MathUtils.getRandomNumberInRange(0.22f, 0.45f), ARM_FLASH_COLOR);
+        }
+    }
+
+    private EveryFrameCombatPlugin createMegaMinePlugin(
+            final MissileAPI mine, final ShipAPI source, final float spinSign) {
+        final Vector2f lastLoc = new Vector2f(mine.getLocation());
+        final int owner = source != null ? source.getOwner() : mine.getOwner();
+        return new BaseEveryFrameCombatPlugin() {
+            float elapsed = 0f;
+            float windupRemaining = -1f;
+            boolean armedCuePlayed = false;
+            boolean warnTick2 = false;
+
+            @Override
+            public void advance(float amount, List<InputEventAPI> events) {
+                CombatEngineAPI engine = Global.getCombatEngine();
+                if (engine == null || engine.isPaused()) {
+                    return;
+                }
+                if (engine.isCombatOver()) {
+                    engine.removePlugin(this);
+                    return;
+                }
+
+                // Destroyed early by PD before full detonation
+                if (!engine.isEntityInPlay(mine) || mine.isExpired() || mine.getHitpoints() <= 0f) {
+                    engine.removePlugin(this);
+                    detonateMegaMine(engine, source, mine, lastLoc, false);
+                    return;
+                }
+
+                if (mine.getLocation() != null) {
+                    lastLoc.set(mine.getLocation());
+                }
+                mine.getVelocity().set(0f, 0f);
+                elapsed += amount;
+
+                // Materialization jitter
+                if (elapsed <= FADE_IN_TIME) {
+                    float alpha = mine.getCurrentBaseAlpha();
+                    float jitterLevel = alpha < 0.5f ? alpha * 2f : (1f - alpha) * 2f;
+                    float jitterRangeBonus = (1f - alpha) * 55f;
+                    mine.setJitter(this, Misc.setAlpha(JITTER_COLOR, 85), jitterLevel, 14, 0f, jitterRangeBonus);
+                }
+
+                // Arming lock-in pulse
+                if (!armedCuePlayed && elapsed >= MEGA_ARM_TIME) {
+                    armedCuePlayed = true;
+                    engine.addHitParticle(lastLoc, ZERO_VEL, 230f, 0.55f, 0.22f, ARM_FLASH_COLOR);
+                }
+
+                // Active windup countdown
+                if (windupRemaining >= 0f) {
+                    windupRemaining -= amount;
+                    float w = 1f - Math.max(0f, windupRemaining / MEGA_WINDUP_TIME);
+                    float spin = MEGA_IDLE_SPIN + (MEGA_WINDUP_SPIN - MEGA_IDLE_SPIN) * w;
+                    mine.setAngularVelocity(spinSign * spin);
+                    mine.setJitter(this, WARN_COLOR, 0.35f + 0.65f * w, 6, 3f + 15f * w);
+
+                    if (!warnTick2 && windupRemaining <= MEGA_WINDUP_TIME * 0.38f) {
+                        warnTick2 = true;
+                        engine.addHitParticle(lastLoc, ZERO_VEL, 200f, 0.75f, 0.16f, WARN_COLOR);
+                        Global.getSoundPlayer().playSound("launch_flare_1", 0.98f, 0.95f, lastLoc, ZERO_VEL);
+                    }
+                    if (windupRemaining <= 0f) {
+                        engine.removePlugin(this);
+                        detonateMegaMine(engine, source, mine, lastLoc, true);
+                    }
+                    return;
+                }
+
+                mine.setAngularVelocity(spinSign * MEGA_IDLE_SPIN);
+
+                // Trigger on enemy ship proximity or end of fuse
+                if (elapsed >= MEGA_ARM_TIME
+                        && (hasEnemyShipInRange(engine, owner, mine, lastLoc) || elapsed >= MEGA_MAX_FUSE_TIME)) {
+                    windupRemaining = MEGA_WINDUP_TIME;
+                    engine.addHitParticle(lastLoc, ZERO_VEL, 340f, 0.55f, 0.24f, WARN_COLOR);
+                    Global.getSoundPlayer().playSound("launch_flare_1", 0.78f, 0.90f, lastLoc, ZERO_VEL);
+                }
+            }
+        };
+    }
+
+    private boolean hasEnemyShipInRange(CombatEngineAPI engine, int owner, MissileAPI mine, Vector2f loc) {
+        float mineR = mine.getCollisionRadius();
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other.getOwner() == owner || !other.isAlive() || other.isHulk()
+                    || other.isFighter() || other.isDrone() || other.isShuttlePod() || other.isPhased()
+                    || other.getLocation() == null) {
+                continue;
+            }
+            ShipAPI.HullSize hs = other.getHullSize();
+            if (hs != ShipAPI.HullSize.FRIGATE && hs != ShipAPI.HullSize.DESTROYER
+                    && hs != ShipAPI.HullSize.CRUISER && hs != ShipAPI.HullSize.CAPITAL_SHIP) {
+                continue;
+            }
+            float edgeDist = Misc.getDistance(loc, other.getLocation()) - other.getCollisionRadius() - mineR;
+            if (edgeDist <= MEGA_TRIGGER_RANGE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void detonateMegaMine(CombatEngineAPI engine, ShipAPI source, MissileAPI mine,
+                                  Vector2f loc, boolean fullBlast) {
+        float dmg = fullBlast ? MEGA_DAMAGE : MEGA_RUPTURE_DAMAGE;
+        if (source != null) {
+            dmg *= source.getMutableStats().getMissileWeaponDamageMult().getModifiedValue();
+        }
+        float radius = fullBlast ? MEGA_BLAST_RADIUS : 200f;
+        float core = fullBlast ? MEGA_CORE_RADIUS : 115f;
+
+        DamagingExplosionSpec spec = new DamagingExplosionSpec(
+                0.12f,
+                radius,
+                core,
+                dmg,
+                dmg * 0.5f,
+                CollisionClass.PROJECTILE_NO_FF,
+                CollisionClass.PROJECTILE_NO_FF,
+                3.5f,
+                4.5f,
+                1.15f,
+                fullBlast ? 240 : 110,
+                EXPLOSION_PARTICLE_COLOR,
+                EXPLOSION_CORE_COLOR
+        );
+        spec.setDamageType(DamageType.HIGH_EXPLOSIVE);
+        spec.setShowGraphic(true);
+        spec.setUseDetailedExplosion(true);
+        engine.spawnDamagingExplosion(spec, source, loc, false);
+
+        if (fullBlast) {
+            Global.getSoundPlayer().playSound("system_orion_device_explosion", 0.95f, 1.0f, loc, ZERO_VEL);
+        } else {
+            Global.getSoundPlayer().playSound("explosion_missile", 0.85f, 1.0f, loc, ZERO_VEL);
+        }
+        if (mine != null && engine.isEntityInPlay(mine)) {
+            engine.removeEntity(mine);
+        }
+    }
+
+    public Vector2f findClearLocation(CombatEngineAPI engine, Vector2f dest) {
+        if (isLocationClear(engine, dest)) {
+            return dest;
+        }
+        float incr = 50f;
+        WeightedRandomPicker<Vector2f> tested = new WeightedRandomPicker<>();
+        for (float distIndex = 1f; distIndex <= 32f; distIndex *= 2f) {
+            float start = (float) Math.random() * 360f;
+            for (float angle = start; angle < start + 360f; angle += 60f) {
+                Vector2f loc = Misc.getUnitVectorAtDegreeAngle(angle);
+                loc.scale(incr * distIndex);
+                Vector2f.add(dest, loc, loc);
+                tested.add(loc);
+                if (isLocationClear(engine, loc)) {
+                    return loc;
+                }
+            }
+        }
+        return tested.isEmpty() ? dest : tested.pick();
+    }
+
+    public boolean isLocationClear(CombatEngineAPI engine, Vector2f loc) {
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other.isShuttlePod() || other.isFighter()) {
+                continue;
+            }
+            Vector2f otherLoc = other.isPiece() ? other.getLocation() : other.getShieldCenterEvenIfNoShield();
+            float otherR = other.isPiece() ? other.getCollisionRadius() : other.getShieldRadiusEvenIfNoShield();
+            float checkDist = other.isFrigate() ? MIN_SPAWN_DIST_FRIGATE : MIN_SPAWN_DIST;
+            if (Misc.getDistance(loc, otherLoc) < otherR + checkDist) {
+                return false;
+            }
+        }
+        for (CombatEntityAPI other : engine.getAsteroids()) {
+            if (Misc.getDistance(loc, other.getLocation()) < other.getCollisionRadius() + MIN_SPAWN_DIST) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void unapply(MutableShipStatsAPI stats, String id) {
+        if (!(stats.getEntity() instanceof ShipAPI)) {
+            return;
+        }
+        CombatEngineAPI engine = Global.getCombatEngine();
+        if (engine == null) {
+            return;
+        }
+        ShipAPI ship = (ShipAPI) stats.getEntity();
+        engine.getCustomData().remove(FIRED_KEY_PREFIX + ship.getId());
+    }
+
+    @Override
+    public String getInfoText(ShipSystemAPI system, ShipAPI ship) {
+        if (system == null || ship == null || system.isOutOfAmmo() || system.getState() != SystemState.IDLE) {
+            return null;
+        }
+        Vector2f target = ship.getMouseTarget();
+        if (target == null) {
+            return null;
+        }
+        float dist = Misc.getDistance(ship.getLocation(), target);
+        float max = getRange(ship) + ship.getCollisionRadius();
+        return dist > max ? "OUT OF RANGE" : "READY";
+    }
+
+    @Override
+    public boolean isUsable(ShipSystemAPI system, ShipAPI ship) {
+        return ship != null && ship.getMouseTarget() != null;
+    }
+
+    @Override
+    public StatusData getStatusData(int index, State state, float effectLevel) {
+        return null;
+    }
+}

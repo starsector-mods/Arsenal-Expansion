@@ -1,0 +1,33 @@
+{
+    "id": "ae_mega_mine",
+    "specClass": "missile",
+    "missileType": "BOMB",
+    "sprite": "graphics/missiles/ae_asmb_mine.png",
+    "size": [
+        116,
+        116
+    ],
+    "center": [
+        58,
+        58
+    ],
+    "collisionRadius": 26,
+    "collisionClass": "MISSILE_NO_FF",
+    "armingTime": 9999,
+    "flameoutTime": 0.3,
+    "fadeTime": 0.1,
+    "noEngineGlowTime": 0.05,
+    "explosionColor": [
+        255,
+        135,
+        45,
+        255
+    ],
+    "explosionRadius": 360,
+    "engineSpec": {
+        "turnAcc": 200,
+        "turnRate": 90,
+        "acc": 200,
+        "dec": 300
+    }
+}

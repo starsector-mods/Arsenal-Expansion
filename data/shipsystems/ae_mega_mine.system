@@ -1,0 +1,15 @@
+{
+    "id": "ae_mega_mine",
+    "type": "STAT_MOD",
+    "aiType": "CUSTOM",
+    "aiScript": "data.shipsystems.scripts.ai.AEMegaMineAI",
+    "statsScript": "data.shipsystems.scripts.AEMegaMineStats",
+    "useSound": "system_orion_device_fire",
+    "outOfUsesSound": "gun_out_of_ammo",
+    "aiHints": {
+        "threatRange": 1000,
+        "threatAmount": 12,
+        "threatAngle": 0,
+        "threatArc": 360
+    }
+}

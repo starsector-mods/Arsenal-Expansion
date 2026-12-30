@@ -7,7 +7,6 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
-import data.shipsystems.scripts.AEAntiShipMineBaysStats;
 import org.lwjgl.util.vector.Vector2f;
 
 import org.magiclib.plugins.MagicTrailPlugin;
@@ -108,11 +107,9 @@ public class AEProjectileTrailHandlerPlugin extends BaseEveryFrameCombatPlugin {
             return;
         }
         CombatEngineAPI engine = Global.getCombatEngine();
-        AEAntiShipMineBaysStats.cleanupIfCombatOver(engine);
         if (engine.isPaused()) {
             return;
         }
-        AEAntiShipMineBaysStats.advanceMines(engine, amount);
 
         //Runs once on each projectile that matches one of the IDs specified in our maps
         for (DamagingProjectileAPI proj : engine.getProjectiles()) {
