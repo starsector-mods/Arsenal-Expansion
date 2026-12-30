@@ -21,7 +21,7 @@ public class AESwarmFlareLauncherAI implements ShipSystemAIScript{
 
     @Override
     public void advance(float amount, Vector2f missileDangerDir, Vector2f collisionDangerDir, ShipAPI target){
-        if(engine.isPaused()){
+        if(engine == null || engine.isPaused() || ship == null || !ship.isAlive() || system == null){
             return;
         }
 

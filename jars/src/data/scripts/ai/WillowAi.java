@@ -50,7 +50,7 @@ public class WillowAi
       engine = Global.getCombatEngine();
     }
     
-    if ((Global.getCombatEngine().isPaused()) || (missile.isFading()) || (missile.isFizzling())) {
+    if (engine == null || engine.isPaused() || missile == null || missile.isFading() || missile.isFizzling()) {
       return;
     }
     

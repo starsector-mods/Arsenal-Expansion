@@ -28,10 +28,10 @@ import java.util.List;
 
 /**
  * Low-Tech Mega Mine system (ae_mega_mine) for the right-click defense slot:
- * teleports a single heavy 1200-HP Mega Mine to the cursor (or AI target) with a
- * layered displacement rift / shockwave / arc VFX. After a 1.2s arming delay, it
- * triggers when an enemy ship enters 160su (or at the end of its 8.0s fuse), winding
- * up for 0.75s before detonating in a massive 1200-HE blast with no friendly fire.
+ * deploys a single heavy 1200-HP Mega Mine at the cursor (or AI target) with a
+ * Low-Tech cordite-smoke, amber shockwave, and ordnance-spark burst. After a 1.2s
+ * arming delay, it triggers when an enemy ship enters 160su (or at the end of its
+ * 8.0s fuse), winding up for 0.75s before detonating in a 1200-HE blast with no friendly fire.
  */
 public class AEMegaMineStats extends BaseShipSystemScript {
 
@@ -57,7 +57,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
     private static final Color JITTER_COLOR = new Color(255, 140, 50, 85);
     private static final Color WARN_COLOR = new Color(255, 95, 35, 225);
     private static final Color ARM_FLASH_COLOR = new Color(255, 175, 85, 235);
-    private static final Color RIFT_NEGATIVE_COLOR = new Color(45, 135, 190, 210);
+    private static final Color CORDITE_SMOKE_COLOR = new Color(72, 54, 42, 200);
     private static final Color RIFT_SWIRL_COLOR = new Color(255, 130, 45, 195);
     private static final Color RING_COLLAPSE_COLOR = new Color(255, 160, 70, 175);
     private static final Color RING_EXPAND_COLOR = new Color(255, 115, 35, 150);
@@ -186,9 +186,9 @@ public class AEMegaMineStats extends BaseShipSystemScript {
             }
         }
 
-        // 2. Arrival displacement rift: collapsing dark-negative core + expanding amber plasma swirl
-        engine.addNegativeSwirlyNebulaParticle(
-                arrivalLoc, ZERO_VEL, 210f, 0.25f, 0.15f, 0.35f, 0.42f, RIFT_NEGATIVE_COLOR);
+        // 2. Arrival ordnance burst: dark cordite smoke cloud + expanding amber blast swirl
+        engine.addNebulaSmokeParticle(
+                arrivalLoc, ZERO_VEL, 215f, 1.45f, 0.12f, 0.30f, 0.65f, CORDITE_SMOKE_COLOR);
         engine.addSwirlyNebulaParticle(
                 arrivalLoc, ZERO_VEL, 155f, 1.65f, 0.15f, 0.30f, 0.55f, RIFT_SWIRL_COLOR, true);
         engine.addHitParticle(arrivalLoc, ZERO_VEL, 220f, 0.95f, 0.06f, 0.30f, ARC_CORE_COLOR);
@@ -463,7 +463,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
 
     @Override
     public boolean isUsable(ShipSystemAPI system, ShipAPI ship) {
-        return ship != null && ship.getMouseTarget() != null;
+        return ship != null && (ship.getShipAI() != null || ship.getMouseTarget() != null);
     }
 
     @Override

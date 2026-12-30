@@ -37,11 +37,11 @@ public class MicroFluxShunt extends BaseHullMod
   
   public boolean isApplicableToShip(ShipAPI ship)
   {
-    return !ship.getVariant().getHullMods().contains("fluxshunt");
+    return ship != null && ship.getVariant() != null && !ship.getVariant().getHullMods().contains("fluxshunt");
   }
   
   public String getUnapplicableReason(ShipAPI ship) {
-    if (ship.getVariant().getHullMods().contains("fluxshunt")) {
+    if (ship != null && ship.getVariant() != null && ship.getVariant().getHullMods().contains("fluxshunt")) {
       return "This ship already has a flux shunt!";
     }
     return null;

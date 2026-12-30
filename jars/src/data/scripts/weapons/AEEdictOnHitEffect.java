@@ -11,7 +11,7 @@ public class AEEdictOnHitEffect implements OnHitEffectPlugin {
 
     public void onHit(DamagingProjectileAPI projectile, CombatEntityAPI target,
                       Vector2f point, boolean shieldHit, ApplyDamageResultAPI damageResult, CombatEngineAPI engine) {
-        if (!shieldHit && target instanceof ShipAPI) {
+        if (engine != null && projectile != null && point != null && !shieldHit && target instanceof ShipAPI) {
 
             float emp = projectile.getEmpAmount() * 1f;
             float dam = projectile.getDamageAmount() * 0.4f;

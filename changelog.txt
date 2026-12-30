@@ -1,32 +1,18 @@
-Version 1.5.7 (December 30 2026)
-- Restored Vatinae phase fighter (ae_vatinae, vatinae_fighter, vatinae_wing) using existing sprites, description, Ion Laser (ae_miniionbeam), Plasma Jets, and Phase Cloak
-- Replaced the custom Anti-Ship Mine Bays (ae_asmb) system on the Vanquish with a reworked Anti-Ship Mine Bay (ae_mega_mine) right-click Mega Mine system (keeps Auxiliary Jets on F, 3 charges, 8s cooldown, 0 flux cost, 1000su range): teleports a heavy 116x116 / 1200-HP Mega Mine with custom displacement-rift / shockwave / arc teleport VFX that arms in 1.2s, triggers exclusively on enemy ships within 160su (or at the end of its 8s fuse) with a 0.75s windup, and detonates in a 1200-HE blast (360 radius / 220 core, or 350-HE rupture if shot down early) using Low-Tech heavy ordnance SFX and no friendly fire; removed shields (26,000 hull / 2,250 armor, NEVER_DODGE_MISSILES) and opened all 3 fighter bays (removed built-in borer_ui_wing wings)
-- Added built-in Rugged Construction and Distributed Fire Control hullmods to the Vanquish
-- Removed all remaining 9th Battlegroup and Sierra quest references, unused ae_ninth hullmod/class, ae_dreamskimmer system, dead quest/portrait sprites, desktop.ini, and stale settings.json entries
-- Fixed tooltip/HUD mismatches: ae_edict arc damage (25% -> 40%), Sympathetic Subsystems range and ring diameters (950su / 1930f and 475su / 965f), ae_fighteraioverride damage-vs-fighters text, and ae_pulserocket highlight (25 -> 25%)
-- Wired ae_lancecannon to its custom ae_lancecannon_fire sound, removed redundant duplicate ae_edict_shot trail and dead maps in AEProjectileTrailHandlerPlugin, added FIGHTER/DEFAULT null guard in MicroFluxShunt, and removed duplicate addNebula in the test mission
-- Fixed typos across descriptions.csv, hull_mods.csv, and pigeon/scrapper .skin files
-- Removed 11 empty campaign/faction stub files, dead settings.json trail key, 5 unused hidden hullmods/classes, unused ae_microburn_single system, and 3 unused weapon definitions (sprites preserved)
-- Tuned ship_data.csv for 0.98.5a parity (Low Tech on upgraded Borer, salMult 0.5 on Pigeon and Vanquish) and topped off under-budget combat variants with vents/capacitors within hull-size caps
-- Smoothed AuxiliaryJetsStats State.IN speed/turn scaling by effectLevel, tagged ae_auxiliaryjets as movement, and swapped Heavy Armor onto vanquish_outdated / Armored Weapons onto vanquish_elite
-- Added raccoonarms.version Version Checker metadata, expanded .gitignore, updated build.sh cleanup, and updated readme.txt maintenance note
-- Isolated optional shaderLib calls into AEShaderLibCompat, set tier=0 on ae_flarelauncher_swarm and ae_willow, completed raccoonarms.version metadata, and expanded the surrounded test mission (vanquish_elite, vatinae_wing test carrier, and sparring fleet)
-- Consolidated all Relminth ships (ae_hailfyre, ae_kindling, ae_tremor), fighter wing (phoenix_wing), and drop-able weapons (ae_blacksmith, ae_blacksmith_pod, ae_lancecannon) under a single relminth_bp blueprint tag with a new Relminth Blueprint Package (data/campaign/special_items.csv)
-- Fixed campaign integration gaps: added tritachyon/merc/ind fleet tags to ae_flourish & ae_clio (activating tritachyon.faction hullFrequency for ae_flourish), merc/ind tags to ae_pigeon, ae_scrapper, and ae_torment, and added carrierSmall/carrierLarge roles for ae_keeper, ae_kindling, ae_lustrare, ae_clio, and ae_vanquish in default_ship_roles.json
-- Polish & hardening: added engine null checks to AESympatheticSubsystemsAI, EvasiveManeuverStats, AIOverrideStats, and FluxGenerator; made AESympatheticSubsystemsAI read each script's actual RANGE (950su / 475su) instead of hardcoded 1200su; set isPhaseCloak=TRUE on ae_evasivemaneuver and added 0.98.5a Simulator tags (defensive/offensive/movement) to all remaining combat systems in ship_systems.csv; added hide_in_codex to pigeon_d.skin, scrapper_d.skin, phosphor_duo, borer_ui_wing, and clio_escort; registered graphics.blueprint_packages.relminth_package overlay sprite (package_midline.png) in settings.json; fixed ae_hailfyreautoloader typo and updated ae_aftargeting text to state +50% damage vs fighters; cached AE_fx trail sprites in AEProjectileTrailHandlerPlugin; skipped redundant modifyMult(1.0f) in FluxGenerator when all modules are intact
-- Rebuilt raccoonarms.jar on Java 17 (major version 61)
-
-Version 1.5.6 - 0.98.5a-RC10 Maintenance (December 28 2026)
-- Rebased on Arsenal-Expansion-v1.5.6.zip and removed Relminth campaign-layer additions while keeping Relminth ships, weapons, wings, descriptions, and design type colors
-- Removed unused ae_relminth_package blueprint item/icon and replaced inert ae_relminth_bp tags with rare_bp
-- Updated mod_info.json gameVersion to 0.98.5a-RC10 and updated CSV schemas (ship_data.csv 59 cols with Domain-grade Parts costs, descriptions.csv 8 cols, commodities.csv 24 cols, special_items.csv 16 cols, salvage_entity_gen_data.csv 19 cols)
-- Set tier=0 on the 8 SYSTEM-hinted fighter/drone/decoy-only weapons while keeping ae_artillery, ae_miniflak, and ae_autoblaster mountable
-- Fixed WillowAi attachment ID (ae_willow_pdm), target-picker bounds, null check, and proximity fuse splash distance
-- Fixed AESympatheticSubsystemsScript and AESympatheticSubsystemsSmallScript singleton state leaks, missing unapply(), modifier key collision, and per-frame ring spawning
-- Fixed RepairDrones description params, DecoyWeapons 0% damage across all weapon types, AEFighterFieldOperations range bonus and description, SlammerDrive/DamperDash/AuxiliaryJets State.OUT fade-out, EvasiveManeuver key/alpha/time handling, AIOverride sound loop and glow cleanup, AEProjectileTrailHandlerPlugin cleanup, PowerRedirect ramp, and FluxGenerator constant usage
-- Removed obsolete ae_settings.ini, incomplete ae_flarelauncher_am_fighter entry, and dead/unreferenced Java stubs
-- Fixed hailfyre_elite (55/55 OP), theseus_assault (310/310 OP), drone_overlord legacy mods key, goalVariant flags, default_ship_roles.json coverage, pigeon_d/pigeon_xiv/scrapper_d skins, LOW_TECH_FIGHTER engine style, arsenalexp_light_data.csv typo/flash cols, stale tips, and strict JSON formatting across all 148 data/config files
-- Rebuilt raccoonarms.jar cleanly on Java 17 (major version 61) with no stale Relminth classes
+Version 1.5.7 (December 31 2026)
+- Updated to 0.98.5a-RC10 (Java 17, Domain-grade Parts costs, crew salary tuning, Simulator system tags, Version Checker support)
+- Restored Vatinae-class phase fighter wing
+- Vanquish - reworked into a shieldless battleship:
+	- Removed shields, increased hull (18500 > 34000) and armor (1650 > 2500)
+	- Added built-in Rugged Construction and Distributed Fire Control
+	- Added right-click Anti-Ship Mine Bay system alongside Auxiliary Jets
+	- Opened all 3 fighter bays (removed built-in Upgraded Borer wing) and fitted Elite / Outdated variants with Low-Tech fighter and bomber wings
+- Added Relminth Blueprint Package covering all Relminth ships, fighters, and weapons
+- Added missing faction/mercenary spawns and carrier roles across AE hulls, and rebalanced variant OP budgets
+- Fixed "Surrounded" mission launch crash and expanded its test fleets
+- Fixed Sympathetic Subsystems buffs lingering permanently or conflicting across multiple ships
+- Fixed Willow PDM tracking AI, Mimic decoy weapon damage, and Lance Cannon firing sound
+- Fixed tooltip mismatches, typos, and minor system VFX/SFX, refit, and Codex display bugs
+- Made GraphicsLib optional and removed leftover unused files
 
 Version 1.5.6 (May 15 2026) - Classic Branch
 - Removed the Sierra and Omicron content, including associated factions, ships, systems, abilities, and hullmods

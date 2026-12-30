@@ -1,7 +1,7 @@
 {
     "displayName": "Elite",
-    "fluxCapacitors": 11,
-    "fluxVents": 42,
+    "fluxCapacitors": 0,
+    "fluxVents": 23,
     "goalVariant": true,
     "hullId": "ae_vanquish",
     "hullMods": [
@@ -70,7 +70,9 @@
         }
     ],
     "wings": [
-        "talon_wing"
+        "broadsword_wing",
+        "hoplon_wing",
+        "hoplon_wing"
     ],
     "sMods": []
 }

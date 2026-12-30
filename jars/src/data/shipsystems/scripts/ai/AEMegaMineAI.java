@@ -1,6 +1,7 @@
 package data.shipsystems.scripts.ai;
 
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipCommand;
 import com.fs.starfarer.api.combat.ShipSystemAIScript;
@@ -40,7 +41,7 @@ public class AEMegaMineAI implements ShipSystemAIScript {
         if (system.isOutOfAmmo() || system.getState() != ShipSystemAPI.SystemState.IDLE) {
             return;
         }
-        if (ship.getFluxTracker().isOverloadedOrVenting()) {
+        if (ship.getFluxTracker().isOverloadedOrVenting() || ship.getFluxLevel() > 0.88f) {
             return;
         }
 
@@ -67,6 +68,12 @@ public class AEMegaMineAI implements ShipSystemAIScript {
         if (best.getVelocity() != null) {
             lead.x += best.getVelocity().x * 0.9f;
             lead.y += best.getVelocity().y * 0.9f;
+        }
+        for (MissileAPI m : engine.getMissiles()) {
+            if (m != null && m.getOwner() == owner && "ae_mega_mine".equals(m.getProjectileSpecId())
+                    && Misc.getDistance(m.getLocation(), lead) < 260f) {
+                return;
+            }
         }
         flags.setFlag(AIFlags.SYSTEM_TARGET_COORDS, 1.0f, lead);
         if (system == ship.getPhaseCloak()) {

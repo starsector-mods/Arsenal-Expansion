@@ -1,7 +1,7 @@
 {
     "displayName": "Outdated",
-    "fluxCapacitors": 6,
-    "fluxVents": 50,
+    "fluxCapacitors": 0,
+    "fluxVents": 28,
     "goalVariant": true,
     "hullId": "ae_vanquish",
     "hullMods": [
@@ -71,7 +71,9 @@
         }
     ],
     "wings": [
-        "mining_drone_wing"
+        "broadsword_wing",
+        "piranha_wing",
+        "piranha_wing"
     ],
     "sMods": []
 }
