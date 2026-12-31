@@ -7,6 +7,7 @@ import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
@@ -16,29 +17,40 @@ import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 
 import java.awt.Color;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
  * ECM Relay Node (ae_ecm_relay) for the Clio ECM Frigate.
- *  - Jams hostile ships within 475su (slower turret tracking, higher recoil, worse autofire aim)
- *    and periodically breaks guidance locks on hostile missiles inside the jamming bubble.
+ *  - Jams hostile ships within 600su using additive stacking (capped at 3 overlapping Clios):
+ *      -15% / -30% / -45% weapon & beam turn rate
+ *      +20% / +40% / +60% max recoil & recoil per shot
+ *      -15% / -30% / -45% autofire aim accuracy
+ *  - Periodically breaks guidance locks on hostile missiles inside 600su. When 3+ active
+ *    Clios overlap a hostile missile, each missile gets a 35% chance to detonate prematurely.
  *  - When an allied ship running Sympathetic Subsystems (Theseus) is active within 2400su,
  *    renders a glowing cyan-gold data-link tether and relays the non-stacking aura from Clio.
  */
 public class AEECMRelayStats extends BaseShipSystemScript {
 
-    public static final float RANGE = 475f;
+    public static final String SYSTEM_ID = "ae_ecm_relay";
+    public static final float RANGE = 600f;
     public static final float RELAY_LINK_RANGE = 2400f;
-    private static final float RING_DIAMETER = 989f;
-    private static final float PULSE_START_DIAMETER = 130f;
-    private static final float PULSE_GROWTH = 860f;
+    private static final float RING_DIAMETER = 1249f;
+    private static final float PULSE_START_DIAMETER = 140f;
+    private static final float PULSE_GROWTH = 1110f;
 
-    private static final float TURN_RATE_MULT = 0.75f;
-    private static final float RECOIL_MULT = 1.35f;
-    private static final float AIM_ACCURACY_MULT = 0.75f;
+    public static final int MAX_JAM_STACKS = 3;
+    private static final float TURN_RATE_PENALTY_PER_STACK = -15f;
+    private static final float RECOIL_PENALTY_PER_STACK = 20f;
+    private static final float AIM_ACCURACY_PENALTY_PER_STACK = -15f;
+
     private static final float MISSILE_DEFLECT_SPEED = 55f;
+    public static final int OVERLOAD_STACK_THRESHOLD = 3;
+    public static final float OVERLOAD_DETONATE_CHANCE = 0.35f;
 
     private static final Color JAM_BOUNDARY_COLOR = new Color(85, 200, 255, 80);
     private static final Color LINKED_BOUNDARY_COLOR = new Color(145, 225, 195, 92);
@@ -47,16 +59,31 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final Color TETHER_FRINGE_COLOR = new Color(85, 215, 255, 120);
     private static final Color TETHER_CORE_COLOR = new Color(255, 230, 125, 165);
     private static final Color SPOOF_SPARK_COLOR = new Color(130, 225, 255, 215);
+    private static final Color OVERLOAD_FLASH_COLOR = new Color(255, 215, 125, 235);
+    private static final Color OVERLOAD_RING_COLOR = new Color(125, 230, 255, 185);
     private static final Vector2f ZERO_VEL = new Vector2f();
 
-    private static final String JAM_KEY_PREFIX = "ae_ecm_relay_jam_";
+    public static final String SHARED_JAM_KEY = "ae_ecm_relay_jam_shared";
+    private static final String JAM_SOURCES_MAP_KEY = "ae_ecm_relay_jam_sources";
     private static final String JAMMED_SET_PREFIX = "ae_ecm_relay_enemies_";
     private static final String RELAYED_SET_PREFIX = "ae_ecm_relay_allies_";
     private static final String RING_TIMER_PREFIX = "ae_ecm_relay_ring_";
     private static final String PULSE_TIMER_PREFIX = "ae_ecm_relay_pulse_";
     private static final String SPOOF_TIMER_PREFIX = "ae_ecm_relay_spoof_";
-    private static final String SPOOFED_MISSILES_PREFIX = "ae_ecm_relay_missiles_";
+    private static final String SPOOFED_MISSILES_KEY = "ae_ecm_relay_spoofed_global";
+    private static final String DET_CHECKED_MISSILES_KEY = "ae_ecm_relay_det_checked_global";
     private static final String RELAY_SOURCE_SUFFIX = "_relay";
+
+    @SuppressWarnings("unchecked")
+    private static Map<ShipAPI, Set<String>> getJamSourcesMap(CombatEngineAPI engine) {
+        Object existing = engine.getCustomData().get(JAM_SOURCES_MAP_KEY);
+        if (existing instanceof Map) {
+            return (Map<ShipAPI, Set<String>>) existing;
+        }
+        Map<ShipAPI, Set<String>> map = new HashMap<>();
+        engine.getCustomData().put(JAM_SOURCES_MAP_KEY, map);
+        return map;
+    }
 
     @SuppressWarnings("unchecked")
     private <T> Set<T> getSet(CombatEngineAPI engine, String key) {
@@ -116,7 +143,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                             new Vector2f(),
                             new Vector2f(),
                             new Vector2f(RING_DIAMETER, RING_DIAMETER),
-                            new Vector2f(-40f, -40f),
+                            new Vector2f(-50f, -50f),
                             0f,
                             24f,
                             false,
@@ -162,31 +189,30 @@ public class AEECMRelayStats extends BaseShipSystemScript {
 
         if (state == State.ACTIVE) {
             float dt = engine.getElapsedInLastFrame();
-            String jamKey = JAM_KEY_PREFIX + shipId;
 
-            // 1. Jam hostile ships inside 475su
+            // 1. Additive jamming on hostile ships inside 600su (capped at 3 overlapping Clios)
             Set<ShipAPI> jammed = getSet(engine, JAMMED_SET_PREFIX + shipId);
             List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, RANGE);
             Set<ShipAPI> currentEnemies = new HashSet<>(enemies);
             for (ShipAPI enemy : currentEnemies) {
                 if (enemy != null && enemy.isAlive() && !enemy.isHulk()) {
-                    applyJam(enemy, jamKey);
+                    applyJamSource(engine, enemy, shipId);
                 }
             }
             jammed.removeIf(e -> {
                 if (!currentEnemies.contains(e)) {
-                    unapplyJam(e, jamKey);
+                    removeJamSource(engine, e, shipId);
                     return true;
                 }
                 return false;
             });
             jammed.addAll(currentEnemies);
 
-            // 2. Periodically disrupt guided hostile missiles inside 475su
+            // 2. Periodically disrupt (or overload-detonate at 3+ overlaps) hostile missiles inside 600su
             IntervalUtil spoofTimer = getTimer(engine, SPOOF_TIMER_PREFIX + shipId, 2.0f, 2.4f, false);
             spoofTimer.advance(dt);
             if (spoofTimer.intervalElapsed()) {
-                disruptNearbyMissiles(engine, ship, shipId);
+                disruptNearbyMissiles(engine, ship);
             }
 
             // 3. Relay active Theseus's Sympathetic Subsystems aura (non-stacking)
@@ -234,18 +260,77 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         MagicRender.singleframe(beam, mid, new Vector2f(dist, 4.5f), angle, core, true);
     }
 
-    private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship, String shipId) {
-        Set<MissileAPI> spoofed = getSet(engine, SPOOFED_MISSILES_PREFIX + shipId);
+    private int countActiveRelaysCovering(CombatEngineAPI engine, int owner, Vector2f point) {
+        int count = 0;
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other.getOwner() != owner || !other.isAlive() || other.isHulk()
+                    || other.getLocation() == null) {
+                continue;
+            }
+            ShipSystemAPI sys = other.getSystem();
+            if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
+                continue;
+            }
+            if (Misc.getDistance(other.getLocation(), point) <= RANGE + other.getCollisionRadius()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship) {
+        Set<MissileAPI> spoofed = getSet(engine, SPOOFED_MISSILES_KEY);
+        Set<MissileAPI> detChecked = getSet(engine, DET_CHECKED_MISSILES_KEY);
         spoofed.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+        detChecked.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
 
         int owner = ship.getOwner();
         float maxDist = RANGE + ship.getCollisionRadius();
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
-                    || m.isExpired() || m.isFizzling() || !m.isGuided() || spoofed.contains(m)) {
+                    || m.isExpired() || m.isFizzling() || m.getLocation() == null) {
                 continue;
             }
             if (Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
+                continue;
+            }
+
+            // Triple-overlap overload: 35% one-time chance per missile to detonate early
+            if (!detChecked.contains(m) && countActiveRelaysCovering(engine, owner, m.getLocation()) >= OVERLOAD_STACK_THRESHOLD) {
+                detChecked.add(m);
+                if (Math.random() < OVERLOAD_DETONATE_CHANCE) {
+                    Vector2f loc = new Vector2f(m.getLocation());
+                    m.explode();
+                    if (engine.isEntityInPlay(m)) {
+                        engine.removeEntity(m);
+                    }
+                    if (MagicRender.screenCheck(0.2f, loc)) {
+                        engine.addHitParticle(loc, ZERO_VEL, 68f, 1.0f, 0.24f, OVERLOAD_FLASH_COLOR);
+                        SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+                        if (ring != null) {
+                            MagicRender.battlespace(
+                                    ring,
+                                    loc,
+                                    new Vector2f(),
+                                    new Vector2f(22f, 22f),
+                                    new Vector2f(240f, 240f),
+                                    0f,
+                                    0f,
+                                    OVERLOAD_RING_COLOR,
+                                    true,
+                                    0.02f,
+                                    0.04f,
+                                    0.22f
+                            );
+                        }
+                    }
+                    Global.getSoundPlayer().playSound("explosion_missile", 1.2f, 0.55f, loc, ZERO_VEL);
+                    continue;
+                }
+            }
+
+            // Standard guided missile lock break
+            if (!m.isGuided() || spoofed.contains(m)) {
                 continue;
             }
             MissileAIPlugin ai = m.getUnwrappedMissileAI();
@@ -268,26 +353,54 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
     }
 
-    private void applyJam(ShipAPI target, String jamKey) {
-        target.setJitter(target, JAM_JITTER_COLOR, 0.14f, 2, 3f);
-        MutableShipStatsAPI s = target.getMutableStats();
-        s.getWeaponTurnRateBonus().modifyMult(jamKey, TURN_RATE_MULT);
-        s.getBeamWeaponTurnRateBonus().modifyMult(jamKey, TURN_RATE_MULT);
-        s.getMaxRecoilMult().modifyMult(jamKey, RECOIL_MULT);
-        s.getRecoilPerShotMult().modifyMult(jamKey, RECOIL_MULT);
-        s.getAutofireAimAccuracy().modifyMult(jamKey, AIM_ACCURACY_MULT);
+    private void applyJamSource(CombatEngineAPI engine, ShipAPI target, String sourceId) {
+        Map<ShipAPI, Set<String>> map = getJamSourcesMap(engine);
+        Set<String> sources = map.get(target);
+        if (sources == null) {
+            sources = new HashSet<>();
+            map.put(target, sources);
+        }
+        sources.add(sourceId);
+        int stacks = Math.min(MAX_JAM_STACKS, sources.size());
+        applyJamStats(target, stacks);
     }
 
-    private void unapplyJam(ShipAPI target, String jamKey) {
+    private void removeJamSource(CombatEngineAPI engine, ShipAPI target, String sourceId) {
         if (target == null) {
             return;
         }
+        Map<ShipAPI, Set<String>> map = getJamSourcesMap(engine);
+        Set<String> sources = map.get(target);
+        if (sources == null) {
+            return;
+        }
+        sources.remove(sourceId);
+        if (sources.isEmpty()) {
+            map.remove(target);
+            unapplyJamStats(target);
+        } else {
+            applyJamStats(target, Math.min(MAX_JAM_STACKS, sources.size()));
+        }
+    }
+
+    private void applyJamStats(ShipAPI target, int stacks) {
+        float jitterAlpha = Math.min(0.28f, 0.10f + 0.06f * stacks);
+        target.setJitter(target, JAM_JITTER_COLOR, jitterAlpha, 2 + stacks, 2.5f + stacks);
         MutableShipStatsAPI s = target.getMutableStats();
-        s.getWeaponTurnRateBonus().unmodify(jamKey);
-        s.getBeamWeaponTurnRateBonus().unmodify(jamKey);
-        s.getMaxRecoilMult().unmodify(jamKey);
-        s.getRecoilPerShotMult().unmodify(jamKey);
-        s.getAutofireAimAccuracy().unmodify(jamKey);
+        s.getWeaponTurnRateBonus().modifyPercent(SHARED_JAM_KEY, TURN_RATE_PENALTY_PER_STACK * stacks);
+        s.getBeamWeaponTurnRateBonus().modifyPercent(SHARED_JAM_KEY, TURN_RATE_PENALTY_PER_STACK * stacks);
+        s.getMaxRecoilMult().modifyPercent(SHARED_JAM_KEY, RECOIL_PENALTY_PER_STACK * stacks);
+        s.getRecoilPerShotMult().modifyPercent(SHARED_JAM_KEY, RECOIL_PENALTY_PER_STACK * stacks);
+        s.getAutofireAimAccuracy().modifyPercent(SHARED_JAM_KEY, AIM_ACCURACY_PENALTY_PER_STACK * stacks);
+    }
+
+    private void unapplyJamStats(ShipAPI target) {
+        MutableShipStatsAPI s = target.getMutableStats();
+        s.getWeaponTurnRateBonus().unmodify(SHARED_JAM_KEY);
+        s.getBeamWeaponTurnRateBonus().unmodify(SHARED_JAM_KEY);
+        s.getMaxRecoilMult().unmodify(SHARED_JAM_KEY);
+        s.getRecoilPerShotMult().unmodify(SHARED_JAM_KEY);
+        s.getAutofireAimAccuracy().unmodify(SHARED_JAM_KEY);
     }
 
     @Override
@@ -301,14 +414,13 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
         ShipAPI ship = (ShipAPI) stats.getEntity();
         String shipId = ship.getId();
-        String jamKey = JAM_KEY_PREFIX + shipId;
         String relaySourceId = shipId + RELAY_SOURCE_SUFFIX;
 
         Object jammedObj = engine.getCustomData().remove(JAMMED_SET_PREFIX + shipId);
         if (jammedObj instanceof Set) {
             for (Object obj : (Set<?>) jammedObj) {
                 if (obj instanceof ShipAPI) {
-                    unapplyJam((ShipAPI) obj, jamKey);
+                    removeJamSource(engine, (ShipAPI) obj, shipId);
                 }
             }
         }
@@ -325,7 +437,6 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         engine.getCustomData().remove(RING_TIMER_PREFIX + shipId);
         engine.getCustomData().remove(PULSE_TIMER_PREFIX + shipId);
         engine.getCustomData().remove(SPOOF_TIMER_PREFIX + shipId);
-        engine.getCustomData().remove(SPOOFED_MISSILES_PREFIX + shipId);
     }
 
     @Override

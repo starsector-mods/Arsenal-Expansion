@@ -4,7 +4,7 @@ Version 1.5.8 (WIP - December 31 2026)
 	- Tuned Sympathetic Subsystems: increased flux upkeep (3.5%/s > 5%/s) with stronger allied bonuses and non-stacking aura tracking
 - Clio - reworked into ECM Frigate:
 	- Added passive +1% fleet ECM rating node bonus
-	- Replaced Sympathetic Subsystems with ECM Relay Node (475su hostile fire-control jamming and missile disruption, plus forward relay tether extending an active Theseus's aura)
+	- Replaced Sympathetic Subsystems with ECM Relay Node (600su jamming field with additive stacking up to 3x, missile lock disruption and early detonation at 3+ overlaps, plus forward relay tether extending an active Theseus's aura)
 - Fixed Sympathetic Subsystems aura ring being nearly invisible and added expanding pulse VFX
 - Anti-Ship Mine Bay (Vanquish) - scaled Mega Mine sprite/hitbox up to match its role and added layered shockwave VFX on deploy and detonation
 
