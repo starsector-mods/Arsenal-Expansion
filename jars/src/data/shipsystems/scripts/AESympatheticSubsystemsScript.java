@@ -33,9 +33,9 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     private static final float RING_DIAMETER = 1978f;
     private static final float PULSE_START_DIAMETER = 260f;
     private static final float PULSE_GROWTH = 1720f;
-    private static final Color BOUNDARY_COLOR = new Color(240, 200, 70, 85);
-    private static final Color PULSE_COLOR = new Color(255, 220, 110, 50);
-    private static final Color LINK_JITTER_COLOR = new Color(255, 220, 90, 110);
+    private static final Color BOUNDARY_COLOR = new Color(85, 190, 255, 90);
+    private static final Color PULSE_COLOR = new Color(105, 210, 255, 55);
+    private static final Color LINK_JITTER_COLOR = new Color(100, 205, 255, 115);
 
     public static final String SHARED_BUFF_KEY = "ae_sympathetic_subsystems_buff";
     private static final String SOURCES_MAP_KEY = "ae_symp_sources_map";

@@ -25,23 +25,28 @@ import java.util.Set;
 
 /**
  * ECM Relay Node (ae_ecm_relay) for the Clio ECM Frigate.
- *  - Jams hostile ships within 600su using additive stacking (capped at 3 overlapping Clios):
+ *  - Jams hostile ships within 600su (750su while linked to an active Theseus) using additive
+ *    stacking (capped at 3 overlapping Clios):
  *      -15% / -30% / -45% weapon & beam turn rate
  *      +20% / +40% / +60% max recoil & recoil per shot
  *      -15% / -30% / -45% autofire aim accuracy
- *  - Periodically breaks guidance locks on hostile missiles inside 600su and has a chance
+ *  - Periodically breaks guidance locks on hostile missiles inside the field and has a chance
  *    to force premature detonation (12% solo, scaling up to 36% with 3+ overlapping Clios).
  *  - When an allied ship running Sympathetic Subsystems (Theseus) is active within 2400su,
- *    renders a glowing cyan-gold data-link tether and relays the non-stacking aura from Clio.
+ *    renders a glowing blue data-link tether, expands the field to 750su, and relays the
+ *    non-stacking aura from Clio.
  */
 public class AEECMRelayStats extends BaseShipSystemScript {
 
     public static final String SYSTEM_ID = "ae_ecm_relay";
     public static final float RANGE = 600f;
+    public static final float LINKED_RANGE = 750f;
     public static final float RELAY_LINK_RANGE = 2400f;
     private static final float RING_DIAMETER = 1249f;
+    private static final float LINKED_RING_DIAMETER = 1561f;
     private static final float PULSE_START_DIAMETER = 140f;
     private static final float PULSE_GROWTH = 1110f;
+    private static final float LINKED_PULSE_GROWTH = 1390f;
 
     public static final int MAX_JAM_STACKS = 3;
     private static final float TURN_RATE_PENALTY_PER_STACK = -15f;
@@ -52,11 +57,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.12f;
 
     private static final Color JAM_BOUNDARY_COLOR = new Color(85, 200, 255, 80);
-    private static final Color LINKED_BOUNDARY_COLOR = new Color(145, 225, 195, 92);
-    private static final Color JAM_PULSE_COLOR = new Color(95, 210, 255, 48);
+    private static final Color LINKED_BOUNDARY_COLOR = new Color(110, 215, 255, 100);
+    private static final Color JAM_PULSE_COLOR = new Color(95, 210, 255, 52);
     private static final Color JAM_JITTER_COLOR = new Color(90, 210, 255, 95);
-    private static final Color TETHER_FRINGE_COLOR = new Color(85, 215, 255, 120);
-    private static final Color TETHER_CORE_COLOR = new Color(255, 230, 125, 165);
+    private static final Color TETHER_FRINGE_COLOR = new Color(75, 185, 255, 130);
+    private static final Color TETHER_CORE_COLOR = new Color(190, 240, 255, 185);
     private static final Color SPOOF_SPARK_COLOR = new Color(130, 225, 255, 215);
     private static final Color OVERLOAD_FLASH_COLOR = new Color(255, 215, 125, 235);
     private static final Color OVERLOAD_RING_COLOR = new Color(125, 230, 255, 185);
@@ -128,6 +133,9 @@ public class AEECMRelayStats extends BaseShipSystemScript {
 
         ShipAPI host = AESympatheticSubsystemsScript.findActiveRelayHost(engine, ship, RELAY_LINK_RANGE);
         boolean isLinked = host != null;
+        float effectiveRange = isLinked ? LINKED_RANGE : RANGE;
+        float ringDiameter = isLinked ? LINKED_RING_DIAMETER : RING_DIAMETER;
+        float pulseGrowth = isLinked ? LINKED_PULSE_GROWTH : PULSE_GROWTH;
 
         if (state == State.ACTIVE || state == State.IN) {
             float dt = engine.getElapsedInLastFrame();
@@ -141,7 +149,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                             ship,
                             new Vector2f(),
                             new Vector2f(),
-                            new Vector2f(RING_DIAMETER, RING_DIAMETER),
+                            new Vector2f(ringDiameter, ringDiameter),
                             new Vector2f(-50f, -50f),
                             0f,
                             24f,
@@ -167,7 +175,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                             new Vector2f(),
                             new Vector2f(),
                             new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
-                            new Vector2f(PULSE_GROWTH, PULSE_GROWTH),
+                            new Vector2f(pulseGrowth, pulseGrowth),
                             (float) Math.random() * 360f,
                             45f,
                             false,
@@ -189,9 +197,9 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         if (state == State.ACTIVE) {
             float dt = engine.getElapsedInLastFrame();
 
-            // 1. Additive jamming on hostile ships inside 600su (capped at 3 overlapping Clios)
+            // 1. Additive jamming on hostile ships inside effectiveRange (capped at 3 overlapping Clios)
             Set<ShipAPI> jammed = getSet(engine, JAMMED_SET_PREFIX + shipId);
-            List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, RANGE);
+            List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, effectiveRange);
             Set<ShipAPI> currentEnemies = new HashSet<>(enemies);
             for (ShipAPI enemy : currentEnemies) {
                 if (enemy != null && enemy.isAlive() && !enemy.isHulk()) {
@@ -207,11 +215,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             });
             jammed.addAll(currentEnemies);
 
-            // 2. Frequently check hostile missiles inside 600su (detTiers & spoofed prevent double-rolling)
+            // 2. Frequently check hostile missiles inside effectiveRange (detTiers & spoofed prevent double-rolling)
             IntervalUtil spoofTimer = getTimer(engine, SPOOF_TIMER_PREFIX + shipId, 0.35f, 0.45f, false);
             spoofTimer.advance(dt);
             if (spoofTimer.intervalElapsed()) {
-                disruptNearbyMissiles(engine, ship);
+                disruptNearbyMissiles(engine, ship, effectiveRange);
             }
 
             // 3. Relay active Theseus's Sympathetic Subsystems aura (non-stacking)
@@ -219,7 +227,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             Set<ShipAPI> relayed = getSet(engine, RELAYED_SET_PREFIX + shipId);
             Set<ShipAPI> currentAllies = new HashSet<>();
             if (isLinked) {
-                currentAllies.addAll(AIUtils.getNearbyAllies(ship, RANGE));
+                currentAllies.addAll(AIUtils.getNearbyAllies(ship, effectiveRange));
                 for (ShipAPI ally : currentAllies) {
                     AESympatheticSubsystemsScript.applySympatheticBuff(engine, ally, relaySourceId);
                 }
@@ -270,7 +278,10 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
                 continue;
             }
-            if (Misc.getDistance(other.getLocation(), point) <= RANGE + other.getCollisionRadius()) {
+            float otherRange = AESympatheticSubsystemsScript.findActiveRelayHost(engine, other, RELAY_LINK_RANGE) != null
+                    ? LINKED_RANGE
+                    : RANGE;
+            if (Misc.getDistance(other.getLocation(), point) <= otherRange + other.getCollisionRadius()) {
                 count++;
             }
         }
@@ -288,14 +299,14 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         return map;
     }
 
-    private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship) {
+    private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship, float effectiveRange) {
         Set<MissileAPI> spoofed = getSet(engine, SPOOFED_MISSILES_KEY);
         Map<MissileAPI, Integer> detTiers = getDetTierMap(engine);
         spoofed.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
         detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
 
         int owner = ship.getOwner();
-        float maxDist = RANGE + ship.getCollisionRadius();
+        float maxDist = effectiveRange + ship.getCollisionRadius();
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null) {
