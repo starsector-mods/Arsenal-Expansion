@@ -34,10 +34,11 @@ import java.util.List;
 public class AEECMRelayAI implements ShipSystemAIScript {
 
     private static final float THREAT_BUFFER = 140f;
+    private static final float ENGAGEMENT_CHECK_RANGE = 2000f;
     private static final float HEAVY_MISSILE_DAMAGE = 400f;
     private static final float IDLE_GRACE_SECONDS = 1.5f;
     private static final float SUPPLICANT_SEARCH_RANGE = AEECMRelayStats.RELAY_LINK_RANGE;
-    private static final float SUPPLICANT_BEHIND_OFFSET = 260f;
+    private static final float SUPPLICANT_BEHIND_OFFSET = 220f;
     private static final float SUPPLICANT_ARC_STEP_DEG = 34f;
 
     private ShipAPI ship;
@@ -98,10 +99,12 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         boolean anyMissile = hostileMissiles > 0;
 
         boolean hasEnemies = !AIUtils.getNearbyEnemies(ship, scanRange).isEmpty();
+        boolean enemiesInBattle = hasEnemies || !AIUtils.getNearbyEnemies(ship, ENGAGEMENT_CHECK_RANGE).isEmpty();
         boolean allyRelayNearby = hasNearbyAlliedRelay(owner);
         boolean canRelay = hasHost && hasNearbyAlliedShip(owner, activeRange);
+        boolean linkInCombat = hasHost && enemiesInBattle;
 
-        boolean hasPurpose = anyMissile || hasEnemies || canRelay || hasHost;
+        boolean hasPurpose = anyMissile || hasEnemies || (canRelay && enemiesInBattle) || linkInCombat;
         if (hasPurpose) {
             idleElapsed = 0f;
         } else {
@@ -113,12 +116,12 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         }
 
         if (!active) {
-            float maxOnFlux = urgentMissile ? 0.88f : (canRelay || allyRelayNearby || hasHost ? 0.78f : 0.72f);
-            if (fluxLevel < maxOnFlux && (urgentMissile || hasEnemies || anyMissile || canRelay || hasHost)) {
+            float maxOnFlux = urgentMissile ? 0.88f : (canRelay || allyRelayNearby || linkInCombat ? 0.78f : 0.72f);
+            if (fluxLevel < maxOnFlux && (urgentMissile || hasEnemies || anyMissile || (canRelay && enemiesInBattle) || linkInCombat)) {
                 ship.useSystem();
             }
         } else {
-            float maxKeepFlux = urgentMissile ? 0.92f : (canRelay || hasHost ? 0.88f : 0.85f);
+            float maxKeepFlux = urgentMissile ? 0.92f : (canRelay || linkInCombat ? 0.88f : 0.85f);
             if (fluxLevel > maxKeepFlux || idleElapsed >= IDLE_GRACE_SECONDS) {
                 idleElapsed = 0f;
                 ship.useSystem();
@@ -172,12 +175,19 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         if (escortTarget == null || escortTarget.getLocation() == null) {
             return;
         }
-        float dist = escortTarget.getCollisionRadius() + ship.getCollisionRadius() + 200f;
-        float rearAngle = escortTarget.getFacing() + 180f;
-        Vector2f slotPos = MathUtils.getPointOnCircumference(escortTarget.getLocation(), dist, rearAngle);
+        boolean isStrike = ship.getVariant() != null
+                && ship.getVariant().getHullVariantId().toLowerCase().contains("strike");
+        float sideSign = (getAlliedRelayIndex(owner, ship.getLocation()) % 2 == 0) ? 1f : -1f;
+        float dist = escortTarget.getCollisionRadius() + ship.getCollisionRadius() + (isStrike ? 130f : 180f);
+        float angle = isStrike
+                ? escortTarget.getFacing() + sideSign * 75f
+                : escortTarget.getFacing() + 180f + sideSign * 28f;
+        Vector2f slotPos = MathUtils.getPointOnCircumference(escortTarget.getLocation(), dist, angle);
 
         flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, escortTarget);
-        flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
+        if (!isStrike) {
+            flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
+        }
         flags.setFlag(AIFlags.MOVEMENT_DEST, 1.0f, slotPos);
     }
 

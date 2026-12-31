@@ -27,12 +27,12 @@ import java.util.Set;
  * ECM Relay Node (ae_ecm_relay) for the Clio ECM Frigate.
  *  - Jams hostile ships within 600su (750su while linked to an active Theseus) using additive
  *    stacking (capped at 5 overlapping Clios):
- *      -9% / -18% / -27% / -36% / -45% weapon & beam turn rate
- *      +12% / +24% / +36% / +48% / +60% max recoil & recoil per shot
- *      -0.09 / -0.18 / -0.27 / -0.36 / -0.45 autofire aim accuracy
+ *      -6% / -12% / -18% / -24% / -30% weapon & beam turn rate
+ *      +8% / +16% / +24% / +32% / +40% max recoil & recoil per shot
+ *      -0.06 / -0.12 / -0.18 / -0.24 / -0.30 autofire aim accuracy
  *  - Periodically breaks guidance locks on hostile missiles inside the field and has a chance
- *    to force premature detonation (8% solo, scaling up to 40% with 5 overlapping Clios).
- *  - When an allied ship running Sympathetic Subsystems (Theseus) is active within 2400su,
+ *    to force premature detonation (5% solo, scaling up to 25% with 5 overlapping Clios).
+ *  - When an allied ship running Sympathetic Subsystems (Theseus) is active within 1600su,
  *    renders a glowing blue data-link tether, expands the field to 750su, and relays the
  *    non-stacking aura from Clio.
  */
@@ -41,7 +41,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final String SYSTEM_ID = "ae_ecm_relay";
     public static final float RANGE = 600f;
     public static final float LINKED_RANGE = 750f;
-    public static final float RELAY_LINK_RANGE = 2400f;
+    public static final float RELAY_LINK_RANGE = 1600f;
     private static final float RING_DIAMETER = 1249f;
     private static final float LINKED_RING_DIAMETER = 1561f;
     private static final float PULSE_START_DIAMETER = 140f;
@@ -50,12 +50,12 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final float MERGED_HALO_DIAMETER = 260f;
 
     public static final int MAX_JAM_STACKS = 5;
-    private static final float TURN_RATE_PENALTY_PER_STACK = -9f;
-    private static final float RECOIL_PENALTY_PER_STACK = 12f;
-    private static final float AIM_ACCURACY_FLAT_PER_STACK = -0.09f;
+    private static final float TURN_RATE_PENALTY_PER_STACK = -6f;
+    private static final float RECOIL_PENALTY_PER_STACK = 8f;
+    private static final float AIM_ACCURACY_FLAT_PER_STACK = -0.06f;
 
     private static final float MISSILE_DEFLECT_SPEED = 55f;
-    public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.08f;
+    public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
 
     private static final Color JAM_BOUNDARY_COLOR = new Color(85, 200, 255, 80);
     private static final Color LINKED_BOUNDARY_COLOR = new Color(110, 215, 255, 100);
@@ -275,7 +275,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
 
     /**
      * Counts active allied Clio relay nodes currently linked to host (within RELAY_LINK_RANGE).
-     * Each linked Clio expands the host's Sympathetic Subsystems field by +90su (up to +450su at 5 Clios).
+     * Each linked Clio expands the host's Sympathetic Subsystems field by +65su (up to +325su at 5 Clios).
      */
     public static int countActiveLinkedRelays(CombatEngineAPI engine, ShipAPI host) {
         if (engine == null || host == null || host.getLocation() == null) {
@@ -348,7 +348,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 continue;
             }
 
-            // Force early detonation: 8% solo, up to 40% across 5 overlapping Clios.
+            // Force early detonation: 5% solo, up to 25% across 5 overlapping Clios.
             // Tracks highest stack tier checked per missile so entering denser overlap rolls once more.
             int activeStacks = Math.min(MAX_JAM_STACKS, countActiveRelaysCovering(engine, owner, m.getLocation()));
             Integer prevObj = detTiers.get(m);

@@ -25,7 +25,7 @@ import java.util.Set;
  * Enhanced ECM Suite (ae_enhanced_ecm) — built-in for the Theseus Command Battlecruiser.
  *
  * Models modern naval EW pillars using verified 0.98.5a-RC10 APIs:
- *  - Electronic Attack (EA): +6% fleet ECM rating (vanilla capital is +4%)
+ *  - Electronic Attack (EA): +5% fleet ECM rating (vanilla capital is +4%)
  *  - Electronic Protection (EP/ECCM): -20% enemy ECM range penalty, -25% EMP damage taken
  *  - ESM / ELINT: +50% combat sight radius, +100 campaign sensor strength
  *  - Command Data Link: +40% Command Point recovery while deployed, +3% fleet Nav rating
@@ -33,7 +33,7 @@ import java.util.Set;
  */
 public class EnhancedECMSuite extends BaseHullMod {
 
-    public static final float ECM_RATING = 6f;
+    public static final float ECM_RATING = 5f;
     public static final float ECM_PENALTY_MULT = 0.8f;
     public static final float EMP_DAMAGE_MULT = 0.75f;
     public static final float SIGHT_RADIUS_PERCENT = 50f;

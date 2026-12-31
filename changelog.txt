@@ -1,10 +1,10 @@
 Version 1.5.8 (WIP - December 31 2026)
 - Theseus - renamed to Command Battlecruiser:
-	- Replaced ECM Package with Enhanced ECM Suite (+6% fleet ECM rating, -20% enemy ECM penalty, -25% EMP taken, +50% sight, +100 sensor strength, +40% CP recovery, +3% nav rating, and periodic DRFM missile spoofing; visible on hull card, exclusive to Theseus)
+	- Replaced ECM Package with Enhanced ECM Suite (+5% fleet ECM rating, -20% enemy ECM penalty, -25% EMP taken, +50% sight, +100 sensor strength, +40% CP recovery, +3% nav rating, and periodic DRFM missile spoofing; visible on hull card, exclusive to Theseus)
 	- Tuned Sympathetic Subsystems: increased flux upkeep (3.5%/s > 5%/s) with stronger allied bonuses and non-stacking aura tracking
 - Clio - reworked into ECM Frigate:
 	- Added visible ECM Node (+1% fleet ECM rating)
-	- Replaced Sympathetic Subsystems with ECM Relay Node (600su jamming field extending to 750su when linked, merges with an active Theseus to expand its aura +90su per Clio up to 1400su, additive 5x jamming and 8% > 40% missile detonation, matching blue VFX/SFX, and supplicant/fleet-escort AI that spreads to other ships when Theseus turns off)
+	- Replaced Sympathetic Subsystems with ECM Relay Node (600su jamming field extending to 750su when linked within 1600su, merges with an active Theseus to expand its aura +65su per Clio up to 1275su, additive 5x jamming and 5% > 25% missile detonation, matching blue VFX/SFX, and supplicant/fleet-escort AI that spreads to other ships when Theseus turns off)
 - Fixed Sympathetic Subsystems aura ring being nearly invisible, recolored to blue, and added expanding pulse VFX
 - Anti-Ship Mine Bay (Vanquish) - scaled Mega Mine sprite/hitbox up to match its role and added layered shockwave VFX on deploy and detonation
 
