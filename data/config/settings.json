@@ -17,7 +17,10 @@
         "AE_fx": {
             "projectile_trail_fuzzy": "graphics/fx/ae_projectile_contrail_fuzzy.png",
             "projectile_trail_weave": "graphics/fx/ae_projectile_contrail_weave.png",
-            "ae_effectcircle1": "graphics/fx/ae_effectcircle1.png"
+            "ae_effectcircle1": "graphics/fx/ae_effectcircle1.png",
+            "ae_ring_ripple": "graphics/fx/shields256ringd.png",
+            "ae_shockwave_ring": "graphics/fx/explosion_ring0.png",
+            "ae_link_beam": "graphics/fx/beam_laser_fringe.png"
         }
     }
 }

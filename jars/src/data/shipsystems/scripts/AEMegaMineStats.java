@@ -19,6 +19,7 @@ import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.loading.DamagingExplosionSpec;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
+import data.scripts.AEShaderLibCompat;
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
@@ -59,8 +60,12 @@ public class AEMegaMineStats extends BaseShipSystemScript {
     private static final Color ARM_FLASH_COLOR = new Color(255, 175, 85, 235);
     private static final Color CORDITE_SMOKE_COLOR = new Color(72, 54, 42, 200);
     private static final Color RIFT_SWIRL_COLOR = new Color(255, 130, 45, 195);
-    private static final Color RING_COLLAPSE_COLOR = new Color(255, 160, 70, 175);
-    private static final Color RING_EXPAND_COLOR = new Color(255, 115, 35, 150);
+    private static final Color RING_COLLAPSE_COLOR = new Color(255, 165, 75, 125);
+    private static final Color RING_EXPAND_COLOR = new Color(255, 120, 40, 100);
+    private static final Color SHOCKWAVE_LEAD_COLOR = new Color(255, 205, 125, 195);
+    private static final Color SHOCKWAVE_BLAST_COLOR = new Color(255, 145, 55, 225);
+    private static final Color SHOCKWAVE_TRAIL_COLOR = new Color(255, 120, 40, 130);
+    private static final Color SHOCKWAVE_CORE_COLOR = new Color(255, 240, 205, 255);
     private static final Color ARC_FRINGE_COLOR = new Color(255, 110, 30, 220);
     private static final Color ARC_CORE_COLOR = new Color(255, 235, 195, 255);
     private static final Color EXPLOSION_PARTICLE_COLOR = new Color(255, 145, 55, 255);
@@ -204,8 +209,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                         ringSprite,
                         new Vector2f(arrivalLoc),
                         new Vector2f(),
-                        new Vector2f(340f, 340f),
-                        new Vector2f(-520f, -520f),
+                        new Vector2f(360f, 360f),
+                        new Vector2f(-540f, -540f),
                         startAngle,
                         180f,
                         RING_COLLAPSE_COLOR,
@@ -219,8 +224,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                         ringSprite,
                         new Vector2f(arrivalLoc),
                         new Vector2f(),
-                        new Vector2f(95f, 95f),
-                        new Vector2f(480f, 480f),
+                        new Vector2f(115f, 115f),
+                        new Vector2f(520f, 520f),
                         startAngle + 45f,
                         -140f,
                         RING_EXPAND_COLOR,
@@ -230,13 +235,16 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                         0.36f
                 );
             }
+            if (Global.getSettings().getModManager().isModEnabled("shaderLib")) {
+                AEShaderLibCompat.spawnShockwaveRipple(arrivalLoc, 240f, 18f, 0.45f, 0.25f);
+            }
         }
 
         // 4. Four radial crackling arcs snapping inward onto the materializing Mega Mine + radial sparks
         float baseArcAngle = MathUtils.getRandomNumberInRange(0f, 360f);
         for (int i = 0; i < 4; i++) {
             float angle = baseArcAngle + i * 90f + MathUtils.getRandomNumberInRange(-18f, 18f);
-            float dist = MathUtils.getRandomNumberInRange(115f, 160f);
+            float dist = MathUtils.getRandomNumberInRange(125f, 175f);
             Vector2f outerPt = MathUtils.getPointOnCircumference(arrivalLoc, dist, angle);
             engine.spawnEmpArcVisual(outerPt, null, arrivalLoc, mine, 14f, ARC_FRINGE_COLOR, ARC_CORE_COLOR);
         }
@@ -245,7 +253,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
             float sparkSpeed = MathUtils.getRandomNumberInRange(90f, 210f);
             Vector2f sparkVel = MathUtils.getPointOnCircumference(new Vector2f(), sparkSpeed, sparkAngle);
             Vector2f sparkPos = MathUtils.getPointOnCircumference(arrivalLoc,
-                    MathUtils.getRandomNumberInRange(12f, 38f), sparkAngle);
+                    MathUtils.getRandomNumberInRange(24f, 48f), sparkAngle);
             engine.addHitParticle(sparkPos, sparkVel,
                     MathUtils.getRandomNumberInRange(8f, 16f), 0.9f,
                     MathUtils.getRandomNumberInRange(0.22f, 0.45f), ARM_FLASH_COLOR);
@@ -382,6 +390,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         spec.setShowGraphic(true);
         spec.setUseDetailedExplosion(true);
         engine.spawnDamagingExplosion(spec, source, loc, false);
+        spawnDetonationShockwave(engine, loc, fullBlast);
 
         if (fullBlast) {
             Global.getSoundPlayer().playSound("system_orion_device_explosion", 0.95f, 1.0f, loc, ZERO_VEL);
@@ -390,6 +399,110 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         }
         if (mine != null && engine.isEntityInPlay(mine)) {
             engine.removeEntity(mine);
+        }
+    }
+
+    private void spawnDetonationShockwave(CombatEngineAPI engine, Vector2f loc, boolean fullBlast) {
+        if (loc == null) {
+            return;
+        }
+        float s = fullBlast ? 1.0f : 0.55f;
+
+        // White-hot core flash
+        engine.addHitParticle(loc, ZERO_VEL, 420f * s, 1.0f, 0.08f, 0.30f * s + 0.1f, SHOCKWAVE_CORE_COLOR);
+        engine.addSmoothParticle(loc, ZERO_VEL, 560f * s, 0.72f, 0.08f, 0.52f * s + 0.15f, EXPLOSION_PARTICLE_COLOR);
+
+        // Expanding radial cordite smoke ring
+        int puffs = fullBlast ? 16 : 8;
+        float baseAngle = MathUtils.getRandomNumberInRange(0f, 360f);
+        for (int i = 0; i < puffs; i++) {
+            float angle = baseAngle + i * (360f / puffs) + MathUtils.getRandomNumberInRange(-10f, 10f);
+            float speed = MathUtils.getRandomNumberInRange(130f, 240f) * s;
+            Vector2f pos = MathUtils.getPointOnCircumference(loc, 32f * s, angle);
+            Vector2f vel = MathUtils.getPointOnCircumference(new Vector2f(), speed, angle);
+            engine.addNebulaSmokeParticle(
+                    pos,
+                    vel,
+                    MathUtils.getRandomNumberInRange(85f, 145f) * s,
+                    1.65f,
+                    0.10f,
+                    0.28f,
+                    MathUtils.getRandomNumberInRange(0.70f, 1.10f),
+                    CORDITE_SMOKE_COLOR
+            );
+        }
+
+        if (!MagicRender.screenCheck(0.3f, loc)) {
+            return;
+        }
+
+        float startAngle = MathUtils.getRandomNumberInRange(0f, 360f);
+        // 1. Fast leading pressure wave (crisp outer ring)
+        SpriteAPI leadRing = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+        if (leadRing != null) {
+            MagicRender.battlespace(
+                    leadRing,
+                    new Vector2f(loc),
+                    new Vector2f(),
+                    new Vector2f(70f * s, 70f * s),
+                    new Vector2f(1920f * s, 1920f * s),
+                    startAngle,
+                    40f,
+                    SHOCKWAVE_LEAD_COLOR,
+                    true,
+                    0.03f,
+                    0.06f,
+                    fullBlast ? 0.36f : 0.25f
+            );
+        }
+
+        // 2. Fiery shockwave blast ring (vanilla explosion_ring0.png)
+        SpriteAPI blastRing = Global.getSettings().getSprite("AE_fx", "ae_shockwave_ring");
+        if (blastRing != null) {
+            MagicRender.battlespace(
+                    blastRing,
+                    new Vector2f(loc),
+                    new Vector2f(),
+                    new Vector2f(90f * s, 90f * s),
+                    new Vector2f(1200f * s, 1200f * s),
+                    startAngle + 25f,
+                    -28f,
+                    SHOCKWAVE_BLAST_COLOR,
+                    true,
+                    0.04f,
+                    0.10f,
+                    fullBlast ? 0.48f : 0.32f
+            );
+        }
+
+        // 3. Secondary trailing heat ripple (shields256ringd.png)
+        SpriteAPI trailRing = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
+        if (trailRing != null) {
+            MagicRender.battlespace(
+                    trailRing,
+                    new Vector2f(loc),
+                    new Vector2f(),
+                    new Vector2f(55f * s, 55f * s),
+                    new Vector2f(940f * s, 940f * s),
+                    startAngle + 110f,
+                    65f,
+                    SHOCKWAVE_TRAIL_COLOR,
+                    true,
+                    0.05f,
+                    0.10f,
+                    fullBlast ? 0.56f : 0.38f
+            );
+        }
+
+        // 4. Optional GraphicsLib optical shockwave ripple
+        if (Global.getSettings().getModManager().isModEnabled("shaderLib")) {
+            AEShaderLibCompat.spawnShockwaveRipple(
+                    loc,
+                    fullBlast ? 560f : 310f,
+                    fullBlast ? 38f : 20f,
+                    fullBlast ? 0.72f : 0.45f,
+                    fullBlast ? 0.45f : 0.28f
+            );
         }
     }
 

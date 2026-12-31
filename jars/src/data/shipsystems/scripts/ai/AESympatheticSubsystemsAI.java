@@ -7,7 +7,6 @@ import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import data.shipsystems.scripts.AESympatheticSubsystemsScript;
-import data.shipsystems.scripts.AESympatheticSubsystemsSmallScript;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -33,13 +32,14 @@ public class AESympatheticSubsystemsAI implements ShipSystemAIScript{
 
         timer.advance(amount);
         if(timer.intervalElapsed()){
-            float range = "ae_sympatheticsystemssmall".equals(system.getId())
-                    ? AESympatheticSubsystemsSmallScript.RANGE
-                    : AESympatheticSubsystemsScript.RANGE;
-            if(!system.isActive() && AIUtils.canUseSystemThisFrame(ship) && !AIUtils.getNearbyEnemies(ship, 3000).isEmpty() && !AIUtils.getNearbyAllies(ship, range).isEmpty()){
+            float range = AESympatheticSubsystemsScript.RANGE;
+            float fluxLevel = ship.getFluxLevel();
+            boolean hasAllies = !AIUtils.getNearbyAllies(ship, range).isEmpty();
+            boolean hasEnemies = !AIUtils.getNearbyEnemies(ship, 3000).isEmpty();
+            if(!system.isActive() && AIUtils.canUseSystemThisFrame(ship) && fluxLevel < 0.65f && hasEnemies && hasAllies){
                 ship.useSystem();
             }
-            if(system.isActive() && AIUtils.canUseSystemThisFrame(ship) && AIUtils.getNearbyAllies(ship, range).isEmpty()){
+            if(system.isActive() && AIUtils.canUseSystemThisFrame(ship) && (!hasAllies || fluxLevel > 0.80f)){
                 ship.useSystem();
             }
         }

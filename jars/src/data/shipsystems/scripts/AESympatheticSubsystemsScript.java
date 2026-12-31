@@ -5,23 +5,113 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipSystemAPI;
+import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
+import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 
 import java.awt.Color;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
+/**
+ * Sympathetic Subsystems (ae_sympatheticsystems) for the Theseus Command Battlecruiser.
+ * Uses a single shared modifier key with reference-counted active sources so overlapping
+ * Theseuses and relaying Clios never stack multiplicatively or prematurely strip buffs.
+ */
 public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
+    public static final String SYSTEM_ID = "ae_sympatheticsystems";
     public static final float RANGE = 950f;
-    private static final float RING_DIAMETER = 1930f;
+    private static final float RING_DIAMETER = 1978f;
+    private static final float PULSE_START_DIAMETER = 260f;
+    private static final float PULSE_GROWTH = 1720f;
+    private static final Color BOUNDARY_COLOR = new Color(240, 200, 70, 85);
+    private static final Color PULSE_COLOR = new Color(255, 220, 110, 50);
+    private static final Color LINK_JITTER_COLOR = new Color(255, 220, 90, 110);
+
+    public static final String SHARED_BUFF_KEY = "ae_sympathetic_subsystems_buff";
+    private static final String SOURCES_MAP_KEY = "ae_symp_sources_map";
     private static final String BUFF_PREFIX = "sympatheticsubsystems_";
     private static final String RING_TIMER_PREFIX = "ae_symp_ring_";
+    private static final String PULSE_TIMER_PREFIX = "ae_symp_pulse_";
+
+    @SuppressWarnings("unchecked")
+    private static Map<ShipAPI, Set<String>> getSourcesMap(CombatEngineAPI engine) {
+        Object existing = engine.getCustomData().get(SOURCES_MAP_KEY);
+        if (existing instanceof Map) {
+            return (Map<ShipAPI, Set<String>>) existing;
+        }
+        Map<ShipAPI, Set<String>> map = new HashMap<>();
+        engine.getCustomData().put(SOURCES_MAP_KEY, map);
+        return map;
+    }
+
+    public static void applySympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId) {
+        if (engine == null || target == null || sourceId == null || !target.isAlive()) {
+            return;
+        }
+        Map<ShipAPI, Set<String>> map = getSourcesMap(engine);
+        Set<String> sources = map.get(target);
+        if (sources == null) {
+            sources = new HashSet<>();
+            map.put(target, sources);
+        }
+        sources.add(sourceId);
+        applyBuffStats(target);
+    }
+
+    public static void removeSympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId) {
+        if (engine == null || target == null || sourceId == null) {
+            return;
+        }
+        Map<ShipAPI, Set<String>> map = getSourcesMap(engine);
+        Set<String> sources = map.get(target);
+        if (sources == null) {
+            return;
+        }
+        sources.remove(sourceId);
+        if (sources.isEmpty()) {
+            map.remove(target);
+            unapplyBuffStats(target);
+        }
+    }
+
+    /**
+     * Returns the nearest allied ship within maxDist actively running Sympathetic Subsystems,
+     * used by Clio's ECM Relay Node to extend the aura forward.
+     */
+    public static ShipAPI findActiveRelayHost(CombatEngineAPI engine, ShipAPI relayShip, float maxDist) {
+        if (engine == null || relayShip == null) {
+            return null;
+        }
+        int owner = relayShip.getOwner();
+        ShipAPI best = null;
+        float bestDist = Float.MAX_VALUE;
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other == relayShip || other.getOwner() != owner
+                    || !other.isAlive() || other.isHulk()) {
+                continue;
+            }
+            ShipSystemAPI sys = other.getSystem();
+            if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
+                continue;
+            }
+            float dist = Misc.getDistance(relayShip.getLocation(), other.getLocation());
+            if (dist <= maxDist && dist < bestDist) {
+                bestDist = dist;
+                best = other;
+            }
+        }
+        return best;
+    }
 
     @SuppressWarnings("unchecked")
     private Set<ShipAPI> getBuffedSet(CombatEngineAPI engine, String buffKey) {
@@ -34,12 +124,12 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         return set;
     }
 
-    private IntervalUtil getRingTimer(CombatEngineAPI engine, String timerKey) {
+    private IntervalUtil getTimer(CombatEngineAPI engine, String timerKey, float minInterval, float maxInterval) {
         Object existing = engine.getCustomData().get(timerKey);
         if (existing instanceof IntervalUtil) {
             return (IntervalUtil) existing;
         }
-        IntervalUtil timer = new IntervalUtil(0.45f, 0.55f);
+        IntervalUtil timer = new IntervalUtil(minInterval, maxInterval);
         timer.forceIntervalElapsed();
         engine.getCustomData().put(timerKey, timer);
         return timer;
@@ -56,35 +146,67 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
 
         ShipAPI ship = (ShipAPI) stats.getEntity();
-        String buffKey = BUFF_PREFIX + ship.getId();
-        String timerKey = RING_TIMER_PREFIX + ship.getId();
+        String sourceId = ship.getId();
+        String buffKey = BUFF_PREFIX + sourceId;
+        String timerKey = RING_TIMER_PREFIX + sourceId;
+        String pulseKey = PULSE_TIMER_PREFIX + sourceId;
 
-        if (state == State.COOLDOWN || state == State.IDLE) {
+        if (!ship.isAlive() || state == State.COOLDOWN || state == State.IDLE) {
             unapply(stats, id);
             return;
         }
 
         if (state == State.ACTIVE || state == State.IN) {
-            IntervalUtil ringTimer = getRingTimer(engine, timerKey);
-            ringTimer.advance(engine.getElapsedInLastFrame());
-            if (ringTimer.intervalElapsed() && MagicRender.screenCheck(0.1f, ship.getLocation())) {
-                MagicRender.objectspace(
-                        Global.getSettings().getSprite("AE_fx", "ae_effectcircle1"),
-                        ship,
-                        new Vector2f(),
-                        new Vector2f(),
-                        new Vector2f(RING_DIAMETER, RING_DIAMETER),
-                        new Vector2f(-100f, -100f),
-                        0f,
-                        120f,
-                        false,
-                        new Color(155, 155, 0, 55),
-                        true,
-                        0.5f,
-                        0f,
-                        0.5f,
-                        true
-                );
+            float dt = engine.getElapsedInLastFrame();
+            IntervalUtil ringTimer = getTimer(engine, timerKey, 0.85f, 0.95f);
+            ringTimer.advance(dt);
+            if (ringTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+                SpriteAPI boundarySprite = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+                if (boundarySprite != null) {
+                    MagicRender.objectspace(
+                            boundarySprite,
+                            ship,
+                            new Vector2f(),
+                            new Vector2f(),
+                            new Vector2f(RING_DIAMETER, RING_DIAMETER),
+                            new Vector2f(-60f, -60f),
+                            0f,
+                            18f,
+                            false,
+                            BOUNDARY_COLOR,
+                            true,
+                            0.35f,
+                            0.25f,
+                            0.55f,
+                            true
+                    );
+                }
+            }
+
+            IntervalUtil pulseTimer = getTimer(engine, pulseKey, 1.05f, 1.20f);
+            pulseTimer.advance(dt);
+            if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+                SpriteAPI pulseSprite = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
+                if (pulseSprite != null) {
+                    float startAngle = (float) Math.random() * 360f;
+                    MagicRender.objectspace(
+                            pulseSprite,
+                            ship,
+                            new Vector2f(),
+                            new Vector2f(),
+                            new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
+                            new Vector2f(PULSE_GROWTH, PULSE_GROWTH),
+                            startAngle,
+                            35f,
+                            false,
+                            PULSE_COLOR,
+                            true,
+                            0.18f,
+                            0.12f,
+                            0.75f,
+                            true
+                    );
+                }
             }
         }
 
@@ -94,12 +216,12 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             Set<ShipAPI> current = new HashSet<>(nearby);
 
             for (ShipAPI affected : current) {
-                applyBuff(affected, buffKey);
+                applySympatheticBuff(engine, affected, sourceId);
             }
 
             buffed.removeIf(s -> {
                 if (!current.contains(s)) {
-                    unapplyBuff(s, buffKey);
+                    removeSympatheticBuff(engine, s, sourceId);
                     return true;
                 }
                 return false;
@@ -120,41 +242,44 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
 
         ShipAPI ship = (ShipAPI) stats.getEntity();
-        String buffKey = BUFF_PREFIX + ship.getId();
-        String timerKey = RING_TIMER_PREFIX + ship.getId();
+        String sourceId = ship.getId();
+        String buffKey = BUFF_PREFIX + sourceId;
+        String timerKey = RING_TIMER_PREFIX + sourceId;
+        String pulseKey = PULSE_TIMER_PREFIX + sourceId;
 
         Object existing = engine.getCustomData().remove(buffKey);
         if (existing instanceof Set) {
             for (Object obj : (Set<?>) existing) {
                 if (obj instanceof ShipAPI) {
-                    unapplyBuff((ShipAPI) obj, buffKey);
+                    removeSympatheticBuff(engine, (ShipAPI) obj, sourceId);
                 }
             }
         }
         engine.getCustomData().remove(timerKey);
+        engine.getCustomData().remove(pulseKey);
     }
 
-    private void applyBuff(ShipAPI target, String buffKey) {
-        target.setJitter(target, Color.YELLOW, 0.1f, 3, 5);
+    private static void applyBuffStats(ShipAPI target) {
+        target.setJitter(target, LINK_JITTER_COLOR, 0.22f, 3, 4.5f);
         MutableShipStatsAPI s = target.getMutableStats();
-        s.getMaxSpeed().modifyFlat(buffKey, 15f);
-        s.getZeroFluxSpeedBoost().modifyFlat(buffKey, -15f);
-        s.getShieldDamageTakenMult().modifyMult(buffKey, 0.9f);
-        s.getShieldUpkeepMult().modifyMult(buffKey, 0.75f);
-        s.getPhaseCloakActivationCostBonus().modifyMult(buffKey, 0.75f);
-        s.getPhaseCloakUpkeepCostBonus().modifyMult(buffKey, 0.8f);
-        s.getCRLossPerSecondPercent().modifyMult(buffKey, 0.75f);
+        s.getMaxSpeed().modifyFlat(SHARED_BUFF_KEY, 20f);
+        s.getZeroFluxSpeedBoost().modifyFlat(SHARED_BUFF_KEY, -20f);
+        s.getShieldDamageTakenMult().modifyMult(SHARED_BUFF_KEY, 0.85f);
+        s.getShieldUpkeepMult().modifyMult(SHARED_BUFF_KEY, 0.7f);
+        s.getPhaseCloakActivationCostBonus().modifyMult(SHARED_BUFF_KEY, 0.7f);
+        s.getPhaseCloakUpkeepCostBonus().modifyMult(SHARED_BUFF_KEY, 0.75f);
+        s.getCRLossPerSecondPercent().modifyMult(SHARED_BUFF_KEY, 0.7f);
     }
 
-    private void unapplyBuff(ShipAPI target, String buffKey) {
+    private static void unapplyBuffStats(ShipAPI target) {
         MutableShipStatsAPI s = target.getMutableStats();
-        s.getMaxSpeed().unmodify(buffKey);
-        s.getZeroFluxSpeedBoost().unmodify(buffKey);
-        s.getShieldDamageTakenMult().unmodify(buffKey);
-        s.getShieldUpkeepMult().unmodify(buffKey);
-        s.getPhaseCloakActivationCostBonus().unmodify(buffKey);
-        s.getPhaseCloakUpkeepCostBonus().unmodify(buffKey);
-        s.getCRLossPerSecondPercent().unmodify(buffKey);
+        s.getMaxSpeed().unmodify(SHARED_BUFF_KEY);
+        s.getZeroFluxSpeedBoost().unmodify(SHARED_BUFF_KEY);
+        s.getShieldDamageTakenMult().unmodify(SHARED_BUFF_KEY);
+        s.getShieldUpkeepMult().unmodify(SHARED_BUFF_KEY);
+        s.getPhaseCloakActivationCostBonus().unmodify(SHARED_BUFF_KEY);
+        s.getPhaseCloakUpkeepCostBonus().unmodify(SHARED_BUFF_KEY);
+        s.getCRLossPerSecondPercent().unmodify(SHARED_BUFF_KEY);
     }
 
     @Override

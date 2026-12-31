@@ -4,14 +4,14 @@
     "missileType": "BOMB",
     "sprite": "graphics/missiles/ae_asmb_mine.png",
     "size": [
-        116,
-        116
+        192,
+        192
     ],
     "center": [
-        58,
-        58
+        96,
+        96
     ],
-    "collisionRadius": 26,
+    "collisionRadius": 36,
     "collisionClass": "MISSILE_NO_FF",
     "armingTime": 9999,
     "flameoutTime": 0.3,
