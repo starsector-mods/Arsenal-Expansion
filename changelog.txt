@@ -5,7 +5,6 @@ Version 1.5.8 (WIP - December 31 2026)
 - Clio - reworked into ECM Frigate:
 	- Added visible ECM Node (+1% fleet ECM rating)
 	- Replaced Sympathetic Subsystems with ECM Relay Node (600su jamming field with additive stacking up to 3x, missile lock disruption and early detonation at 3+ overlaps, plus forward relay tether extending an active Theseus's aura)
-- Added Semi-Automated hullmod (visible, built into Clio and Theseus): -35% min crew, -25% crew casualties, +15% autofire aim, +15% monthly supplies
 - Fixed Sympathetic Subsystems aura ring being nearly invisible and added expanding pulse VFX
 - Anti-Ship Mine Bay (Vanquish) - scaled Mega Mine sprite/hitbox up to match its role and added layered shockwave VFX on deploy and detonation
 
