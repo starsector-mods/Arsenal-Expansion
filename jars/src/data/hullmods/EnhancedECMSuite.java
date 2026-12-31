@@ -42,12 +42,14 @@ public class EnhancedECMSuite extends BaseHullMod {
     public static final float NAV_RATING = 3f;
 
     public static final float DRFM_RANGE = 500f;
-    private static final float DRFM_MIN_INTERVAL = 1.8f;
-    private static final float DRFM_MAX_INTERVAL = 2.2f;
+    private static final float DRFM_MIN_INTERVAL = 0.35f;
+    private static final float DRFM_MAX_INTERVAL = 0.45f;
+    private static final float DRFM_CUE_COOLDOWN = 1.6f;
     private static final float DRFM_NUDGE_SPEED = 70f;
 
     private static final String CP_MOD_ID = "ae_enhanced_ecm_cp";
     private static final String DRFM_TIMER_PREFIX = "ae_drfm_timer_";
+    private static final String DRFM_CUE_TIME_PREFIX = "ae_drfm_cue_time_";
     private static final String DRFM_SPOOFED_PREFIX = "ae_drfm_spoofed_";
 
     private static final Color DRFM_PULSE_COLOR = new Color(110, 215, 255, 115);
@@ -133,27 +135,34 @@ public class EnhancedECMSuite extends BaseHullMod {
         }
 
         if (triggeredAny) {
-            Global.getSoundPlayer().playSound("ui_neutrino_detector_ping", 1.2f, 0.45f, ship.getLocation(), ZERO_VEL);
-            if (MagicRender.screenCheck(0.2f, ship.getLocation())) {
-                SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
-                if (ripple != null) {
-                    MagicRender.objectspace(
-                            ripple,
-                            ship,
-                            new Vector2f(),
-                            new Vector2f(),
-                            new Vector2f(220f, 220f),
-                            new Vector2f(1150f, 1150f),
-                            MathUtils.getRandomNumberInRange(0f, 360f),
-                            30f,
-                            false,
-                            DRFM_PULSE_COLOR,
-                            true,
-                            0.08f,
-                            0.08f,
-                            0.55f,
-                            true
-                    );
+            float now = engine.getTotalElapsedTime(false);
+            String cueKey = DRFM_CUE_TIME_PREFIX + ship.getId();
+            Object lastObj = engine.getCustomData().get(cueKey);
+            float lastCue = lastObj instanceof Float ? (Float) lastObj : -999f;
+            if (now - lastCue >= DRFM_CUE_COOLDOWN) {
+                engine.getCustomData().put(cueKey, now);
+                Global.getSoundPlayer().playSound("ui_neutrino_detector_ping", 1.2f, 0.45f, ship.getLocation(), ZERO_VEL);
+                if (MagicRender.screenCheck(0.2f, ship.getLocation())) {
+                    SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
+                    if (ripple != null) {
+                        MagicRender.objectspace(
+                                ripple,
+                                ship,
+                                new Vector2f(),
+                                new Vector2f(),
+                                new Vector2f(220f, 220f),
+                                new Vector2f(1150f, 1150f),
+                                MathUtils.getRandomNumberInRange(0f, 360f),
+                                30f,
+                                false,
+                                DRFM_PULSE_COLOR,
+                                true,
+                                0.08f,
+                                0.08f,
+                                0.55f,
+                                true
+                        );
+                    }
                 }
             }
         }

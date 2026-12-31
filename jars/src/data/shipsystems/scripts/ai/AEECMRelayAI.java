@@ -80,7 +80,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         boolean allyRelayNearby = hasNearbyAlliedRelay(owner);
         boolean canRelay = AESympatheticSubsystemsScript.findActiveRelayHost(
                 engine, ship, AEECMRelayStats.RELAY_LINK_RANGE) != null
-                && !AIUtils.getNearbyAllies(ship, AEECMRelayStats.RANGE).isEmpty();
+                && hasNearbyAlliedShip(owner);
 
         boolean hasPurpose = anyMissile || hasEnemies || canRelay;
         if (hasPurpose) {
@@ -105,6 +105,19 @@ public class AEECMRelayAI implements ShipSystemAIScript {
                 ship.useSystem();
             }
         }
+    }
+
+    private boolean hasNearbyAlliedShip(int owner) {
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other == ship || other.getOwner() != owner || !other.isAlive() || other.isHulk()
+                    || other.isFighter() || other.isDrone() || other.isShuttlePod() || other.getLocation() == null) {
+                continue;
+            }
+            if (Misc.getDistance(ship.getLocation(), other.getLocation()) <= AEECMRelayStats.RANGE) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean hasNearbyAlliedRelay(int owner) {

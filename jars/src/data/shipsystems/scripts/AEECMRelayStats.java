@@ -46,7 +46,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final int MAX_JAM_STACKS = 3;
     private static final float TURN_RATE_PENALTY_PER_STACK = -15f;
     private static final float RECOIL_PENALTY_PER_STACK = 20f;
-    private static final float AIM_ACCURACY_PENALTY_PER_STACK = -15f;
+    private static final float AIM_ACCURACY_FLAT_PER_STACK = -0.15f;
 
     private static final float MISSILE_DEFLECT_SPEED = 55f;
     public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.12f;
@@ -207,8 +207,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             });
             jammed.addAll(currentEnemies);
 
-            // 2. Periodically disrupt (or overload-detonate at 3+ overlaps) hostile missiles inside 600su
-            IntervalUtil spoofTimer = getTimer(engine, SPOOF_TIMER_PREFIX + shipId, 2.0f, 2.4f, false);
+            // 2. Frequently check hostile missiles inside 600su (detTiers & spoofed prevent double-rolling)
+            IntervalUtil spoofTimer = getTimer(engine, SPOOF_TIMER_PREFIX + shipId, 0.35f, 0.45f, false);
             spoofTimer.advance(dt);
             if (spoofTimer.intervalElapsed()) {
                 disruptNearbyMissiles(engine, ship);
@@ -315,11 +315,9 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 float chance = OVERLOAD_DETONATE_CHANCE_PER_STACK * (activeStacks - prevStacks);
                 if (Math.random() < chance) {
                     Vector2f loc = new Vector2f(m.getLocation());
-                    m.explode();
-                    if (engine.isEntityInPlay(m)) {
-                        engine.removeEntity(m);
-                    }
+                    engine.removeEntity(m);
                     if (MagicRender.screenCheck(0.2f, loc)) {
+                        engine.spawnExplosion(loc, ZERO_VEL, OVERLOAD_FLASH_COLOR, 75f, 0.38f);
                         engine.addHitParticle(loc, ZERO_VEL, 68f, 1.0f, 0.24f, OVERLOAD_FLASH_COLOR);
                         SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
                         if (ring != null) {
@@ -406,7 +404,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         s.getBeamWeaponTurnRateBonus().modifyPercent(SHARED_JAM_KEY, TURN_RATE_PENALTY_PER_STACK * stacks);
         s.getMaxRecoilMult().modifyPercent(SHARED_JAM_KEY, RECOIL_PENALTY_PER_STACK * stacks);
         s.getRecoilPerShotMult().modifyPercent(SHARED_JAM_KEY, RECOIL_PENALTY_PER_STACK * stacks);
-        s.getAutofireAimAccuracy().modifyPercent(SHARED_JAM_KEY, AIM_ACCURACY_PENALTY_PER_STACK * stacks);
+        s.getAutofireAimAccuracy().modifyFlat(SHARED_JAM_KEY, AIM_ACCURACY_FLAT_PER_STACK * stacks);
     }
 
     private void unapplyJamStats(ShipAPI target) {
