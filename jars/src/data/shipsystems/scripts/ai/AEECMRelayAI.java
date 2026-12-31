@@ -1,23 +1,32 @@
 package data.shipsystems.scripts.ai;
 
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatFleetManagerAPI;
+import com.fs.starfarer.api.combat.CombatTaskManagerAPI;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAIScript;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
+import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import data.shipsystems.scripts.AEECMRelayStats;
 import data.shipsystems.scripts.AESympatheticSubsystemsScript;
+import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 /**
  * Tactical AI for Clio's ECM Relay Node (ae_ecm_relay):
+ *  - Stations AI Clios behind an allied Theseus like cautious supplicants (without overriding
+ *    explicit player task assignments), fanning out neatly behind the battlecruiser's stern.
  *  - Reacts quickly to incoming missile salvos or heavy torpedoes (stays up to 92% flux).
- *  - Coordinates overlap with nearby allied Clios when enemies or missiles enter range.
- *  - Extends an active allied Theseus's Sympathetic Subsystems aura to nearby allies.
+ *  - Coordinates overlap with nearby allied Clios and merges into an active Theseus's field.
  *  - Uses hysteresis so it does not flicker the toggle on/off every second.
  */
 public class AEECMRelayAI implements ShipSystemAIScript {
@@ -25,9 +34,13 @@ public class AEECMRelayAI implements ShipSystemAIScript {
     private static final float THREAT_BUFFER = 140f;
     private static final float HEAVY_MISSILE_DAMAGE = 400f;
     private static final float IDLE_GRACE_SECONDS = 1.5f;
+    private static final float SUPPLICANT_SEARCH_RANGE = AEECMRelayStats.RELAY_LINK_RANGE;
+    private static final float SUPPLICANT_BEHIND_OFFSET = 260f;
+    private static final float SUPPLICANT_ARC_STEP_DEG = 34f;
 
     private ShipAPI ship;
     private ShipSystemAPI system;
+    private ShipwideAIFlags flags;
     private CombatEngineAPI engine;
     private final IntervalUtil tracker = new IntervalUtil(0.25f, 0.35f);
     private float idleElapsed = 0f;
@@ -36,6 +49,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
     public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
         this.ship = ship;
         this.system = system;
+        this.flags = flags;
         this.engine = engine;
     }
 
@@ -54,13 +68,15 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             return;
         }
 
+        int owner = ship.getOwner();
+        updateSupplicantPositioning(owner);
+
         boolean active = system.isActive();
         float fluxLevel = ship.getFluxLevel();
         boolean hasHost = AESympatheticSubsystemsScript.findActiveRelayHost(
                 engine, ship, AEECMRelayStats.RELAY_LINK_RANGE) != null;
         float activeRange = hasHost ? AEECMRelayStats.LINKED_RANGE : AEECMRelayStats.RANGE;
         float scanRange = activeRange + THREAT_BUFFER;
-        int owner = ship.getOwner();
 
         int hostileMissiles = 0;
         boolean heavyMissile = false;
@@ -83,7 +99,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         boolean allyRelayNearby = hasNearbyAlliedRelay(owner);
         boolean canRelay = hasHost && hasNearbyAlliedShip(owner, activeRange);
 
-        boolean hasPurpose = anyMissile || hasEnemies || canRelay;
+        boolean hasPurpose = anyMissile || hasEnemies || canRelay || hasHost;
         if (hasPurpose) {
             idleElapsed = 0f;
         } else {
@@ -95,17 +111,96 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         }
 
         if (!active) {
-            float maxOnFlux = urgentMissile ? 0.88f : (canRelay || allyRelayNearby ? 0.78f : 0.72f);
-            if (fluxLevel < maxOnFlux && (urgentMissile || hasEnemies || anyMissile || canRelay)) {
+            float maxOnFlux = urgentMissile ? 0.88f : (canRelay || allyRelayNearby || hasHost ? 0.78f : 0.72f);
+            if (fluxLevel < maxOnFlux && (urgentMissile || hasEnemies || anyMissile || canRelay || hasHost)) {
                 ship.useSystem();
             }
         } else {
-            float maxKeepFlux = urgentMissile ? 0.92f : (canRelay ? 0.88f : 0.85f);
+            float maxKeepFlux = urgentMissile ? 0.92f : (canRelay || hasHost ? 0.88f : 0.85f);
             if (fluxLevel > maxKeepFlux || idleElapsed >= IDLE_GRACE_SECONDS) {
                 idleElapsed = 0f;
                 ship.useSystem();
             }
         }
+    }
+
+    /**
+     * Keeps unassigned AI Clios tucked behind the nearest allied Theseus like supplicants,
+     * fanned out neatly across its stern arc. Respects any explicit player order.
+     */
+    private void updateSupplicantPositioning(int owner) {
+        if (flags == null || ship.getShipAI() == null) {
+            return;
+        }
+        CombatFleetManagerAPI fm = engine.getFleetManager(owner);
+        if (fm != null) {
+            CombatTaskManagerAPI tm = fm.getTaskManager(false);
+            if (tm != null && tm.getAssignmentFor(ship) != null) {
+                return;
+            }
+        }
+
+        ShipAPI theseus = findNearestAlliedTheseus(owner);
+        if (theseus == null || theseus.getLocation() == null) {
+            return;
+        }
+
+        int slotIndex = getSupplicantSlotIndex(owner, theseus);
+        float offsetAngle;
+        if (slotIndex == 0) {
+            offsetAngle = 0f;
+        } else {
+            int ringStep = (slotIndex + 1) / 2;
+            float sign = (slotIndex % 2 == 1) ? 1f : -1f;
+            offsetAngle = sign * Math.min(80f, ringStep * SUPPLICANT_ARC_STEP_DEG);
+        }
+
+        float dist = theseus.getCollisionRadius() + ship.getCollisionRadius() + SUPPLICANT_BEHIND_OFFSET;
+        float rearAngle = theseus.getFacing() + 180f + offsetAngle;
+        Vector2f slotPos = MathUtils.getPointOnCircumference(theseus.getLocation(), dist, rearAngle);
+
+        flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, theseus);
+        flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
+        flags.setFlag(AIFlags.MOVEMENT_DEST, 1.0f, slotPos);
+    }
+
+    private ShipAPI findNearestAlliedTheseus(int owner) {
+        ShipAPI best = null;
+        float bestDist = Float.MAX_VALUE;
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other == ship || other.getOwner() != owner || !other.isAlive() || other.isHulk()
+                    || other.getLocation() == null) {
+                continue;
+            }
+            ShipSystemAPI sys = other.getSystem();
+            if (sys == null || !AESympatheticSubsystemsScript.SYSTEM_ID.equals(sys.getId())) {
+                continue;
+            }
+            float dist = Misc.getDistance(ship.getLocation(), other.getLocation());
+            if (dist <= SUPPLICANT_SEARCH_RANGE && dist < bestDist) {
+                bestDist = dist;
+                best = other;
+            }
+        }
+        return best;
+    }
+
+    private int getSupplicantSlotIndex(int owner, ShipAPI host) {
+        List<ShipAPI> siblings = new ArrayList<>();
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other.getOwner() != owner || !other.isAlive() || other.isHulk()
+                    || other.getLocation() == null) {
+                continue;
+            }
+            ShipSystemAPI sys = other.getSystem();
+            if (sys != null && AEECMRelayStats.SYSTEM_ID.equals(sys.getId())
+                    && Misc.getDistance(other.getLocation(), host.getLocation()) <= SUPPLICANT_SEARCH_RANGE) {
+                siblings.add(other);
+            }
+        }
+        siblings.sort(Comparator.comparing(ShipAPI::getId));
+        int idx = siblings.indexOf(ship);
+        return idx >= 0 ? idx : 0;
     }
 
     private boolean hasNearbyAlliedShip(int owner, float range) {

@@ -47,6 +47,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final float PULSE_START_DIAMETER = 140f;
     private static final float PULSE_GROWTH = 1110f;
     private static final float LINKED_PULSE_GROWTH = 1390f;
+    private static final float MERGED_HALO_DIAMETER = 260f;
 
     public static final int MAX_JAM_STACKS = 3;
     private static final float TURN_RATE_PENALTY_PER_STACK = -15f;
@@ -133,8 +134,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
 
         ShipAPI host = AESympatheticSubsystemsScript.findActiveRelayHost(engine, ship, RELAY_LINK_RANGE);
         boolean isLinked = host != null;
+        float hostRange = isLinked ? AESympatheticSubsystemsScript.getEffectiveRange(engine, host) : 0f;
+        boolean mergedInsideHost = isLinked && ship.getLocation() != null && host.getLocation() != null
+                && Misc.getDistance(ship.getLocation(), host.getLocation()) <= hostRange * 0.85f;
         float effectiveRange = isLinked ? LINKED_RANGE : RANGE;
-        float ringDiameter = isLinked ? LINKED_RING_DIAMETER : RING_DIAMETER;
+        float ringDiameter = mergedInsideHost ? MERGED_HALO_DIAMETER : (isLinked ? LINKED_RING_DIAMETER : RING_DIAMETER);
         float pulseGrowth = isLinked ? LINKED_PULSE_GROWTH : PULSE_GROWTH;
 
         if (state == State.ACTIVE || state == State.IN) {
@@ -150,7 +154,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                             new Vector2f(),
                             new Vector2f(),
                             new Vector2f(ringDiameter, ringDiameter),
-                            new Vector2f(-50f, -50f),
+                            new Vector2f(mergedInsideHost ? -12f : -50f, mergedInsideHost ? -12f : -50f),
                             0f,
                             24f,
                             false,
@@ -164,28 +168,30 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 }
             }
 
-            IntervalUtil pulseTimer = getTimer(engine, PULSE_TIMER_PREFIX + shipId, 1.05f, 1.20f, true);
-            pulseTimer.advance(dt);
-            if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
-                SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
-                if (ripple != null) {
-                    MagicRender.objectspace(
-                            ripple,
-                            ship,
-                            new Vector2f(),
-                            new Vector2f(),
-                            new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
-                            new Vector2f(pulseGrowth, pulseGrowth),
-                            (float) Math.random() * 360f,
-                            45f,
-                            false,
-                            JAM_PULSE_COLOR,
-                            true,
-                            0.18f,
-                            0.12f,
-                            0.75f,
-                            true
-                    );
+            if (!mergedInsideHost) {
+                IntervalUtil pulseTimer = getTimer(engine, PULSE_TIMER_PREFIX + shipId, 1.05f, 1.20f, true);
+                pulseTimer.advance(dt);
+                if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+                    SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
+                    if (ripple != null) {
+                        MagicRender.objectspace(
+                                ripple,
+                                ship,
+                                new Vector2f(),
+                                new Vector2f(),
+                                new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
+                                new Vector2f(pulseGrowth, pulseGrowth),
+                                (float) Math.random() * 360f,
+                                45f,
+                                false,
+                                JAM_PULSE_COLOR,
+                                true,
+                                0.18f,
+                                0.12f,
+                                0.75f,
+                                true
+                        );
+                    }
                 }
             }
 
@@ -265,6 +271,32 @@ public class AEECMRelayStats extends BaseShipSystemScript {
 
         MagicRender.singleframe(beam, mid, new Vector2f(dist, 12f), angle, fringe, true);
         MagicRender.singleframe(beam, mid, new Vector2f(dist, 4.5f), angle, core, true);
+    }
+
+    /**
+     * Counts active allied Clio relay nodes currently linked to host (within RELAY_LINK_RANGE).
+     * Each linked Clio expands the host's Sympathetic Subsystems field by +150su (up to +450su).
+     */
+    public static int countActiveLinkedRelays(CombatEngineAPI engine, ShipAPI host) {
+        if (engine == null || host == null || host.getLocation() == null) {
+            return 0;
+        }
+        int owner = host.getOwner();
+        int count = 0;
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other == host || other.getOwner() != owner || !other.isAlive() || other.isHulk()
+                    || other.getLocation() == null) {
+                continue;
+            }
+            ShipSystemAPI sys = other.getSystem();
+            if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
+                continue;
+            }
+            if (Misc.getDistance(other.getLocation(), host.getLocation()) <= RELAY_LINK_RANGE) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private int countActiveRelaysCovering(CombatEngineAPI engine, int owner, Vector2f point) {

@@ -30,9 +30,10 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
     public static final String SYSTEM_ID = "ae_sympatheticsystems";
     public static final float RANGE = 950f;
-    private static final float RING_DIAMETER = 1978f;
+    public static final float RANGE_PER_LINKED_CLIO = 150f;
+    public static final int MAX_LINKED_CLIOS = 3;
+    private static final float RING_SPRITE_RATIO = 512f / 492f;
     private static final float PULSE_START_DIAMETER = 260f;
-    private static final float PULSE_GROWTH = 1720f;
     private static final Color BOUNDARY_COLOR = new Color(85, 190, 255, 90);
     private static final Color PULSE_COLOR = new Color(105, 210, 255, 55);
     private static final Color LINK_JITTER_COLOR = new Color(100, 205, 255, 115);
@@ -82,6 +83,14 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             map.remove(target);
             unapplyBuffStats(target);
         }
+    }
+
+    /**
+     * Effective aura range including merged extension from active linked Clios (+150su each, max +450su).
+     */
+    public static float getEffectiveRange(CombatEngineAPI engine, ShipAPI host) {
+        int linked = AEECMRelayStats.countActiveLinkedRelays(engine, host);
+        return RANGE + Math.min(MAX_LINKED_CLIOS, linked) * RANGE_PER_LINKED_CLIO;
     }
 
     /**
@@ -156,6 +165,10 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             return;
         }
 
+        float effectiveRange = getEffectiveRange(engine, ship);
+        float ringDiameter = effectiveRange * 2f * RING_SPRITE_RATIO;
+        float pulseGrowth = (effectiveRange * 2f - PULSE_START_DIAMETER) * 1.04f;
+
         if (state == State.ACTIVE || state == State.IN) {
             float dt = engine.getElapsedInLastFrame();
             IntervalUtil ringTimer = getTimer(engine, timerKey, 0.85f, 0.95f);
@@ -168,7 +181,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
                             ship,
                             new Vector2f(),
                             new Vector2f(),
-                            new Vector2f(RING_DIAMETER, RING_DIAMETER),
+                            new Vector2f(ringDiameter, ringDiameter),
                             new Vector2f(-60f, -60f),
                             0f,
                             18f,
@@ -195,7 +208,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
                             new Vector2f(),
                             new Vector2f(),
                             new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
-                            new Vector2f(PULSE_GROWTH, PULSE_GROWTH),
+                            new Vector2f(pulseGrowth, pulseGrowth),
                             startAngle,
                             35f,
                             false,
@@ -212,7 +225,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
         if (state == State.ACTIVE) {
             Set<ShipAPI> buffed = getBuffedSet(engine, buffKey);
-            List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, RANGE);
+            List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, effectiveRange);
             Set<ShipAPI> current = new HashSet<>(nearby);
 
             for (ShipAPI affected : current) {
