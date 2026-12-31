@@ -1,4 +1,5 @@
 Version 1.5.7 (December 31 2026)
+- Note: New save recommended (required if an existing save already has a Vanquish with the old Upgraded Borer wing)
 - Updated to 0.98.5a-RC10 (Java 17, Domain-grade Parts costs, crew salary tuning, Simulator system tags, Version Checker support)
 - Restored Vatinae-class phase fighter wing
 - Vanquish - reworked into a shieldless battleship:
