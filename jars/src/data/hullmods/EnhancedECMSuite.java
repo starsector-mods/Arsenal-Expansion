@@ -26,19 +26,19 @@ import java.util.Set;
  *
  * Models modern naval EW pillars using verified 0.98.5a-RC10 APIs:
  *  - Electronic Attack (EA): +6% fleet ECM rating (vanilla capital is +4%)
- *  - Electronic Protection (EP/ECCM): -25% enemy ECM range penalty, -25% EMP damage taken
+ *  - Electronic Protection (EP/ECCM): -20% enemy ECM range penalty, -25% EMP damage taken
  *  - ESM / ELINT: +50% combat sight radius, +100 campaign sensor strength
- *  - Command Data Link: +50% Command Point recovery while deployed, +3% fleet Nav rating
+ *  - Command Data Link: +40% Command Point recovery while deployed, +3% fleet Nav rating
  *  - DRFM Soft-Kill Pulse: periodically breaks guidance locks on hostile missiles within 500su
  */
 public class EnhancedECMSuite extends BaseHullMod {
 
     public static final float ECM_RATING = 6f;
-    public static final float ECM_PENALTY_MULT = 0.75f;
+    public static final float ECM_PENALTY_MULT = 0.8f;
     public static final float EMP_DAMAGE_MULT = 0.75f;
     public static final float SIGHT_RADIUS_PERCENT = 50f;
     public static final float SENSOR_STRENGTH_FLAT = 100f;
-    public static final float COMMAND_POINT_BONUS = 0.5f;
+    public static final float COMMAND_POINT_BONUS = 0.4f;
     public static final float NAV_RATING = 3f;
 
     public static final float DRFM_RANGE = 500f;
