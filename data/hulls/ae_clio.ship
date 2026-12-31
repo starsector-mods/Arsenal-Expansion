@@ -19,7 +19,8 @@
   ],
   "builtInMods": [
     "hardened_subsystems",
-    "ae_ecm_node"
+    "ae_ecm_node",
+    "ae_semi_automated"
   ],
   "builtInWings": ["clio_escort"],
   "center": [

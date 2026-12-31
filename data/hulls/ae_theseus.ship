@@ -46,7 +46,8 @@
     15.5
   ],
   "builtInMods": [
-    "ae_enhanced_ecm"
+    "ae_enhanced_ecm",
+    "ae_semi_automated"
   ],
   "builtInWings": [],
   "center": [

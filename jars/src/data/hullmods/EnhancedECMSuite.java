@@ -195,11 +195,17 @@ public class EnhancedECMSuite extends BaseHullMod {
 
     @Override
     public boolean isApplicableToShip(ShipAPI ship) {
-        return ship != null && ship.getVariant() != null && !ship.getVariant().hasHullMod("ecm");
+        if (ship == null || ship.getHullSpec() == null || ship.getVariant() == null) {
+            return false;
+        }
+        return "ae_theseus".equals(ship.getHullSpec().getBaseHullId()) && !ship.getVariant().hasHullMod("ecm");
     }
 
     @Override
     public String getUnapplicableReason(ShipAPI ship) {
-        return "Incompatible with ECM Package";
+        if (ship != null && ship.getVariant() != null && ship.getVariant().hasHullMod("ecm")) {
+            return "Incompatible with ECM Package";
+        }
+        return "Exclusive to the Theseus Command Battlecruiser";
     }
 }
