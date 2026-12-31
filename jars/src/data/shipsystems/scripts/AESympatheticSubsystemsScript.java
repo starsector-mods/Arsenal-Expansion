@@ -30,8 +30,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
     public static final String SYSTEM_ID = "ae_sympatheticsystems";
     public static final float RANGE = 950f;
-    public static final float RANGE_PER_LINKED_CLIO = 150f;
-    public static final int MAX_LINKED_CLIOS = 3;
+    public static final float RANGE_PER_LINKED_CLIO = 90f;
+    public static final int MAX_LINKED_CLIOS = 5;
     private static final float RING_SPRITE_RATIO = 512f / 492f;
     private static final float PULSE_START_DIAMETER = 260f;
     private static final Color BOUNDARY_COLOR = new Color(85, 190, 255, 90);
@@ -86,7 +86,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     }
 
     /**
-     * Effective aura range including merged extension from active linked Clios (+150su each, max +450su).
+     * Effective aura range including merged extension from active linked Clios (+90su each, max +450su at 5 Clios).
      */
     public static float getEffectiveRange(CombatEngineAPI engine, ShipAPI host) {
         int linked = AEECMRelayStats.countActiveLinkedRelays(engine, host);

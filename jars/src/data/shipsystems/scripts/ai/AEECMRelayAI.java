@@ -23,8 +23,10 @@ import java.util.List;
 
 /**
  * Tactical AI for Clio's ECM Relay Node (ae_ecm_relay):
- *  - Stations AI Clios behind an allied Theseus like cautious supplicants (without overriding
+ *  - Stations AI Clios behind an active allied Theseus like cautious supplicants (without overriding
  *    explicit player task assignments), fanning out neatly behind the battlecruiser's stern.
+ *  - When Theseus turns Sympathetic Subsystems off (or none is active), spreads Clios out to
+ *    escort and supply the largest nearby allied combat ships instead.
  *  - Reacts quickly to incoming missile salvos or heavy torpedoes (stays up to 92% flux).
  *  - Coordinates overlap with nearby allied Clios and merges into an active Theseus's field.
  *  - Uses hysteresis so it does not flicker the toggle on/off every second.
@@ -125,8 +127,10 @@ public class AEECMRelayAI implements ShipSystemAIScript {
     }
 
     /**
-     * Keeps unassigned AI Clios tucked behind the nearest allied Theseus like supplicants,
-     * fanned out neatly across its stern arc. Respects any explicit player order.
+     * When an allied Theseus has Sympathetic Subsystems active, keeps unassigned AI Clios
+     * tucked behind its stern like supplicants. When Theseus turns off (or none is active),
+     * spreads Clios out to escort and supply the largest nearby allied combat ships instead.
+     * Always respects explicit player task assignments.
      */
     private void updateSupplicantPositioning(int owner) {
         if (flags == null || ship.getShipAI() == null) {
@@ -140,52 +144,97 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             }
         }
 
-        ShipAPI theseus = findNearestAlliedTheseus(owner);
-        if (theseus == null || theseus.getLocation() == null) {
+        ShipAPI activeTheseus = AESympatheticSubsystemsScript.findActiveRelayHost(
+                engine, ship, SUPPLICANT_SEARCH_RANGE);
+        if (activeTheseus != null && activeTheseus.getLocation() != null) {
+            int slotIndex = getAlliedRelayIndex(owner, activeTheseus.getLocation());
+            float offsetAngle;
+            if (slotIndex == 0) {
+                offsetAngle = 0f;
+            } else {
+                int ringStep = (slotIndex + 1) / 2;
+                float sign = (slotIndex % 2 == 1) ? 1f : -1f;
+                offsetAngle = sign * Math.min(80f, ringStep * SUPPLICANT_ARC_STEP_DEG);
+            }
+
+            float dist = activeTheseus.getCollisionRadius() + ship.getCollisionRadius() + SUPPLICANT_BEHIND_OFFSET;
+            float rearAngle = activeTheseus.getFacing() + 180f + offsetAngle;
+            Vector2f slotPos = MathUtils.getPointOnCircumference(activeTheseus.getLocation(), dist, rearAngle);
+
+            flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, activeTheseus);
+            flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
+            flags.setFlag(AIFlags.MOVEMENT_DEST, 1.0f, slotPos);
             return;
         }
 
-        int slotIndex = getSupplicantSlotIndex(owner, theseus);
-        float offsetAngle;
-        if (slotIndex == 0) {
-            offsetAngle = 0f;
-        } else {
-            int ringStep = (slotIndex + 1) / 2;
-            float sign = (slotIndex % 2 == 1) ? 1f : -1f;
-            offsetAngle = sign * Math.min(80f, ringStep * SUPPLICANT_ARC_STEP_DEG);
+        // No active Theseus: peel off and distribute across the largest nearby allied combat ships
+        ShipAPI escortTarget = pickFleetSupplyTarget(owner);
+        if (escortTarget == null || escortTarget.getLocation() == null) {
+            return;
         }
+        float dist = escortTarget.getCollisionRadius() + ship.getCollisionRadius() + 200f;
+        float rearAngle = escortTarget.getFacing() + 180f;
+        Vector2f slotPos = MathUtils.getPointOnCircumference(escortTarget.getLocation(), dist, rearAngle);
 
-        float dist = theseus.getCollisionRadius() + ship.getCollisionRadius() + SUPPLICANT_BEHIND_OFFSET;
-        float rearAngle = theseus.getFacing() + 180f + offsetAngle;
-        Vector2f slotPos = MathUtils.getPointOnCircumference(theseus.getLocation(), dist, rearAngle);
-
-        flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, theseus);
+        flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, escortTarget);
         flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
         flags.setFlag(AIFlags.MOVEMENT_DEST, 1.0f, slotPos);
     }
 
-    private ShipAPI findNearestAlliedTheseus(int owner) {
-        ShipAPI best = null;
-        float bestDist = Float.MAX_VALUE;
+    private ShipAPI pickFleetSupplyTarget(int owner) {
+        List<ShipAPI> candidates = new ArrayList<>();
+        List<ShipAPI> idleTheseusFallback = new ArrayList<>();
         for (ShipAPI other : engine.getShips()) {
             if (other == null || other == ship || other.getOwner() != owner || !other.isAlive() || other.isHulk()
-                    || other.getLocation() == null) {
+                    || other.isFighter() || other.isDrone() || other.isShuttlePod() || other.getLocation() == null) {
                 continue;
             }
             ShipSystemAPI sys = other.getSystem();
-            if (sys == null || !AESympatheticSubsystemsScript.SYSTEM_ID.equals(sys.getId())) {
+            if (sys != null && AEECMRelayStats.SYSTEM_ID.equals(sys.getId())) {
                 continue;
             }
             float dist = Misc.getDistance(ship.getLocation(), other.getLocation());
-            if (dist <= SUPPLICANT_SEARCH_RANGE && dist < bestDist) {
-                bestDist = dist;
-                best = other;
+            if (dist > SUPPLICANT_SEARCH_RANGE) {
+                continue;
+            }
+            if (sys != null && AESympatheticSubsystemsScript.SYSTEM_ID.equals(sys.getId())) {
+                idleTheseusFallback.add(other);
+            } else {
+                candidates.add(other);
             }
         }
-        return best;
+        if (candidates.isEmpty()) {
+            candidates = idleTheseusFallback;
+        }
+        if (candidates.isEmpty()) {
+            return null;
+        }
+        candidates.sort((a, b) -> {
+            int sizeCmp = Integer.compare(hullPriority(b.getHullSize()), hullPriority(a.getHullSize()));
+            if (sizeCmp != 0) {
+                return sizeCmp;
+            }
+            int distCmp = Float.compare(
+                    Misc.getDistance(ship.getLocation(), a.getLocation()),
+                    Misc.getDistance(ship.getLocation(), b.getLocation()));
+            if (distCmp != 0) {
+                return distCmp;
+            }
+            return a.getId().compareTo(b.getId());
+        });
+        int relayIdx = getAlliedRelayIndex(owner, ship.getLocation());
+        return candidates.get(relayIdx % candidates.size());
     }
 
-    private int getSupplicantSlotIndex(int owner, ShipAPI host) {
+    private static int hullPriority(ShipAPI.HullSize size) {
+        if (size == ShipAPI.HullSize.CAPITAL_SHIP) return 4;
+        if (size == ShipAPI.HullSize.CRUISER) return 3;
+        if (size == ShipAPI.HullSize.DESTROYER) return 2;
+        if (size == ShipAPI.HullSize.FRIGATE) return 1;
+        return 0;
+    }
+
+    private int getAlliedRelayIndex(int owner, Vector2f refLoc) {
         List<ShipAPI> siblings = new ArrayList<>();
         for (ShipAPI other : engine.getShips()) {
             if (other == null || other.getOwner() != owner || !other.isAlive() || other.isHulk()
@@ -194,7 +243,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             }
             ShipSystemAPI sys = other.getSystem();
             if (sys != null && AEECMRelayStats.SYSTEM_ID.equals(sys.getId())
-                    && Misc.getDistance(other.getLocation(), host.getLocation()) <= SUPPLICANT_SEARCH_RANGE) {
+                    && Misc.getDistance(other.getLocation(), refLoc) <= SUPPLICANT_SEARCH_RANGE) {
                 siblings.add(other);
             }
         }
