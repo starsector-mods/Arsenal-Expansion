@@ -29,8 +29,8 @@ import java.util.Set;
  *      -15% / -30% / -45% weapon & beam turn rate
  *      +20% / +40% / +60% max recoil & recoil per shot
  *      -15% / -30% / -45% autofire aim accuracy
- *  - Periodically breaks guidance locks on hostile missiles inside 600su. When 3+ active
- *    Clios overlap a hostile missile, each missile gets a 35% chance to detonate prematurely.
+ *  - Periodically breaks guidance locks on hostile missiles inside 600su and has a chance
+ *    to force premature detonation (12% solo, scaling up to 36% with 3+ overlapping Clios).
  *  - When an allied ship running Sympathetic Subsystems (Theseus) is active within 2400su,
  *    renders a glowing cyan-gold data-link tether and relays the non-stacking aura from Clio.
  */
@@ -49,8 +49,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final float AIM_ACCURACY_PENALTY_PER_STACK = -15f;
 
     private static final float MISSILE_DEFLECT_SPEED = 55f;
-    public static final int OVERLOAD_STACK_THRESHOLD = 3;
-    public static final float OVERLOAD_DETONATE_CHANCE = 0.35f;
+    public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.12f;
 
     private static final Color JAM_BOUNDARY_COLOR = new Color(85, 200, 255, 80);
     private static final Color LINKED_BOUNDARY_COLOR = new Color(145, 225, 195, 92);
@@ -71,7 +70,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final String PULSE_TIMER_PREFIX = "ae_ecm_relay_pulse_";
     private static final String SPOOF_TIMER_PREFIX = "ae_ecm_relay_spoof_";
     private static final String SPOOFED_MISSILES_KEY = "ae_ecm_relay_spoofed_global";
-    private static final String DET_CHECKED_MISSILES_KEY = "ae_ecm_relay_det_checked_global";
+    private static final String DET_CHECKED_MISSILES_KEY = "ae_ecm_relay_det_tiers_global";
     private static final String RELAY_SOURCE_SUFFIX = "_relay";
 
     @SuppressWarnings("unchecked")
@@ -278,11 +277,22 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         return count;
     }
 
+    @SuppressWarnings("unchecked")
+    private Map<MissileAPI, Integer> getDetTierMap(CombatEngineAPI engine) {
+        Object existing = engine.getCustomData().get(DET_CHECKED_MISSILES_KEY);
+        if (existing instanceof Map) {
+            return (Map<MissileAPI, Integer>) existing;
+        }
+        Map<MissileAPI, Integer> map = new HashMap<>();
+        engine.getCustomData().put(DET_CHECKED_MISSILES_KEY, map);
+        return map;
+    }
+
     private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship) {
         Set<MissileAPI> spoofed = getSet(engine, SPOOFED_MISSILES_KEY);
-        Set<MissileAPI> detChecked = getSet(engine, DET_CHECKED_MISSILES_KEY);
+        Map<MissileAPI, Integer> detTiers = getDetTierMap(engine);
         spoofed.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
-        detChecked.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+        detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
 
         int owner = ship.getOwner();
         float maxDist = RANGE + ship.getCollisionRadius();
@@ -295,10 +305,15 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 continue;
             }
 
-            // Triple-overlap overload: 35% one-time chance per missile to detonate early
-            if (!detChecked.contains(m) && countActiveRelaysCovering(engine, owner, m.getLocation()) >= OVERLOAD_STACK_THRESHOLD) {
-                detChecked.add(m);
-                if (Math.random() < OVERLOAD_DETONATE_CHANCE) {
+            // Force early detonation: 12% solo, up to 36% across 3+ overlapping Clios.
+            // Tracks highest stack tier checked per missile so entering denser overlap rolls once more.
+            int activeStacks = Math.min(MAX_JAM_STACKS, countActiveRelaysCovering(engine, owner, m.getLocation()));
+            Integer prevObj = detTiers.get(m);
+            int prevStacks = prevObj != null ? prevObj : 0;
+            if (activeStacks > prevStacks) {
+                detTiers.put(m, activeStacks);
+                float chance = OVERLOAD_DETONATE_CHANCE_PER_STACK * (activeStacks - prevStacks);
+                if (Math.random() < chance) {
                     Vector2f loc = new Vector2f(m.getLocation());
                     m.explode();
                     if (engine.isEntityInPlay(m)) {
