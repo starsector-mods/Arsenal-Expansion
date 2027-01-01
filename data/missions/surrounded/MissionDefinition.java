@@ -19,7 +19,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.setFleetTagline(FleetSide.ENEMY, "Sparring fleet");
 		
 		api.addBriefingItem("Try out ships in the simulator.");
-		api.addBriefingItem("Includes Vanquish variants, Vatinae test carrier, and flanking sparring ships.");
+		api.addBriefingItem("Includes Vanquish variants, a Vatinae test carrier (Kindling), and a sparring fleet.");
 		
 		api.addToFleet(FleetSide.PLAYER, "vanquish_outdated", FleetMemberType.SHIP, true);
 		api.addToFleet(FleetSide.PLAYER, "vanquish_elite", FleetMemberType.SHIP, false);
@@ -39,7 +39,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 		api.addToFleet(FleetSide.PLAYER, "scrapper_d_junk", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
 		api.addToFleet(FleetSide.PLAYER, "clio_Strike", FleetMemberType.SHIP, false);
-		FleetMemberAPI vatinaeCarrier = api.addToFleet(FleetSide.PLAYER, "clio_Escort", FleetMemberType.SHIP, false);
+		FleetMemberAPI vatinaeCarrier = api.addToFleet(FleetSide.PLAYER, "kindling_cs", FleetMemberType.SHIP, false);
 		if (vatinaeCarrier != null && vatinaeCarrier.getVariant() != null) {
 			try {
 				ShipVariantAPI testVariant = (ShipVariantAPI) vatinaeCarrier.getVariant().clone();

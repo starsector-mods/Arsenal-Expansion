@@ -7,7 +7,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 
 /**
  * Passive ECM node bonus (ae_ecm_node) for the Clio ECM Frigate.
- * Hidden everywhere on the hull card so it grants +1% fleet ECM rating with zero UI clutter.
+ * Visible on the hull card and grants +1% fleet ECM rating.
  */
 public class AEECMNode extends BaseHullMod {
 

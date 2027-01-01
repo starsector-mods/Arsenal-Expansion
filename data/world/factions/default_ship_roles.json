@@ -75,8 +75,6 @@
         "kindling_lancer": 3,
         "kindling_cs": 3,
         "lustrare_attack": 8,
-        "clio_Escort": 4,
-        "clio_Strike": 4,
         "fallback": {
             "carrierMedium": 0.5
         }

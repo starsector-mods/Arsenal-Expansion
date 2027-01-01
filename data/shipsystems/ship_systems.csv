@@ -1,7 +1,7 @@
 name,id,flux/second,f/s (base rate),f/s (base cap),flux/use,f/u (base rate),f/u (base cap),cr/u,max uses,regen,charge up,active,down,cooldown,toggle,noDissipation,noHardDissipation,hardFlux,noFiring,noTurning,noStrafing,noAccel,noShield,noVent,isPhaseCloak,tags,icon
 Power Reroute,ae_powerredirect,,,0.035,,,,,,,1,,1,0,TRUE,,TRUE,TRUE,,,,,,TRUE,,defensive,graphics/icons/hullsys/fortress_shield.png
 Courier Drive,ae_courierdrive,1,,,,,,,2,0.06,1,5,1,0,,,,,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE,,"defensive, movement",graphics/icons/hullsys/burn_drive.png
-Energised Charge,ae_energisedcharge,100,,,,,,,2,0.05,1,3,1,0,,,,,,,TRUE,TRUE,TRUE,TRUE,,"defensive, movement",graphics/icons/hullsys/burn_drive.png
+Energized Charge,ae_energisedcharge,100,,,,,,,2,0.05,1,3,1,0,,,,,,,TRUE,TRUE,TRUE,TRUE,,"defensive, movement",graphics/icons/hullsys/burn_drive.png
 Swarm Flare Launcher,ae_flareswarm,,,,,,,,2,0.05,,,,5,,,,,,,,,,,,defensive,graphics/icons/hullsys/flare_launcher.png
 Wasp Escorts,ae_overlord,,,,,,,,2,0.1,0,,0,0,,,,,,,,,,,,defensive,graphics/icons/hullsys/drone_pd_high.png
 Mimicry,ae_mimicry,,,,,,,,6,0.1,0,,0,0,,,,,,,,,,,,defensive,graphics/icons/hullsys/drone_pd_high.png
