@@ -5,7 +5,7 @@
     "hullName": "Scrapper (D)",
     "descriptionId": "ae_scrapper",
     "descriptionPrefix": "Ships that would be decommissioned in quieter times now see widespread use throughout the Sector. The hull designation for such ships is usually tagged with a \"D\", for \"damaged\" or \"defective\".",
-    "fleetPoints": 4,
+    "fleetPoints": 5,
     "ordnancePoints": 45,
     "baseValueMult": 0.7,
     "spriteName": "graphics/ships/ae_scrapper_d.png",

@@ -36,7 +36,7 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 003": "vulcan",
+                "WS 003": "lightdualmg",
                 "WS 005": "ae_miniflak"
             }
         }
