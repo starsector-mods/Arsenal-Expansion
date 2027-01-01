@@ -76,7 +76,7 @@ public class EnhancedECMSuite extends BaseHullMod {
             return;
         }
 
-        // Command data link: +100% Command Point recovery while alive and deployed
+        // Command data link: +40% Command Point recovery while alive and deployed
         if (ship.isAlive() && !ship.isHulk() && !ship.isRetreating() && ship.getOwner() == 0) {
             ship.getMutableStats().getDynamic().getMod(Stats.COMMAND_POINT_RATE_FLAT)
                     .modifyFlat(CP_MOD_ID, COMMAND_POINT_BONUS);

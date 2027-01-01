@@ -1,13 +1,14 @@
-Version 1.5.8 (WIP - December 31 2026)
+Version 1.5.8 (WIP - January 1 2027)
 - Theseus - renamed to Command Battlecruiser:
-	- Replaced ECM Package with Enhanced ECM Suite (+5% fleet ECM rating, -20% enemy ECM penalty, -25% EMP taken, +50% sight, +100 sensor strength, +40% CP recovery, +3% nav rating, and periodic DRFM missile spoofing; visible on hull card, exclusive to Theseus)
-	- Tuned Sympathetic Subsystems: increased flux upkeep (3.5%/s > 5%/s) with stronger allied bonuses and non-stacking aura tracking
+	- Replaced ECM Package with Enhanced ECM Suite (fleet ECM/ECCM, EMP resistance, sensor/sight/nav boosts, CP recovery, and periodic missile spoofing)
+	- Increased Sympathetic Subsystems flux upkeep with stronger allied bonuses and non-stacking tracking
 - Clio - reworked into ECM Frigate:
 	- Added visible ECM Node (+1% fleet ECM rating)
-	- Replaced Sympathetic Subsystems with ECM Relay Node (unattached: 600su jamming field with additive 5x stacking and 5% > 25% missile detonation; attached to an active Theseus within 1600su: drops its own aura to expand Theseus's field +65su per Clio up to 1275su; matching blue VFX/SFX and supplicant/fleet-escort AI)
-- Fixed Sympathetic Subsystems aura ring being nearly invisible, recolored to blue, and added expanding pulse VFX
-- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite/hitbox and blast radius (420su), lengthened fuse/windup delay (1.6s arm, 1.8s smooth escalating countdown with pulsing rings, sparks, and rising audio), and added layered shockwave VFX on deploy and detonation
-- Scrapper - added built-in Reinforced Bulkheads to match its lore (4 > 5 DP), brought Escort to 45/45 OP, and gave Scrapper (D) distinct Raider and Junk pirate loadouts
+	- Replaced Sympathetic Subsystems with ECM Relay Node: jams enemies and disrupts/detonates missiles on its own, or links to an active Theseus to expand its field
+	- Updated AI to escort behind active Theseuses and spread across nearby fleet ships when unlinked
+- Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
+- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother detonation countdown and shockwave VFX
+- Scrapper - added built-in Reinforced Bulkheads (4 > 5 DP), filled Escort OP, and gave Scrapper (D) distinct Raider and Junk loadouts
 
 Version 1.5.7 (December 31 2026)
 - Note: New save recommended (required if an existing save already has a Vanquish with the old Upgraded Borer wing)

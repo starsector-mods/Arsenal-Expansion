@@ -46,6 +46,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
     private ShipwideAIFlags flags;
     private CombatEngineAPI engine;
     private final IntervalUtil tracker = new IntervalUtil(0.25f, 0.35f);
+    private float sinceCheck = 0f;
     private float idleElapsed = 0f;
 
     @Override
@@ -66,10 +67,13 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             return;
         }
 
+        sinceCheck += amount;
         tracker.advance(amount);
         if (!tracker.intervalElapsed()) {
             return;
         }
+        float stepElapsed = sinceCheck;
+        sinceCheck = 0f;
 
         int owner = ship.getOwner();
         updateSupplicantPositioning(owner);
@@ -106,7 +110,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         if (hasPurpose) {
             idleElapsed = 0f;
         } else {
-            idleElapsed += 0.3f;
+            idleElapsed += stepElapsed;
         }
 
         if (!AIUtils.canUseSystemThisFrame(ship)) {
@@ -173,20 +177,31 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         if (escortTarget == null || escortTarget.getLocation() == null) {
             return;
         }
-        boolean isStrike = ship.getVariant() != null
-                && ship.getVariant().getHullVariantId().toLowerCase().contains("strike");
-        float sideSign = (getAlliedRelayIndex(owner, ship.getLocation()) % 2 == 0) ? 1f : -1f;
-        float dist = escortTarget.getCollisionRadius() + ship.getCollisionRadius() + (isStrike ? 130f : 180f);
-        float angle = isStrike
+        boolean isFlanker = isFlankLoadout(ship);
+        float sideSign = (getAlliedRelayIndex(owner, null) % 2 == 0) ? 1f : -1f;
+        float dist = escortTarget.getCollisionRadius() + ship.getCollisionRadius() + (isFlanker ? 130f : 180f);
+        float angle = isFlanker
                 ? escortTarget.getFacing() + sideSign * 75f
                 : escortTarget.getFacing() + 180f + sideSign * 28f;
         Vector2f slotPos = MathUtils.getPointOnCircumference(escortTarget.getLocation(), dist, angle);
 
         flags.setFlag(AIFlags.ESCORT_OTHER_SHIP, 1.0f, escortTarget);
-        if (!isStrike) {
+        if (!isFlanker) {
             flags.setFlag(AIFlags.TIMID_ESCORT, 1.0f);
         }
         flags.setFlag(AIFlags.MOVEMENT_DEST, 1.0f, slotPos);
+    }
+
+    private static boolean isFlankLoadout(ShipAPI ship) {
+        if (ship.getCaptain() != null && ship.getCaptain().getPersonalityAPI() != null) {
+            String p = ship.getCaptain().getPersonalityAPI().getId();
+            if ("aggressive".equals(p) || "reckless".equals(p)) {
+                return true;
+            }
+        }
+        return ship.getVariant() != null
+                && (ship.getVariant().hasHullMod("unstable_injector")
+                || ship.getVariant().hasHullMod("safetyoverrides"));
     }
 
     private ShipAPI pickFleetSupplyTarget(int owner) {
@@ -230,7 +245,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             }
             return a.getId().compareTo(b.getId());
         });
-        int relayIdx = getAlliedRelayIndex(owner, ship.getLocation());
+        int relayIdx = getAlliedRelayIndex(owner, null);
         return candidates.get(relayIdx % candidates.size());
     }
 
@@ -251,7 +266,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
             }
             ShipSystemAPI sys = other.getSystem();
             if (sys != null && AEECMRelayStats.SYSTEM_ID.equals(sys.getId())
-                    && Misc.getDistance(other.getLocation(), refLoc) <= SUPPLICANT_SEARCH_RANGE) {
+                    && (refLoc == null || Misc.getDistance(other.getLocation(), refLoc) <= SUPPLICANT_SEARCH_RANGE)) {
                 siblings.add(other);
             }
         }

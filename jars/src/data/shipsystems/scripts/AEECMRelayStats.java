@@ -285,6 +285,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         Map<ShipAPI, Set<String>> sourcesMap = getMap(engine, JAM_SOURCES_KEY);
         for (ShipAPI prev : jammed) removeJamSource(sourcesMap, prev, shipId);
         jammed.clear();
+        jamTimer.forceIntervalElapsed();
     }
 
     private static void removeJamSource(Map<ShipAPI, Set<String>> sourcesMap, ShipAPI target, String sourceId) {
