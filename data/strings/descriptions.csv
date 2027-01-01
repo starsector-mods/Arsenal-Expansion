@@ -66,7 +66,7 @@ ae_assaultpulser,WEAPON,"Fires long barrages of energy bolts, pelting targets wi
 ae_miniflak,WEAPON,"A small flak cannon, able to easily splash incoming missiles and light interceptors. Somewhat slower turn rate than most point-defense weapons.",Point Defense,,,,
 ae_miningcharge,WEAPON,"A launcher for dumbfire mining charges. Highly effective at deep-space mining, and performs acceptably as improvised anti-ship bombs.",Strike,,,,
 ae_artillery,WEAPON,Fires a long spray of kinetic ordnance that can pressure shields and deal hull damage. Mostly negated by armor.,Fire Support,,,,
-ae_pulserocket,WEAPON,"Fires a salvo of fast energy rockets that disable systems and pressure shields, with a chance to arc on hull or armor hits. Almost impossible to shoot down.",Pressure,,,,
+ae_pulserocket,WEAPON,"Fires a salvo of fast, lightly guided energy rockets that disable systems and pressure shields, with a chance to arc on hull or armor hits. Almost impossible to shoot down.",Pressure,,,,
 ae_willow,WEAPON,Interceptor missile launcher with fast-moving munitions. Tracks and eliminates enemy missiles before moving on to larger targets.,Point Defense,,,,
 ae_autoblaster,WEAPON,"Automatic blaster with a quick fire rate and respectable range for its size. Poor accuracy results in lackluster performance against small targets.
 

@@ -1,7 +1,7 @@
 {
     "id": "ae_pulse_rocket",
     "specClass": "missile",
-    "missileType": "ROCKET",
+    "missileType": "MISSILE",
     "onHitEffect": "com.fs.starfarer.api.impl.combat.IonCannonOnHitEffect",
     "sprite": "graphics/missiles/bomblet0.png",
     "size": [
@@ -42,10 +42,10 @@
         ]
     },
     "engineSpec": {
-        "turnAcc": 2,
-        "turnRate": 2,
+        "turnAcc": 90,
+        "turnRate": 30,
         "acc": 1000,
-        "dec": 10
+        "dec": 250
     },
     "engineSlots": [
         {
