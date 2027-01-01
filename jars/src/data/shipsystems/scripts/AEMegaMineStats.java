@@ -29,30 +29,31 @@ import java.util.List;
 
 /**
  * Low-Tech Mega Mine system (ae_mega_mine) for the right-click defense slot:
- * deploys a single heavy 1200-HP Mega Mine at the cursor (or AI target) with a
- * Low-Tech cordite-smoke, amber shockwave, and ordnance-spark burst. After a 1.2s
- * arming delay, it triggers when an enemy ship enters 160su (or at the end of its
- * 8.0s fuse), winding up for 0.75s before detonating in a 1200-HE blast with no friendly fire.
+ * deploys a single heavy 1200-HP Mega Mine (96su visual / 48su collision) at the cursor
+ * or AI target with cordite-smoke, amber shockwave, and ordnance-spark burst. After a 1.6s
+ * arming delay, it triggers when an enemy ship enters 160su (or at the end of its 10.0s fuse),
+ * escalating smoothly over a 1.8s windup before detonating in a 1200-HE blast (420su radius)
+ * with layered shockwave VFX and no friendly fire.
  */
 public class AEMegaMineStats extends BaseShipSystemScript {
 
     public static final String MINE_WEAPON_ID = "ae_mega_mine_launcher";
 
     public static final float MINE_RANGE = 1000f;
-    public static final float MIN_SPAWN_DIST = 85f;
-    public static final float MIN_SPAWN_DIST_FRIGATE = 115f;
-    public static final float FADE_IN_TIME = 0.45f;
+    public static final float MIN_SPAWN_DIST = 95f;
+    public static final float MIN_SPAWN_DIST_FRIGATE = 125f;
+    public static final float FADE_IN_TIME = 0.55f;
 
-    public static final float MEGA_ARM_TIME = 1.20f;
+    public static final float MEGA_ARM_TIME = 1.60f;
     public static final float MEGA_TRIGGER_RANGE = 160f;
-    public static final float MEGA_WINDUP_TIME = 0.75f;
-    public static final float MEGA_MAX_FUSE_TIME = 8.0f;
+    public static final float MEGA_WINDUP_TIME = 1.80f;
+    public static final float MEGA_MAX_FUSE_TIME = 10.0f;
     public static final float MEGA_DAMAGE = 1200f;
     public static final float MEGA_RUPTURE_DAMAGE = 350f;
-    public static final float MEGA_BLAST_RADIUS = 360f;
-    public static final float MEGA_CORE_RADIUS = 220f;
-    public static final float MEGA_IDLE_SPIN = 45f;
-    public static final float MEGA_WINDUP_SPIN = 260f;
+    public static final float MEGA_BLAST_RADIUS = 420f;
+    public static final float MEGA_CORE_RADIUS = 250f;
+    public static final float MEGA_IDLE_SPIN = 35f;
+    public static final float MEGA_WINDUP_SPIN = 340f;
 
     private static final String FIRED_KEY_PREFIX = "ae_mega_mine_fired_";
     private static final Color JITTER_COLOR = new Color(255, 140, 50, 85);
@@ -267,8 +268,10 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         return new BaseEveryFrameCombatPlugin() {
             float elapsed = 0f;
             float windupRemaining = -1f;
+            float pulseCooldown = 0f;
+            float emberCooldown = 0f;
             boolean armedCuePlayed = false;
-            boolean warnTick2 = false;
+            boolean climaxCuePlayed = false;
 
             @Override
             public void advance(float amount, List<InputEventAPI> events) {
@@ -305,22 +308,78 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                 // Arming lock-in pulse
                 if (!armedCuePlayed && elapsed >= MEGA_ARM_TIME) {
                     armedCuePlayed = true;
-                    engine.addHitParticle(lastLoc, ZERO_VEL, 230f, 0.55f, 0.22f, ARM_FLASH_COLOR);
+                    engine.addHitParticle(lastLoc, ZERO_VEL, 260f, 0.55f, 0.28f, ARM_FLASH_COLOR);
                 }
 
-                // Active windup countdown
+                // Active smooth windup countdown (1.8s eased spin, color, ring pulses, embers -> climax flash)
                 if (windupRemaining >= 0f) {
                     windupRemaining -= amount;
-                    float w = 1f - Math.max(0f, windupRemaining / MEGA_WINDUP_TIME);
-                    float spin = MEGA_IDLE_SPIN + (MEGA_WINDUP_SPIN - MEGA_IDLE_SPIN) * w;
+                    float w = Math.max(0f, Math.min(1f, 1f - windupRemaining / MEGA_WINDUP_TIME));
+                    float ease = w * w * (3f - 2f * w);
+                    float spin = MEGA_IDLE_SPIN + (MEGA_WINDUP_SPIN - MEGA_IDLE_SPIN) * ease;
                     mine.setAngularVelocity(spinSign * spin);
-                    mine.setJitter(this, WARN_COLOR, 0.35f + 0.65f * w, 6, 3f + 15f * w);
 
-                    if (!warnTick2 && windupRemaining <= MEGA_WINDUP_TIME * 0.38f) {
-                        warnTick2 = true;
-                        engine.addHitParticle(lastLoc, ZERO_VEL, 200f, 0.75f, 0.16f, WARN_COLOR);
-                        Global.getSoundPlayer().playSound("launch_flare_1", 0.98f, 0.95f, lastLoc, ZERO_VEL);
+                    // Smoothly shift color from warm amber -> hot orange-red -> white-hot in final moments
+                    Color windupColor = blendColor(
+                            w < 0.72f ? ARM_FLASH_COLOR : WARN_COLOR,
+                            w < 0.72f ? WARN_COLOR : SHOCKWAVE_CORE_COLOR,
+                            w < 0.72f ? (w / 0.72f) : ((w - 0.72f) / 0.28f)
+                    );
+                    float jitterLevel = 0.14f + 0.86f * ease;
+                    float jitterRange = 4f + 22f * ease;
+                    int jitterCopies = 4 + Math.round(6f * ease);
+                    mine.setJitter(this, windupColor, jitterLevel, jitterCopies, jitterRange);
+
+                    // Accelerating rhythmic warning pulses (0.42s -> 0.11s)
+                    pulseCooldown -= amount;
+                    if (pulseCooldown <= 0f) {
+                        pulseCooldown = 0.42f - 0.31f * ease;
+                        float pitch = 0.72f + 0.56f * ease;
+                        float vol = 0.58f + 0.36f * ease;
+                        Global.getSoundPlayer().playSound("launch_flare_1", pitch, vol, lastLoc, ZERO_VEL);
+                        engine.addHitParticle(lastLoc, ZERO_VEL, 180f + 160f * ease, 0.45f + 0.4f * ease, 0.22f, windupColor);
+                        if (MagicRender.screenCheck(0.25f, lastLoc)) {
+                            SpriteAPI pulseRing = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+                            if (pulseRing != null) {
+                                float startSize = 110f + 70f * ease;
+                                float growth = 420f + 260f * ease;
+                                MagicRender.battlespace(
+                                        pulseRing,
+                                        new Vector2f(lastLoc),
+                                        new Vector2f(),
+                                        new Vector2f(startSize, startSize),
+                                        new Vector2f(growth, growth),
+                                        MathUtils.getRandomNumberInRange(0f, 360f),
+                                        spinSign * (40f + 80f * ease),
+                                        Misc.scaleAlpha(windupColor, 0.45f + 0.35f * ease),
+                                        true,
+                                        0.04f,
+                                        0.06f,
+                                        Math.max(0.16f, 0.34f - 0.14f * ease)
+                                );
+                            }
+                        }
                     }
+
+                    // Smooth venting sparks / heat glow escalating past 30% windup
+                    if (w > 0.30f) {
+                        emberCooldown -= amount;
+                        if (emberCooldown <= 0f) {
+                            emberCooldown = 0.09f - 0.055f * ease;
+                            float a = MathUtils.getRandomNumberInRange(0f, 360f);
+                            float spd = MathUtils.getRandomNumberInRange(65f, 165f) * (0.6f + 0.6f * ease);
+                            Vector2f pos = MathUtils.getPointOnCircumference(lastLoc, MathUtils.getRandomNumberInRange(18f, 44f), a);
+                            Vector2f vel = MathUtils.getPointOnCircumference(new Vector2f(), spd, a);
+                            engine.addHitParticle(pos, vel, MathUtils.getRandomNumberInRange(7f, 14f), 0.85f, 0.28f, windupColor);
+                        }
+                    }
+
+                    // Final 0.22s bright white-hot swell right before detonation
+                    if (!climaxCuePlayed && windupRemaining <= 0.22f) {
+                        climaxCuePlayed = true;
+                        engine.addSmoothParticle(lastLoc, ZERO_VEL, 380f, 0.85f, 0.08f, 0.24f, SHOCKWAVE_CORE_COLOR);
+                    }
+
                     if (windupRemaining <= 0f) {
                         engine.removePlugin(this);
                         detonateMegaMine(engine, source, mine, lastLoc, true);
@@ -334,11 +393,20 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                 if (elapsed >= MEGA_ARM_TIME
                         && (hasEnemyShipInRange(engine, owner, mine, lastLoc) || elapsed >= MEGA_MAX_FUSE_TIME)) {
                     windupRemaining = MEGA_WINDUP_TIME;
-                    engine.addHitParticle(lastLoc, ZERO_VEL, 340f, 0.55f, 0.24f, WARN_COLOR);
-                    Global.getSoundPlayer().playSound("launch_flare_1", 0.78f, 0.90f, lastLoc, ZERO_VEL);
+                    pulseCooldown = 0f;
+                    emberCooldown = 0f;
                 }
             }
         };
+    }
+
+    private static Color blendColor(Color a, Color b, float t) {
+        float c = Math.max(0f, Math.min(1f, t));
+        int r = Math.round(a.getRed() + (b.getRed() - a.getRed()) * c);
+        int g = Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * c);
+        int bl = Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * c);
+        int al = Math.round(a.getAlpha() + (b.getAlpha() - a.getAlpha()) * c);
+        return new Color(r, g, bl, al);
     }
 
     private boolean hasEnemyShipInRange(CombatEngineAPI engine, int owner, MissileAPI mine, Vector2f loc) {
@@ -406,7 +474,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         if (loc == null) {
             return;
         }
-        float s = fullBlast ? 1.0f : 0.55f;
+        float s = fullBlast ? 1.17f : 0.60f;
 
         // White-hot core flash
         engine.addHitParticle(loc, ZERO_VEL, 420f * s, 1.0f, 0.08f, 0.30f * s + 0.1f, SHOCKWAVE_CORE_COLOR);

@@ -71,7 +71,7 @@ public class AEMegaMineAI implements ShipSystemAIScript {
         }
         for (MissileAPI m : engine.getMissiles()) {
             if (m != null && m.getOwner() == owner && "ae_mega_mine".equals(m.getProjectileSpecId())
-                    && Misc.getDistance(m.getLocation(), lead) < 260f) {
+                    && Misc.getDistance(m.getLocation(), lead) < 320f) {
                 return;
             }
         }
