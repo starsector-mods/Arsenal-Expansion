@@ -47,7 +47,10 @@ public class AEMegaMineAI implements ShipSystemAIScript {
     @Override
     public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
         this.ship = ship;
-        this.system = system;
+        // Starsector's SpecStore/M.createSystemAI always passes ship.getSystem() to CUSTOM AI scripts,
+        // even when ae_mega_mine is mounted in the right-click phaseCloak slot.
+        ShipSystemAPI cloak = ship != null ? ship.getPhaseCloak() : null;
+        this.system = (cloak != null && "ae_mega_mine".equals(cloak.getId())) ? cloak : system;
         this.flags = flags;
         this.engine = engine;
     }
