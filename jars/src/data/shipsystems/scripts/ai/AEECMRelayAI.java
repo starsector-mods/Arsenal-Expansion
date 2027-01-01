@@ -78,8 +78,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         float fluxLevel = ship.getFluxLevel();
         boolean hasHost = AESympatheticSubsystemsScript.findActiveRelayHost(
                 engine, ship, AEECMRelayStats.RELAY_LINK_RANGE) != null;
-        float activeRange = hasHost ? AEECMRelayStats.LINKED_RANGE : AEECMRelayStats.RANGE;
-        float scanRange = activeRange + THREAT_BUFFER;
+        float scanRange = AEECMRelayStats.RANGE + THREAT_BUFFER;
 
         int hostileMissiles = 0;
         boolean heavyMissile = false;
@@ -101,10 +100,9 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         boolean hasEnemies = !AIUtils.getNearbyEnemies(ship, scanRange).isEmpty();
         boolean enemiesInBattle = hasEnemies || !AIUtils.getNearbyEnemies(ship, ENGAGEMENT_CHECK_RANGE).isEmpty();
         boolean allyRelayNearby = hasNearbyAlliedRelay(owner);
-        boolean canRelay = hasHost && hasNearbyAlliedShip(owner, activeRange);
         boolean linkInCombat = hasHost && enemiesInBattle;
 
-        boolean hasPurpose = anyMissile || hasEnemies || (canRelay && enemiesInBattle) || linkInCombat;
+        boolean hasPurpose = linkInCombat || (!hasHost && (anyMissile || hasEnemies));
         if (hasPurpose) {
             idleElapsed = 0f;
         } else {
@@ -116,12 +114,12 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         }
 
         if (!active) {
-            float maxOnFlux = urgentMissile ? 0.88f : (canRelay || allyRelayNearby || linkInCombat ? 0.78f : 0.72f);
-            if (fluxLevel < maxOnFlux && (urgentMissile || hasEnemies || anyMissile || (canRelay && enemiesInBattle) || linkInCombat)) {
+            float maxOnFlux = (!hasHost && urgentMissile) ? 0.88f : (allyRelayNearby || linkInCombat ? 0.78f : 0.72f);
+            if (fluxLevel < maxOnFlux && (linkInCombat || (!hasHost && (urgentMissile || hasEnemies || anyMissile)))) {
                 ship.useSystem();
             }
         } else {
-            float maxKeepFlux = urgentMissile ? 0.92f : (canRelay || linkInCombat ? 0.88f : 0.85f);
+            float maxKeepFlux = (!hasHost && urgentMissile) ? 0.92f : (linkInCombat ? 0.88f : 0.85f);
             if (fluxLevel > maxKeepFlux || idleElapsed >= IDLE_GRACE_SECONDS) {
                 idleElapsed = 0f;
                 ship.useSystem();
@@ -260,19 +258,6 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         siblings.sort(Comparator.comparing(ShipAPI::getId));
         int idx = siblings.indexOf(ship);
         return idx >= 0 ? idx : 0;
-    }
-
-    private boolean hasNearbyAlliedShip(int owner, float range) {
-        for (ShipAPI other : engine.getShips()) {
-            if (other == null || other == ship || other.getOwner() != owner || !other.isAlive() || other.isHulk()
-                    || other.isFighter() || other.isDrone() || other.isShuttlePod() || other.getLocation() == null) {
-                continue;
-            }
-            if (Misc.getDistance(ship.getLocation(), other.getLocation()) <= range) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private boolean hasNearbyAlliedRelay(int owner) {
