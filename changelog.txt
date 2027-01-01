@@ -1,11 +1,11 @@
 Version 1.5.8 (WIP - January 1 2027)
 - Theseus - renamed to Command Battlecruiser:
 	- Replaced ECM Package with Enhanced ECM Suite (fleet ECM/ECCM, EMP resistance, sensor/sight/nav boosts, CP recovery, and periodic missile spoofing)
-	- Increased Sympathetic Subsystems flux upkeep with stronger allied bonuses and non-stacking tracking
+	- Rebalanced Sympathetic Subsystems flux upkeep (5%/s > 2.5%/s), added +10% flux dissipation and turn rate bonuses for allies (helps shieldless ships too), and improved AI posture/flux handling
 - Clio - reworked into ECM Frigate:
 	- Added visible ECM Node (+1% fleet ECM rating)
 	- Replaced Sympathetic Subsystems with ECM Relay Node: jams enemies and disrupts/detonates guided missiles on its own, or links to an active Theseus to expand its field and unlock hostile guided-missile overload detonation (20% at 1 Clio, up to 40% at 5)
-	- Updated AI to escort behind active Theseuses and spread across nearby fleet ships when unlinked
+	- Lowered relay flux upkeep (3.5%/s > 2%/s) and updated AI to escort behind active Theseuses, spread across nearby fleet ships when unlinked, and disengage safely when damaged or high-flux
 - Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
 - Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother detonation countdown, shockwave VFX, and smarter target/retreat AI (also manages engage/retreat posture on shieldless Vanquish hulls)
 - Scrapper - added built-in Reinforced Bulkheads (4 > 5 DP), filled Escort OP, and gave Scrapper (D) distinct Raider and Junk loadouts

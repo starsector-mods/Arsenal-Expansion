@@ -76,7 +76,10 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         sinceCheck = 0f;
 
         int owner = ship.getOwner();
-        updateSupplicantPositioning(owner);
+        boolean retreating = updateSurvivalPosture(owner);
+        if (!retreating) {
+            updateSupplicantPositioning(owner);
+        }
 
         boolean active = system.isActive();
         float fluxLevel = ship.getFluxLevel();
@@ -106,7 +109,7 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         boolean allyRelayNearby = hasNearbyAlliedRelay(owner);
         boolean linkInCombat = hasHost && enemiesInBattle;
 
-        boolean hasPurpose = linkInCombat || (!hasHost && (anyMissile || hasEnemies));
+        boolean hasPurpose = !retreating && (linkInCombat || (!hasHost && (anyMissile || hasEnemies)));
         if (hasPurpose) {
             idleElapsed = 0f;
         } else {
@@ -118,17 +121,48 @@ public class AEECMRelayAI implements ShipSystemAIScript {
         }
 
         if (!active) {
-            float maxOnFlux = (!hasHost && urgentMissile) ? 0.88f : (allyRelayNearby || linkInCombat ? 0.78f : 0.72f);
+            if (retreating && !urgentMissile) {
+                return;
+            }
+            float maxOnFlux = (!hasHost && urgentMissile) ? 0.72f : (allyRelayNearby || linkInCombat ? 0.65f : 0.58f);
             if (fluxLevel < maxOnFlux && (linkInCombat || (!hasHost && (urgentMissile || hasEnemies || anyMissile)))) {
                 ship.useSystem();
             }
         } else {
-            float maxKeepFlux = (!hasHost && urgentMissile) ? 0.92f : (linkInCombat ? 0.88f : 0.85f);
-            if (fluxLevel > maxKeepFlux || idleElapsed >= IDLE_GRACE_SECONDS) {
+            float maxKeepFlux = (!hasHost && urgentMissile) ? 0.82f : (linkInCombat ? 0.78f : 0.75f);
+            if (fluxLevel > maxKeepFlux || (retreating && !urgentMissile) || idleElapsed >= IDLE_GRACE_SECONDS) {
                 idleElapsed = 0f;
                 ship.useSystem();
             }
         }
+    }
+
+    private boolean updateSurvivalPosture(int owner) {
+        float hull = ship.getHullLevel();
+        float flux = ship.getFluxLevel();
+        boolean shouldRetreat = hull < 0.45f
+                || flux > 0.80f
+                || (hull < 0.65f && flux > 0.65f);
+
+        if (flags != null && ship.getShipAI() != null && !hasPlayerAssignment(owner)) {
+            if (shouldRetreat) {
+                flags.setFlag(AIFlags.BACKING_OFF, 0.7f);
+                flags.setFlag(AIFlags.DO_NOT_PURSUE, 0.7f);
+                if (hull < 0.35f || flux > 0.85f) {
+                    flags.setFlag(AIFlags.RUN_QUICKLY, 0.7f);
+                }
+            }
+        }
+        return shouldRetreat || (flags != null && (flags.hasFlag(AIFlags.BACKING_OFF) || flags.hasFlag(AIFlags.RUN_QUICKLY)));
+    }
+
+    private boolean hasPlayerAssignment(int owner) {
+        CombatFleetManagerAPI fm = engine.getFleetManager(owner);
+        if (fm != null) {
+            CombatTaskManagerAPI tm = fm.getTaskManager(false);
+            return tm != null && tm.getAssignmentFor(ship) != null;
+        }
+        return false;
     }
 
     /**
@@ -138,15 +172,8 @@ public class AEECMRelayAI implements ShipSystemAIScript {
      * Always respects explicit player task assignments.
      */
     private void updateSupplicantPositioning(int owner) {
-        if (flags == null || ship.getShipAI() == null) {
+        if (flags == null || ship.getShipAI() == null || hasPlayerAssignment(owner)) {
             return;
-        }
-        CombatFleetManagerAPI fm = engine.getFleetManager(owner);
-        if (fm != null) {
-            CombatTaskManagerAPI tm = fm.getTaskManager(false);
-            if (tm != null && tm.getAssignmentFor(ship) != null) {
-                return;
-            }
         }
 
         ShipAPI activeTheseus = AESympatheticSubsystemsScript.findActiveRelayHost(

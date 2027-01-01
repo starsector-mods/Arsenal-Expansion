@@ -342,6 +342,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         MutableShipStatsAPI s = target.getMutableStats();
         s.getMaxSpeed().modifyFlat(SHARED_BUFF_KEY, 20f);
         s.getZeroFluxSpeedBoost().modifyFlat(SHARED_BUFF_KEY, -20f);
+        s.getMaxTurnRate().modifyPercent(SHARED_BUFF_KEY, 10f);
+        s.getFluxDissipation().modifyPercent(SHARED_BUFF_KEY, 10f);
         s.getShieldDamageTakenMult().modifyMult(SHARED_BUFF_KEY, 0.85f);
         s.getShieldUpkeepMult().modifyMult(SHARED_BUFF_KEY, 0.7f);
         s.getPhaseCloakActivationCostBonus().modifyMult(SHARED_BUFF_KEY, 0.7f);
@@ -353,6 +355,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         MutableShipStatsAPI s = target.getMutableStats();
         s.getMaxSpeed().unmodify(SHARED_BUFF_KEY);
         s.getZeroFluxSpeedBoost().unmodify(SHARED_BUFF_KEY);
+        s.getMaxTurnRate().unmodify(SHARED_BUFF_KEY);
+        s.getFluxDissipation().unmodify(SHARED_BUFF_KEY);
         s.getShieldDamageTakenMult().unmodify(SHARED_BUFF_KEY);
         s.getShieldUpkeepMult().unmodify(SHARED_BUFF_KEY);
         s.getPhaseCloakActivationCostBonus().unmodify(SHARED_BUFF_KEY);
