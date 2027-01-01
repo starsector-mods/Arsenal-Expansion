@@ -33,7 +33,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     public static final float RANGE = 950f;
     public static final float RANGE_PER_LINKED_CLIO = 65f;
     public static final int MAX_LINKED_CLIOS = 5;
-    public static final int DETONATE_BASE_PCT = 5;
+    public static final int DETONATE_BASE_PCT = 10;
     public static final int DETONATE_STEP_PCT = 5;
     private static final float RING_SPRITE_RATIO = 512f / 492f;
     private static final float PULSE_START_DIAMETER = 260f;
@@ -290,7 +290,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
         int owner = ship.getOwner();
         float maxDist = range + ship.getCollisionRadius();
-        int chancePct = DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios; // 10% at 1 Clio, +5% each up to 30% at 5
+        int chancePct = DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios; // 15% at 1 Clio, +5% each up to 35% at 5
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null
@@ -301,7 +301,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             if (chancePct > prevPct) {
                 detTiers.put(m, chancePct);
                 if (Math.random() < (chancePct - prevPct) * 0.01f) {
-                    AEECMRelayStats.detonateMissile(engine, m);
+                    AEECMRelayStats.detonateMissile(engine, ship, m);
                 }
             }
         }

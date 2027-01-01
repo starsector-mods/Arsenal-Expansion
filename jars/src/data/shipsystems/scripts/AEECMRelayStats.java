@@ -50,8 +50,9 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final Color TETHER_FRINGE = new Color(75, 185, 255, 130);
     private static final Color TETHER_CORE = new Color(190, 240, 255, 185);
     private static final Color SPOOF_SPARK = new Color(130, 225, 255, 215);
-    private static final Color OVERLOAD_FLASH = new Color(255, 215, 125, 235);
-    private static final Color OVERLOAD_RING = new Color(125, 230, 255, 185);
+    private static final Color OVERLOAD_FLASH = new Color(135, 230, 255, 245);
+    private static final Color OVERLOAD_RING = new Color(95, 215, 255, 220);
+    private static final Color OVERLOAD_ARC_CORE = new Color(220, 248, 255, 255);
     private static final Vector2f ZERO = new Vector2f();
 
     private final Set<ShipAPI> jammed = new HashSet<>();
@@ -204,7 +205,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             if (chancePct > prevPct) {
                 detTiers.put(m, chancePct);
                 if (Math.random() < (chancePct - prevPct) * 0.01f) {
-                    detonateMissile(engine, m);
+                    detonateMissile(engine, ship, m);
                     continue;
                 }
             }
@@ -224,19 +225,27 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
     }
 
-    public static void detonateMissile(CombatEngineAPI engine, MissileAPI m) {
+    public static void detonateMissile(CombatEngineAPI engine, ShipAPI source, MissileAPI m) {
         Vector2f loc = new Vector2f(m.getLocation());
+        if (source != null && source.getLocation() != null && MagicRender.screenCheck(0.25f, loc)) {
+            float dir = Misc.getAngleInDegrees(source.getLocation(), loc);
+            float edge = Math.max(24f, source.getCollisionRadius() * 0.65f);
+            Vector2f from = new Vector2f(
+                    source.getLocation().x + (float) Math.cos(Math.toRadians(dir)) * edge,
+                    source.getLocation().y + (float) Math.sin(Math.toRadians(dir)) * edge);
+            engine.spawnEmpArcVisual(from, source, loc, null, 12f, OVERLOAD_RING, OVERLOAD_ARC_CORE);
+        }
         engine.removeEntity(m);
         if (MagicRender.screenCheck(0.2f, loc)) {
-            engine.spawnExplosion(loc, ZERO, OVERLOAD_FLASH, 110f, 0.42f);
-            engine.addHitParticle(loc, ZERO, 92f, 1.0f, 0.28f, OVERLOAD_FLASH);
+            engine.spawnExplosion(loc, ZERO, OVERLOAD_FLASH, 115f, 0.42f);
+            engine.addHitParticle(loc, ZERO, 98f, 1.0f, 0.28f, OVERLOAD_ARC_CORE);
             SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
             if (ring != null) {
                 MagicRender.battlespace(ring, loc, new Vector2f(), new Vector2f(28f, 28f),
-                        new Vector2f(290f, 290f), 0f, 0f, OVERLOAD_RING, true, 0.02f, 0.04f, 0.26f);
+                        new Vector2f(310f, 310f), 0f, 0f, OVERLOAD_RING, true, 0.02f, 0.04f, 0.28f);
             }
         }
-        Global.getSoundPlayer().playSound("explosion_missile", 1.15f, 0.75f, loc, ZERO);
+        Global.getSoundPlayer().playSound("explosion_missile", 1.25f, 0.78f, loc, ZERO);
     }
 
     public static int countActiveLinkedRelays(CombatEngineAPI engine, ShipAPI host) {
