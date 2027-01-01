@@ -7,7 +7,7 @@ Version 1.5.8 (WIP - January 1 2027)
 	- Replaced Sympathetic Subsystems with ECM Relay Node: jams enemies and disrupts/detonates guided missiles on its own, or links to an active Theseus to expand its field and unlock hostile guided-missile overload detonation (20% at 1 Clio, up to 40% at 5)
 	- Updated AI to escort behind active Theseuses and spread across nearby fleet ships when unlinked
 - Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
-- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother detonation countdown and shockwave VFX
+- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother detonation countdown, shockwave VFX, and smarter target/retreat AI (also manages engage/retreat posture on shieldless Vanquish hulls)
 - Scrapper - added built-in Reinforced Bulkheads (4 > 5 DP), filled Escort OP, and gave Scrapper (D) distinct Raider and Junk loadouts
 
 Version 1.5.7 (December 31 2026)
