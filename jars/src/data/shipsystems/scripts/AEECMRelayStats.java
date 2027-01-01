@@ -72,6 +72,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final String SPOOF_TIMER_PREFIX = "ae_ecm_relay_spoof_";
     private static final String SPOOFED_MISSILES_KEY = "ae_ecm_relay_spoofed_global";
     private static final String DET_CHECKED_MISSILES_KEY = "ae_ecm_relay_det_tiers_global";
+    private static final String LINK_BLEND_PREFIX = "ae_ecm_relay_blend_";
+    private static final String LAST_HOST_PREFIX = "ae_ecm_relay_host_";
 
     @SuppressWarnings("unchecked")
     private static Map<ShipAPI, Set<String>> getJamSourcesMap(CombatEngineAPI engine) {
@@ -126,18 +128,44 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             return;
         }
 
+        float dt = engine.getElapsedInLastFrame();
         ShipAPI host = AESympatheticSubsystemsScript.findActiveRelayHost(engine, ship, RELAY_LINK_RANGE);
         boolean isLinked = host != null;
 
-        if (state == State.ACTIVE || state == State.IN) {
-            float dt = engine.getElapsedInLastFrame();
+        // Smooth 0 <-> 1 blend for attaching/detaching transition (no 1-frame snap)
+        String blendKey = LINK_BLEND_PREFIX + shipId;
+        String lastHostKey = LAST_HOST_PREFIX + shipId;
+        Object prevBlendObj = engine.getCustomData().get(blendKey);
+        float linkBlend = prevBlendObj instanceof Float ? (Float) prevBlendObj : (isLinked ? 1f : 0f);
+        linkBlend += ((isLinked ? 1f : 0f) - linkBlend) * (1f - (float) Math.exp(-6.0 * dt));
+        if (linkBlend < 0.005f) linkBlend = 0f;
+        if (linkBlend > 0.995f) linkBlend = 1f;
+        engine.getCustomData().put(blendKey, linkBlend);
+
+        ShipAPI tetherHost = host;
+        if (isLinked) {
+            engine.getCustomData().put(lastHostKey, host);
+        } else if (linkBlend > 0.01f) {
+            Object saved = engine.getCustomData().get(lastHostKey);
+            if (saved instanceof ShipAPI && ((ShipAPI) saved).isAlive()) {
+                tetherHost = (ShipAPI) saved;
+            }
+        } else {
+            engine.getCustomData().remove(lastHostKey);
+        }
+
+        float sysAlpha = Math.max(0f, Math.min(1f, effectLevel));
+        if (state == State.ACTIVE || state == State.IN || state == State.OUT) {
+            float easeBlend = linkBlend * linkBlend * (3f - 2f * linkBlend);
+            float ringDia = RING_DIAMETER + (MERGED_HALO_DIAMETER - RING_DIAMETER) * easeBlend;
+            float shrink = -50f + (-12f - (-50f)) * easeBlend;
+            Color ringColor = Misc.scaleAlpha(isLinked ? LINKED_BOUNDARY_COLOR : JAM_BOUNDARY_COLOR, sysAlpha);
+
             IntervalUtil ringTimer = getTimer(engine, RING_TIMER_PREFIX + shipId, 0.85f, 0.95f, true);
             ringTimer.advance(dt);
-            if (ringTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+            if (ringTimer.intervalElapsed() && sysAlpha > 0.05f && MagicRender.screenCheck(0.15f, ship.getLocation())) {
                 SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
                 if (ring != null) {
-                    float ringDia = isLinked ? MERGED_HALO_DIAMETER : RING_DIAMETER;
-                    float shrink = isLinked ? -12f : -50f;
                     MagicRender.objectspace(
                             ring,
                             ship,
@@ -148,7 +176,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                             0f,
                             24f,
                             false,
-                            isLinked ? LINKED_BOUNDARY_COLOR : JAM_BOUNDARY_COLOR,
+                            ringColor,
                             true,
                             0.35f,
                             0.25f,
@@ -158,7 +186,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 }
             }
 
-            if (!isLinked) {
+            float pulseAlpha = (1f - easeBlend) * sysAlpha;
+            if (pulseAlpha > 0.05f) {
                 IntervalUtil pulseTimer = getTimer(engine, PULSE_TIMER_PREFIX + shipId, 1.05f, 1.20f, true);
                 pulseTimer.advance(dt);
                 if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
@@ -174,7 +203,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                                 (float) Math.random() * 360f,
                                 45f,
                                 false,
-                                JAM_PULSE_COLOR,
+                                Misc.scaleAlpha(JAM_PULSE_COLOR, pulseAlpha),
                                 true,
                                 0.18f,
                                 0.12f,
@@ -183,8 +212,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                         );
                     }
                 }
-            } else {
-                renderRelayTether(engine, ship, host);
+            }
+
+            float tetherAlpha = easeBlend * sysAlpha;
+            if (tetherHost != null && tetherAlpha > 0.02f) {
+                renderRelayTether(engine, ship, tetherHost, tetherAlpha);
             }
         }
 
@@ -201,7 +233,6 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             }
 
             // Detached: run Clio's own 600su jamming & missile-disruption aura
-            float dt = engine.getElapsedInLastFrame();
             List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, RANGE);
             Set<ShipAPI> currentEnemies = new HashSet<>(enemies);
             for (ShipAPI enemy : currentEnemies) {
@@ -226,7 +257,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
     }
 
-    private void renderRelayTether(CombatEngineAPI engine, ShipAPI clio, ShipAPI host) {
+    private void renderRelayTether(CombatEngineAPI engine, ShipAPI clio, ShipAPI host, float alpha) {
         if (clio.getLocation() == null || host.getLocation() == null) {
             return;
         }
@@ -242,7 +273,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             return;
         }
         float angle = Misc.getAngleInDegrees(a, b);
-        float pulse = 0.78f + 0.22f * (float) Math.sin(engine.getTotalElapsedTime(false) * 6.0);
+        float pulse = (0.78f + 0.22f * (float) Math.sin(engine.getTotalElapsedTime(false) * 6.0)) * alpha;
         Color fringe = Misc.scaleAlpha(TETHER_FRINGE_COLOR, pulse);
         Color core = Misc.scaleAlpha(TETHER_CORE_COLOR, pulse);
 
@@ -461,6 +492,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         engine.getCustomData().remove(RING_TIMER_PREFIX + shipId);
         engine.getCustomData().remove(PULSE_TIMER_PREFIX + shipId);
         engine.getCustomData().remove(SPOOF_TIMER_PREFIX + shipId);
+        engine.getCustomData().remove(LINK_BLEND_PREFIX + shipId);
+        engine.getCustomData().remove(LAST_HOST_PREFIX + shipId);
     }
 
     @Override

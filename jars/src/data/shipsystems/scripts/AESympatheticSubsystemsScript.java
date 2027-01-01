@@ -43,6 +43,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     private static final String BUFF_PREFIX = "sympatheticsubsystems_";
     private static final String RING_TIMER_PREFIX = "ae_symp_ring_";
     private static final String PULSE_TIMER_PREFIX = "ae_symp_pulse_";
+    private static final String VIS_RANGE_PREFIX = "ae_symp_vis_range_";
 
     @SuppressWarnings("unchecked")
     private static Map<ShipAPI, Set<String>> getSourcesMap(CombatEngineAPI engine) {
@@ -165,15 +166,22 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             return;
         }
 
+        float dt = engine.getElapsedInLastFrame();
         float effectiveRange = getEffectiveRange(engine, ship);
-        float ringDiameter = effectiveRange * 2f * RING_SPRITE_RATIO;
-        float pulseGrowth = (effectiveRange * 2f - PULSE_START_DIAMETER) * 1.04f;
+        String visRangeKey = VIS_RANGE_PREFIX + sourceId;
+        Object prevRangeObj = engine.getCustomData().get(visRangeKey);
+        float visRange = prevRangeObj instanceof Float ? (Float) prevRangeObj : effectiveRange;
+        visRange += (effectiveRange - visRange) * (1f - (float) Math.exp(-5.0 * dt));
+        engine.getCustomData().put(visRangeKey, visRange);
 
-        if (state == State.ACTIVE || state == State.IN) {
-            float dt = engine.getElapsedInLastFrame();
+        float ringDiameter = visRange * 2f * RING_SPRITE_RATIO;
+        float pulseGrowth = (visRange * 2f - PULSE_START_DIAMETER) * 1.04f;
+        float alphaScale = Math.max(0f, Math.min(1f, effectLevel));
+
+        if (state == State.ACTIVE || state == State.IN || state == State.OUT) {
             IntervalUtil ringTimer = getTimer(engine, timerKey, 0.85f, 0.95f);
             ringTimer.advance(dt);
-            if (ringTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+            if (ringTimer.intervalElapsed() && alphaScale > 0.05f && MagicRender.screenCheck(0.15f, ship.getLocation())) {
                 SpriteAPI boundarySprite = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
                 if (boundarySprite != null) {
                     MagicRender.objectspace(
@@ -186,7 +194,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
                             0f,
                             18f,
                             false,
-                            BOUNDARY_COLOR,
+                            Misc.scaleAlpha(BOUNDARY_COLOR, alphaScale),
                             true,
                             0.35f,
                             0.25f,
@@ -198,7 +206,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
             IntervalUtil pulseTimer = getTimer(engine, pulseKey, 1.05f, 1.20f);
             pulseTimer.advance(dt);
-            if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+            if (pulseTimer.intervalElapsed() && alphaScale > 0.05f && MagicRender.screenCheck(0.15f, ship.getLocation())) {
                 SpriteAPI pulseSprite = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
                 if (pulseSprite != null) {
                     float startAngle = (float) Math.random() * 360f;
@@ -212,7 +220,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
                             startAngle,
                             35f,
                             false,
-                            PULSE_COLOR,
+                            Misc.scaleAlpha(PULSE_COLOR, alphaScale),
                             true,
                             0.18f,
                             0.12f,
@@ -270,6 +278,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
         engine.getCustomData().remove(timerKey);
         engine.getCustomData().remove(pulseKey);
+        engine.getCustomData().remove(VIS_RANGE_PREFIX + sourceId);
     }
 
     private static void applyBuffStats(ShipAPI target) {
