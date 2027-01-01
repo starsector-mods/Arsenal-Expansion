@@ -19,6 +19,7 @@ public class AEMegaMineAI implements ShipSystemAIScript {
     private ShipSystemAPI system;
     private ShipwideAIFlags flags;
     private CombatEngineAPI engine;
+    private static final float MINE_LEAD_SECONDS = 2.5f;
     private final IntervalUtil tracker = new IntervalUtil(0.35f, 0.55f);
 
     @Override
@@ -66,8 +67,15 @@ public class AEMegaMineAI implements ShipSystemAIScript {
 
         Vector2f lead = new Vector2f(best.getLocation());
         if (best.getVelocity() != null) {
-            lead.x += best.getVelocity().x * 0.9f;
-            lead.y += best.getVelocity().y * 0.9f;
+            lead.x += best.getVelocity().x * MINE_LEAD_SECONDS;
+            lead.y += best.getVelocity().y * MINE_LEAD_SECONDS;
+        }
+        float leadDist = Misc.getDistance(ship.getLocation(), lead);
+        if (leadDist > maxDist) {
+            float dir = Misc.getAngleInDegrees(ship.getLocation(), lead);
+            lead = Misc.getUnitVectorAtDegreeAngle(dir);
+            lead.scale(maxDist);
+            Vector2f.add(lead, ship.getLocation(), lead);
         }
         for (MissileAPI m : engine.getMissiles()) {
             if (m != null && m.getOwner() == owner && "ae_mega_mine".equals(m.getProjectileSpecId())

@@ -56,6 +56,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
     public static final float MEGA_WINDUP_SPIN = 340f;
 
     private static final String FIRED_KEY_PREFIX = "ae_mega_mine_fired_";
+    private static final String WINDUP_SFX_TIME_KEY = "ae_mega_mine_windup_sfx_time";
+    private static final float WINDUP_SFX_MIN_GAP = 0.10f;
     private static final Color JITTER_COLOR = new Color(255, 140, 50, 85);
     private static final Color WARN_COLOR = new Color(255, 95, 35, 225);
     private static final Color ARM_FLASH_COLOR = new Color(255, 175, 85, 235);
@@ -169,13 +171,13 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         float spinSign = Math.random() < 0.5 ? 1f : -1f;
         mine.setAngularVelocity(spinSign * MEGA_IDLE_SPIN);
 
-        spawnTeleportVfx(engine, source, mine, currLoc);
+        spawnDeployVfx(engine, source, mine, currLoc);
         Global.getSoundPlayer().playSound("proximity_charge_launcher_fire", 0.82f, 1.05f, currLoc, ZERO_VEL);
 
         engine.addPlugin(createMegaMinePlugin(mine, source, spinSign));
     }
 
-    private void spawnTeleportVfx(CombatEngineAPI engine, ShipAPI source, MissileAPI mine, Vector2f arrivalLoc) {
+    private void spawnDeployVfx(CombatEngineAPI engine, ShipAPI source, MissileAPI mine, Vector2f arrivalLoc) {
         // 1. Subtle projector discharge on the launching ship's hull edge facing the target
         if (source != null && source.getLocation() != null) {
             float dirToMine = Misc.getAngleInDegrees(source.getLocation(), arrivalLoc);
@@ -297,7 +299,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                 mine.getVelocity().set(0f, 0f);
                 elapsed += amount;
 
-                // Materialization jitter
+                // Deploy jitter
                 if (elapsed <= FADE_IN_TIME) {
                     float alpha = mine.getCurrentBaseAlpha();
                     float jitterLevel = alpha < 0.5f ? alpha * 2f : (1f - alpha) * 2f;
@@ -330,15 +332,21 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                     int jitterCopies = 4 + Math.round(6f * ease);
                     mine.setJitter(this, windupColor, jitterLevel, jitterCopies, jitterRange);
 
-                    // Accelerating rhythmic warning pulses (0.42s -> 0.11s)
+                    // Accelerating rhythmic warning pulses (0.42s -> 0.11s), throttled globally
                     pulseCooldown -= amount;
                     if (pulseCooldown <= 0f) {
                         pulseCooldown = 0.42f - 0.31f * ease;
-                        float pitch = 0.72f + 0.56f * ease;
-                        float vol = 0.58f + 0.36f * ease;
-                        Global.getSoundPlayer().playSound("launch_flare_1", pitch, vol, lastLoc, ZERO_VEL);
-                        engine.addHitParticle(lastLoc, ZERO_VEL, 180f + 160f * ease, 0.45f + 0.4f * ease, 0.22f, windupColor);
+                        float now = engine.getTotalElapsedTime(false);
+                        Object lastSfxObj = engine.getCustomData().get(WINDUP_SFX_TIME_KEY);
+                        float lastSfx = lastSfxObj instanceof Float ? (Float) lastSfxObj : -999f;
+                        if (now - lastSfx >= WINDUP_SFX_MIN_GAP) {
+                            engine.getCustomData().put(WINDUP_SFX_TIME_KEY, now);
+                            float pitch = 0.72f + 0.56f * ease;
+                            float vol = 0.58f + 0.36f * ease;
+                            Global.getSoundPlayer().playSound("launch_flare_1", pitch, vol, lastLoc, ZERO_VEL);
+                        }
                         if (MagicRender.screenCheck(0.25f, lastLoc)) {
+                            engine.addHitParticle(lastLoc, ZERO_VEL, 180f + 160f * ease, 0.45f + 0.4f * ease, 0.22f, windupColor);
                             SpriteAPI pulseRing = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
                             if (pulseRing != null) {
                                 float startSize = 110f + 70f * ease;
