@@ -99,7 +99,7 @@ ae_powerredirect,SHIP_SYSTEM,"Reroutes power from engines to shields. Reduces sp
 ae_flareswarm,SHIP_SYSTEM,"Fire flares in all directions, confusing and distracting missiles.",Defensive,,,,
 ae_overlord,SHIP_SYSTEM,This fighter is accompanied by two Wasp-class interceptors.,Drones,,,,
 ae_mimicry,SHIP_SYSTEM,The Mimic can deploy several harmless decoys that distract enemy ships.,Drones,,,,
-ae_courierjets,SHIP_SYSTEM,Temporarily increases speed and maneuverability while reducing incoming damage to the hull and armor. Prevents 0-flux speed bonus.,Defensive,,,,
+ae_courierjets,SHIP_SYSTEM,Temporarily increases speed and maneuverability while reducing incoming damage to the hull and armor.,Defensive,,,,
 ae_fighteraioverride,SHIP_SYSTEM,"Temporarily take over deployed fighters' AI, improving mobility and damage against fighters.",Support,,,,
 ae_flickerescort,SHIP_SYSTEM,This fighter is accompanied by a Flicker-class escort drone.,Drone,,,,
 ae_evasivemaneuver,SHIP_SYSTEM,Increase mobility and dodge all attacks for a brief moment.,Defensive,,,,

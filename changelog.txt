@@ -1,4 +1,5 @@
 Version 1.5.8 (WIP - January 1 2027)
+- Note: New save recommended (required if an existing save already has a Clio with the removed Terminator escort drone)
 - Theseus - renamed to Command Battlecruiser:
 	- Replaced ECM Package with Enhanced ECM Suite (fleet ECM/ECCM, EMP resistance, sensor/sight/nav boosts, CP recovery, and periodic missile spoofing)
 	- Reworked Sympathetic Subsystems into a fleetwide command link (+2.5% base, +0.5% per linked Clio up to +5% across deployed allies; non-stacking by highest tier), lowered flux upkeep (5%/s > 2.5%/s), and improved AI posture/flux handling; the 950-1275su dome handles guided-missile overload when linked
