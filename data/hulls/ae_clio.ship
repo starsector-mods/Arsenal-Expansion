@@ -21,7 +21,7 @@
     "hardened_subsystems",
     "ae_ecm_node"
   ],
-  "builtInWings": ["clio_escort"],
+  "builtInWings": [],
   "center": [
     41,
     38.5
@@ -144,24 +144,6 @@
       "mount": "TURRET",
       "size": "SMALL",
       "type": "SYNERGY"
-    },
-    {
-      "angle": 0,
-      "arc": 360,
-      "id": "LB 1",
-      "locations": [
-        8,
-        17,
-        12,
-        20.5,
-        8.5,
-        -17,
-        11.5,
-        -20.5
-      ],
-      "mount": "HIDDEN",
-      "size": "LARGE",
-      "type": "LAUNCH_BAY"
     }
   ],
   "width": 82
