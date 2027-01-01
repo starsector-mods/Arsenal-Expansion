@@ -9,8 +9,6 @@ import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
-import com.fs.starfarer.api.util.Misc;
-import data.shipsystems.scripts.AESympatheticSubsystemsScript;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -60,8 +58,7 @@ public class AESympatheticSubsystemsAI implements ShipSystemAIScript {
             return;
         }
 
-        float range = AESympatheticSubsystemsScript.getEffectiveRange(engine, ship);
-        boolean hasAllies = hasNearbyAlliedShip(engine, ship, range);
+        boolean hasAllies = hasDeployedAlliedShip(engine, ship);
         boolean hasEnemies = !AIUtils.getNearbyEnemies(ship, 3000f).isEmpty();
 
         if (!system.isActive()) {
@@ -82,16 +79,12 @@ public class AESympatheticSubsystemsAI implements ShipSystemAIScript {
         return false;
     }
 
-    private boolean hasNearbyAlliedShip(CombatEngineAPI engine, ShipAPI ship, float range) {
+    private boolean hasDeployedAlliedShip(CombatEngineAPI engine, ShipAPI ship) {
         int owner = ship.getOwner();
         for (ShipAPI other : engine.getShips()) {
-            if (other == null || other == ship || other.getOwner() != owner
-                    || !other.isAlive() || other.isHulk()
-                    || other.isFighter() || other.isDrone() || other.isShuttlePod()
-                    || other.getLocation() == null) {
-                continue;
-            }
-            if (Misc.getDistance(ship.getLocation(), other.getLocation()) <= range + other.getCollisionRadius()) {
+            if (other != null && other != ship && other.getOwner() == owner
+                    && other.isAlive() && !other.isHulk()
+                    && !other.isFighter() && !other.isDrone() && !other.isShuttlePod()) {
                 return true;
             }
         }

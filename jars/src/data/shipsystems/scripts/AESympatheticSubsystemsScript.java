@@ -11,21 +11,22 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
  * Sympathetic Subsystems (ae_sympatheticsystems) for the Theseus Command Battlecruiser.
- * Uses a single shared modifier key with reference-counted active sources so overlapping
- * Theseuses and relaying Clios never stack multiplicatively or prematurely strip buffs.
+ *  - Fleetwide command link (same side, map-wide, non-stacking by max tier):
+ *    +2.5% base, +0.5% per linked Clio up to +5.0% at 5 Clios (speed, turn rate,
+ *    flux dissipation, shield damage/upkeep, phase activation/upkeep, and CR loss).
+ *  - Local dome (950su + 65su per linked Clio, up to 1275su): when >= 1 Clio is linked,
+ *    hostile guided missiles entering the dome can overload and detonate (20% -> 40%).
  */
 public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
 
@@ -33,6 +34,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     public static final float RANGE = 950f;
     public static final float RANGE_PER_LINKED_CLIO = 65f;
     public static final int MAX_LINKED_CLIOS = 5;
+    public static final float FLEET_BASE_PCT = 2.5f;
+    public static final float FLEET_STEP_PCT = 0.5f;
     public static final int DETONATE_BASE_PCT = 15;
     public static final int DETONATE_STEP_PCT = 5;
     private static final float RING_SPRITE_RATIO = 512f / 492f;
@@ -51,44 +54,53 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     private static final String VIS_RANGE_PREFIX = "ae_symp_vis_range_";
 
     @SuppressWarnings("unchecked")
-    private static Map<ShipAPI, Set<String>> getSourcesMap(CombatEngineAPI engine) {
+    private static Map<ShipAPI, Map<String, Integer>> getSourcesMap(CombatEngineAPI engine) {
         Object existing = engine.getCustomData().get(SOURCES_MAP_KEY);
         if (existing instanceof Map) {
-            return (Map<ShipAPI, Set<String>>) existing;
+            return (Map<ShipAPI, Map<String, Integer>>) existing;
         }
-        Map<ShipAPI, Set<String>> map = new HashMap<>();
+        Map<ShipAPI, Map<String, Integer>> map = new HashMap<>();
         engine.getCustomData().put(SOURCES_MAP_KEY, map);
         return map;
     }
 
-    public static void applySympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId) {
+    public static void applySympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId, int linkedClios) {
         if (engine == null || target == null || sourceId == null || !target.isAlive()) {
             return;
         }
-        Map<ShipAPI, Set<String>> map = getSourcesMap(engine);
-        Set<String> sources = map.get(target);
-        if (sources == null) {
-            sources = new HashSet<>();
-            map.put(target, sources);
+        Map<ShipAPI, Map<String, Integer>> map = getSourcesMap(engine);
+        Map<String, Integer> sources = map.computeIfAbsent(target, k -> new HashMap<>());
+        int clamped = Math.max(0, Math.min(MAX_LINKED_CLIOS, linkedClios));
+        Integer prev = sources.put(sourceId, clamped);
+        int bestTier = maxTier(sources);
+        if (prev == null || prev != clamped || bestTier == clamped) {
+            applyBuffStats(target, bestTier);
         }
-        sources.add(sourceId);
-        applyBuffStats(target);
     }
 
     public static void removeSympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId) {
         if (engine == null || target == null || sourceId == null) {
             return;
         }
-        Map<ShipAPI, Set<String>> map = getSourcesMap(engine);
-        Set<String> sources = map.get(target);
-        if (sources == null) {
+        Map<ShipAPI, Map<String, Integer>> map = getSourcesMap(engine);
+        Map<String, Integer> sources = map.get(target);
+        if (sources == null || sources.remove(sourceId) == null) {
             return;
         }
-        sources.remove(sourceId);
         if (sources.isEmpty()) {
             map.remove(target);
             unapplyBuffStats(target);
+        } else {
+            applyBuffStats(target, maxTier(sources));
         }
+    }
+
+    private static int maxTier(Map<String, Integer> sources) {
+        int best = 0;
+        for (int tier : sources.values()) {
+            if (tier > best) best = tier;
+        }
+        return best;
     }
 
     /**
@@ -238,22 +250,38 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
 
         if (state == State.ACTIVE) {
+            float fleetPct = FLEET_BASE_PCT + FLEET_STEP_PCT * linkedClios;
             if (ship == engine.getPlayerShip()) {
                 ShipSystemAPI sys = ship.getSystem();
                 String icon = sys != null ? sys.getSpecAPI().getIconSpriteName() : null;
                 String title = sys != null ? sys.getDisplayName() : "Sympathetic Subsystems";
-                int chancePct = linkedClios >= 1 ? DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios : 0;
-                String msg = linkedClios >= 1
-                        ? "Linked: " + linkedClios + " Clio(s) - " + chancePct + "% missile overload"
-                        : "Linked: 0 Clios - buff only";
+                String pctStr = (fleetPct == Math.floor(fleetPct))
+                        ? String.valueOf((int) fleetPct)
+                        : String.format("%.1f", fleetPct);
+                String msg;
+                if (linkedClios >= 1) {
+                    int chancePct = DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios;
+                    msg = "Fleetwide +" + pctStr + "% | " + linkedClios + " Clio(s) - " + chancePct + "% guided overload";
+                } else {
+                    msg = "Fleetwide +" + pctStr + "% | Link Clios for missile overload";
+                }
                 engine.maintainStatusForPlayerShip(STATUS_KEY, icon, title, msg, false);
             }
             Set<ShipAPI> buffed = getBuffedSet(engine, buffKey);
-            List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, effectiveRange);
-            Set<ShipAPI> current = new HashSet<>(nearby);
-
-            for (ShipAPI affected : current) {
-                applySympatheticBuff(engine, affected, sourceId);
+            int owner = ship.getOwner();
+            Set<ShipAPI> current = new HashSet<>();
+            for (ShipAPI other : engine.getShips()) {
+                if (other == null || other == ship || other.getOwner() != owner
+                        || !other.isAlive() || other.isHulk()
+                        || other.isFighter() || other.isDrone() || other.isShuttlePod()) {
+                    continue;
+                }
+                current.add(other);
+                applySympatheticBuff(engine, other, sourceId, linkedClios);
+                if (other.getLocation() != null && ship.getLocation() != null
+                        && Misc.getDistance(ship.getLocation(), other.getLocation()) <= effectiveRange + other.getCollisionRadius()) {
+                    other.setJitter(other, LINK_JITTER_COLOR, 0.14f, 2, 3.0f);
+                }
             }
 
             buffed.removeIf(s -> {
@@ -337,24 +365,23 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         engine.getCustomData().remove(VIS_RANGE_PREFIX + sourceId);
     }
 
-    private static void applyBuffStats(ShipAPI target) {
-        target.setJitter(target, LINK_JITTER_COLOR, 0.22f, 3, 4.5f);
+    private static void applyBuffStats(ShipAPI target, int linkedClios) {
+        float pct = FLEET_BASE_PCT + FLEET_STEP_PCT * linkedClios; // 2.5% base -> 5.0% at 5 Clios
+        float mult = 1f - pct * 0.01f;
         MutableShipStatsAPI s = target.getMutableStats();
-        s.getMaxSpeed().modifyFlat(SHARED_BUFF_KEY, 20f);
-        s.getZeroFluxSpeedBoost().modifyFlat(SHARED_BUFF_KEY, -20f);
-        s.getMaxTurnRate().modifyPercent(SHARED_BUFF_KEY, 10f);
-        s.getFluxDissipation().modifyPercent(SHARED_BUFF_KEY, 10f);
-        s.getShieldDamageTakenMult().modifyMult(SHARED_BUFF_KEY, 0.85f);
-        s.getShieldUpkeepMult().modifyMult(SHARED_BUFF_KEY, 0.7f);
-        s.getPhaseCloakActivationCostBonus().modifyMult(SHARED_BUFF_KEY, 0.7f);
-        s.getPhaseCloakUpkeepCostBonus().modifyMult(SHARED_BUFF_KEY, 0.75f);
-        s.getCRLossPerSecondPercent().modifyMult(SHARED_BUFF_KEY, 0.7f);
+        s.getMaxSpeed().modifyPercent(SHARED_BUFF_KEY, pct);
+        s.getMaxTurnRate().modifyPercent(SHARED_BUFF_KEY, pct);
+        s.getFluxDissipation().modifyPercent(SHARED_BUFF_KEY, pct);
+        s.getShieldDamageTakenMult().modifyMult(SHARED_BUFF_KEY, mult);
+        s.getShieldUpkeepMult().modifyMult(SHARED_BUFF_KEY, mult);
+        s.getPhaseCloakActivationCostBonus().modifyMult(SHARED_BUFF_KEY, mult);
+        s.getPhaseCloakUpkeepCostBonus().modifyMult(SHARED_BUFF_KEY, mult);
+        s.getCRLossPerSecondPercent().modifyMult(SHARED_BUFF_KEY, mult);
     }
 
     private static void unapplyBuffStats(ShipAPI target) {
         MutableShipStatsAPI s = target.getMutableStats();
         s.getMaxSpeed().unmodify(SHARED_BUFF_KEY);
-        s.getZeroFluxSpeedBoost().unmodify(SHARED_BUFF_KEY);
         s.getMaxTurnRate().unmodify(SHARED_BUFF_KEY);
         s.getFluxDissipation().unmodify(SHARED_BUFF_KEY);
         s.getShieldDamageTakenMult().unmodify(SHARED_BUFF_KEY);
@@ -367,7 +394,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     @Override
     public StatusData getStatusData(int index, State state, float effectLevel) {
         if (index == 0) {
-            return new StatusData("enhancing allies' performance", false);
+            return new StatusData("broadcasting fleet command link", false);
         }
         return null;
     }
