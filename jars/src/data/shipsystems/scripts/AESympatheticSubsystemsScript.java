@@ -292,7 +292,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         float maxDist = range + ship.getCollisionRadius();
         int chancePct = DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios; // 15% at 1 Clio, +5% each up to 35% at 5
         for (MissileAPI m : engine.getMissiles()) {
-            if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
+            if (m == null || m.getOwner() == owner || !m.isGuided() || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null
                     || Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
                 continue;

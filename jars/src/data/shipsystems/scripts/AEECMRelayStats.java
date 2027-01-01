@@ -193,7 +193,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         List<ShipAPI> detached = null;
 
         for (MissileAPI m : engine.getMissiles()) {
-            if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
+            if (m == null || m.getOwner() == owner || !m.isGuided() || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null
                     || Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
                 continue;
@@ -210,7 +210,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 }
             }
 
-            if (!m.isGuided() || spoofed.contains(m)) continue;
+            if (spoofed.contains(m)) continue;
             MissileAIPlugin ai = m.getUnwrappedMissileAI();
             if (ai instanceof GuidedMissileAI && ((GuidedMissileAI) ai).getTarget() != null) {
                 ((GuidedMissileAI) ai).setTarget(null);
