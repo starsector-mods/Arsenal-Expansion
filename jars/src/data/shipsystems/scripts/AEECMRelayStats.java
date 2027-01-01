@@ -17,6 +17,7 @@ import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -40,18 +41,24 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final String SYSTEM_ID = "ae_ecm_relay";
     public static final float RANGE = 600f;
     public static final float RELAY_LINK_RANGE = 1600f;
+    public static final int MAX_JAM_STACKS = 5;
+    public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
+    public static final String SHARED_JAM_KEY = "ae_ecm_relay_jam_shared";
+
+    private static final String ENGINE_STATE_KEY = "ae_ecm_relay_state";
+
     private static final float RING_DIAMETER = 1249f;
+    private static final float RING_SHRINK_DETACHED = -50f;
+    private static final float RING_SHRINK_LINKED = -12f;
     private static final float PULSE_START_DIAMETER = 140f;
     private static final float PULSE_GROWTH = 1110f;
     private static final float MERGED_HALO_DIAMETER = 220f;
+    private static final float LINK_BLEND_SPEED = 6.0f;
 
-    public static final int MAX_JAM_STACKS = 5;
     private static final float TURN_RATE_PENALTY_PER_STACK = -6f;
     private static final float RECOIL_PENALTY_PER_STACK = 8f;
     private static final float AIM_ACCURACY_FLAT_PER_STACK = -0.06f;
-
     private static final float MISSILE_DEFLECT_SPEED = 55f;
-    public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
 
     private static final Color JAM_BOUNDARY_COLOR = new Color(85, 200, 255, 80);
     private static final Color LINKED_BOUNDARY_COLOR = new Color(110, 215, 255, 100);
@@ -64,50 +71,46 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final Color OVERLOAD_RING_COLOR = new Color(125, 230, 255, 185);
     private static final Vector2f ZERO_VEL = new Vector2f();
 
-    public static final String SHARED_JAM_KEY = "ae_ecm_relay_jam_shared";
-    private static final String JAM_SOURCES_MAP_KEY = "ae_ecm_relay_jam_sources";
-    private static final String JAMMED_SET_PREFIX = "ae_ecm_relay_enemies_";
-    private static final String RING_TIMER_PREFIX = "ae_ecm_relay_ring_";
-    private static final String PULSE_TIMER_PREFIX = "ae_ecm_relay_pulse_";
-    private static final String SPOOF_TIMER_PREFIX = "ae_ecm_relay_spoof_";
-    private static final String SPOOFED_MISSILES_KEY = "ae_ecm_relay_spoofed_global";
-    private static final String DET_CHECKED_MISSILES_KEY = "ae_ecm_relay_det_tiers_global";
-    private static final String LINK_BLEND_PREFIX = "ae_ecm_relay_blend_";
-    private static final String LAST_HOST_PREFIX = "ae_ecm_relay_host_";
-
-    @SuppressWarnings("unchecked")
-    private static Map<ShipAPI, Set<String>> getJamSourcesMap(CombatEngineAPI engine) {
-        Object existing = engine.getCustomData().get(JAM_SOURCES_MAP_KEY);
-        if (existing instanceof Map) {
-            return (Map<ShipAPI, Set<String>>) existing;
-        }
-        Map<ShipAPI, Set<String>> map = new HashMap<>();
-        engine.getCustomData().put(JAM_SOURCES_MAP_KEY, map);
-        return map;
+    private static final class EngineState {
+        final Map<String, RelayState> relays = new HashMap<>();
+        final Map<ShipAPI, Set<String>> jamSources = new HashMap<>();
+        final Set<MissileAPI> spoofedMissiles = new HashSet<>();
+        final Map<MissileAPI, Integer> detTiers = new HashMap<>();
     }
 
-    @SuppressWarnings("unchecked")
-    private <T> Set<T> getSet(CombatEngineAPI engine, String key) {
-        Object existing = engine.getCustomData().get(key);
-        if (existing instanceof Set) {
-            return (Set<T>) existing;
-        }
-        Set<T> set = new HashSet<>();
-        engine.getCustomData().put(key, set);
-        return set;
+    private static final class RelayState {
+        final Set<ShipAPI> jammedEnemies = new HashSet<>();
+        final IntervalUtil ringTimer = readyTimer(0.85f, 0.95f);
+        final IntervalUtil pulseTimer = readyTimer(1.05f, 1.20f);
+        final IntervalUtil spoofTimer = new IntervalUtil(0.35f, 0.45f);
+        float linkBlend;
+        boolean blendInitialized;
+        ShipAPI lastHost;
     }
 
-    private IntervalUtil getTimer(CombatEngineAPI engine, String key, float min, float max, boolean startReady) {
-        Object existing = engine.getCustomData().get(key);
-        if (existing instanceof IntervalUtil) {
-            return (IntervalUtil) existing;
-        }
+    private static IntervalUtil readyTimer(float min, float max) {
         IntervalUtil timer = new IntervalUtil(min, max);
-        if (startReady) {
-            timer.forceIntervalElapsed();
-        }
-        engine.getCustomData().put(key, timer);
+        timer.forceIntervalElapsed();
         return timer;
+    }
+
+    private static EngineState getEngineState(CombatEngineAPI engine) {
+        Object existing = engine.getCustomData().get(ENGINE_STATE_KEY);
+        if (existing instanceof EngineState) {
+            return (EngineState) existing;
+        }
+        EngineState state = new EngineState();
+        engine.getCustomData().put(ENGINE_STATE_KEY, state);
+        return state;
+    }
+
+    private static RelayState getRelayState(EngineState es, String shipId) {
+        RelayState rs = es.relays.get(shipId);
+        if (rs == null) {
+            rs = new RelayState();
+            es.relays.put(shipId, rs);
+        }
+        return rs;
     }
 
     @Override
@@ -121,139 +124,100 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
 
         ShipAPI ship = (ShipAPI) stats.getEntity();
-        String shipId = ship.getId();
-
         if (!ship.isAlive() || state == State.COOLDOWN || state == State.IDLE) {
             unapply(stats, id);
             return;
         }
 
         float dt = engine.getElapsedInLastFrame();
+        String shipId = ship.getId();
+        EngineState es = getEngineState(engine);
+        RelayState rs = getRelayState(es, shipId);
+
         ShipAPI host = AESympatheticSubsystemsScript.findActiveRelayHost(engine, ship, RELAY_LINK_RANGE);
         boolean isLinked = host != null;
 
-        // Smooth 0 <-> 1 blend for attaching/detaching transition (no 1-frame snap)
-        String blendKey = LINK_BLEND_PREFIX + shipId;
-        String lastHostKey = LAST_HOST_PREFIX + shipId;
-        Object prevBlendObj = engine.getCustomData().get(blendKey);
-        float linkBlend = prevBlendObj instanceof Float ? (Float) prevBlendObj : (isLinked ? 1f : 0f);
-        linkBlend += ((isLinked ? 1f : 0f) - linkBlend) * (1f - (float) Math.exp(-6.0 * dt));
-        if (linkBlend < 0.005f) linkBlend = 0f;
-        if (linkBlend > 0.995f) linkBlend = 1f;
-        engine.getCustomData().put(blendKey, linkBlend);
-
-        ShipAPI tetherHost = host;
-        if (isLinked) {
-            engine.getCustomData().put(lastHostKey, host);
-        } else if (linkBlend > 0.01f) {
-            Object saved = engine.getCustomData().get(lastHostKey);
-            if (saved instanceof ShipAPI && ((ShipAPI) saved).isAlive()) {
-                tetherHost = (ShipAPI) saved;
-            }
-        } else {
-            engine.getCustomData().remove(lastHostKey);
+        float easeBlend = updateLinkBlend(rs, host, dt);
+        float sysAlpha = clamp01(effectLevel);
+        if (state == State.ACTIVE || state == State.IN || state == State.OUT) {
+            renderAura(engine, ship, rs, easeBlend, sysAlpha, dt);
         }
 
-        float sysAlpha = Math.max(0f, Math.min(1f, effectLevel));
-        if (state == State.ACTIVE || state == State.IN || state == State.OUT) {
-            float easeBlend = linkBlend * linkBlend * (3f - 2f * linkBlend);
-            float ringDia = RING_DIAMETER + (MERGED_HALO_DIAMETER - RING_DIAMETER) * easeBlend;
-            float shrink = -50f + (-12f - (-50f)) * easeBlend;
-            Color ringColor = Misc.scaleAlpha(isLinked ? LINKED_BOUNDARY_COLOR : JAM_BOUNDARY_COLOR, sysAlpha);
+        if (state != State.ACTIVE) {
+            return;
+        }
 
-            IntervalUtil ringTimer = getTimer(engine, RING_TIMER_PREFIX + shipId, 0.85f, 0.95f, true);
-            ringTimer.advance(dt);
-            if (ringTimer.intervalElapsed() && sysAlpha > 0.05f && MagicRender.screenCheck(0.15f, ship.getLocation())) {
-                SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
-                if (ring != null) {
+        if (isLinked) {
+            // Attached to Theseus: Clio drops its own main aura and feeds Theseus's radius instead
+            clearJammedEnemies(es, rs, shipId);
+            return;
+        }
+
+        updateJammingAura(engine, es, rs, ship, shipId, dt);
+    }
+
+    private float updateLinkBlend(RelayState rs, ShipAPI host, float dt) {
+        boolean isLinked = host != null;
+        float target = isLinked ? 1f : 0f;
+        if (!rs.blendInitialized) {
+            rs.linkBlend = target;
+            rs.blendInitialized = true;
+        } else {
+            rs.linkBlend += (target - rs.linkBlend) * (1f - (float) Math.exp(-LINK_BLEND_SPEED * dt));
+            if (rs.linkBlend < 0.005f) rs.linkBlend = 0f;
+            if (rs.linkBlend > 0.995f) rs.linkBlend = 1f;
+        }
+
+        if (isLinked) {
+            rs.lastHost = host;
+        } else if (rs.linkBlend <= 0.01f || (rs.lastHost != null && (!rs.lastHost.isAlive() || rs.lastHost.isHulk()))) {
+            rs.lastHost = null;
+        }
+
+        float t = rs.linkBlend;
+        return t * t * (3f - 2f * t);
+    }
+
+    private void renderAura(CombatEngineAPI engine, ShipAPI ship, RelayState rs, float easeBlend, float sysAlpha, float dt) {
+        float ringDia = lerp(RING_DIAMETER, MERGED_HALO_DIAMETER, easeBlend);
+        float shrink = lerp(RING_SHRINK_DETACHED, RING_SHRINK_LINKED, easeBlend);
+        Color ringColor = Misc.scaleAlpha(lerpColor(JAM_BOUNDARY_COLOR, LINKED_BOUNDARY_COLOR, easeBlend), sysAlpha);
+
+        rs.ringTimer.advance(dt);
+        if (rs.ringTimer.intervalElapsed() && sysAlpha > 0.05f && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+            SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+            if (ring != null) {
+                MagicRender.objectspace(
+                        ring, ship, new Vector2f(), new Vector2f(),
+                        new Vector2f(ringDia, ringDia),
+                        new Vector2f(shrink, shrink),
+                        0f, 24f, false, ringColor, true,
+                        0.35f, 0.25f, 0.55f, true
+                );
+            }
+        }
+
+        float pulseAlpha = (1f - easeBlend) * sysAlpha;
+        if (pulseAlpha > 0.05f) {
+            rs.pulseTimer.advance(dt);
+            if (rs.pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
+                SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
+                if (ripple != null) {
                     MagicRender.objectspace(
-                            ring,
-                            ship,
-                            new Vector2f(),
-                            new Vector2f(),
-                            new Vector2f(ringDia, ringDia),
-                            new Vector2f(shrink, shrink),
-                            0f,
-                            24f,
-                            false,
-                            ringColor,
-                            true,
-                            0.35f,
-                            0.25f,
-                            0.55f,
-                            true
+                            ripple, ship, new Vector2f(), new Vector2f(),
+                            new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
+                            new Vector2f(PULSE_GROWTH, PULSE_GROWTH),
+                            (float) Math.random() * 360f, 45f, false,
+                            Misc.scaleAlpha(JAM_PULSE_COLOR, pulseAlpha), true,
+                            0.18f, 0.12f, 0.75f, true
                     );
                 }
             }
-
-            float pulseAlpha = (1f - easeBlend) * sysAlpha;
-            if (pulseAlpha > 0.05f) {
-                IntervalUtil pulseTimer = getTimer(engine, PULSE_TIMER_PREFIX + shipId, 1.05f, 1.20f, true);
-                pulseTimer.advance(dt);
-                if (pulseTimer.intervalElapsed() && MagicRender.screenCheck(0.15f, ship.getLocation())) {
-                    SpriteAPI ripple = Global.getSettings().getSprite("AE_fx", "ae_ring_ripple");
-                    if (ripple != null) {
-                        MagicRender.objectspace(
-                                ripple,
-                                ship,
-                                new Vector2f(),
-                                new Vector2f(),
-                                new Vector2f(PULSE_START_DIAMETER, PULSE_START_DIAMETER),
-                                new Vector2f(PULSE_GROWTH, PULSE_GROWTH),
-                                (float) Math.random() * 360f,
-                                45f,
-                                false,
-                                Misc.scaleAlpha(JAM_PULSE_COLOR, pulseAlpha),
-                                true,
-                                0.18f,
-                                0.12f,
-                                0.75f,
-                                true
-                        );
-                    }
-                }
-            }
-
-            float tetherAlpha = easeBlend * sysAlpha;
-            if (tetherHost != null && tetherAlpha > 0.02f) {
-                renderRelayTether(engine, ship, tetherHost, tetherAlpha);
-            }
         }
 
-        if (state == State.ACTIVE) {
-            Set<ShipAPI> jammed = getSet(engine, JAMMED_SET_PREFIX + shipId);
-
-            if (isLinked) {
-                // Attached to Theseus: Clio loses its own main aura and feeds Theseus's radius instead
-                for (ShipAPI prev : jammed) {
-                    removeJamSource(engine, prev, shipId);
-                }
-                jammed.clear();
-                return;
-            }
-
-            // Detached: run Clio's own 600su jamming & missile-disruption aura
-            List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, RANGE);
-            Set<ShipAPI> currentEnemies = new HashSet<>(enemies);
-            for (ShipAPI enemy : currentEnemies) {
-                if (enemy != null && enemy.isAlive() && !enemy.isHulk()) {
-                    applyJamSource(engine, enemy, shipId);
-                }
-            }
-            jammed.removeIf(e -> {
-                if (!currentEnemies.contains(e)) {
-                    removeJamSource(engine, e, shipId);
-                    return true;
-                }
-                return false;
-            });
-            jammed.addAll(currentEnemies);
-
-            IntervalUtil spoofTimer = getTimer(engine, SPOOF_TIMER_PREFIX + shipId, 0.35f, 0.45f, false);
-            spoofTimer.advance(dt);
-            if (spoofTimer.intervalElapsed()) {
-                disruptNearbyMissiles(engine, ship, RANGE);
-            }
+        float tetherAlpha = easeBlend * sysAlpha;
+        if (rs.lastHost != null && tetherAlpha > 0.02f) {
+            renderRelayTether(engine, ship, rs.lastHost, tetherAlpha);
         }
     }
 
@@ -267,18 +231,39 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
         Vector2f a = clio.getLocation();
         Vector2f b = host.getLocation();
-        Vector2f mid = new Vector2f((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f);
         float dist = Misc.getDistance(a, b);
         if (dist < 10f) {
             return;
         }
+        Vector2f mid = new Vector2f((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f);
         float angle = Misc.getAngleInDegrees(a, b);
         float pulse = (0.78f + 0.22f * (float) Math.sin(engine.getTotalElapsedTime(false) * 6.0)) * alpha;
-        Color fringe = Misc.scaleAlpha(TETHER_FRINGE_COLOR, pulse);
-        Color core = Misc.scaleAlpha(TETHER_CORE_COLOR, pulse);
 
-        MagicRender.singleframe(beam, mid, new Vector2f(dist, 12f), angle, fringe, true);
-        MagicRender.singleframe(beam, mid, new Vector2f(dist, 4.5f), angle, core, true);
+        MagicRender.singleframe(beam, mid, new Vector2f(dist, 12f), angle, Misc.scaleAlpha(TETHER_FRINGE_COLOR, pulse), true);
+        MagicRender.singleframe(beam, mid, new Vector2f(dist, 4.5f), angle, Misc.scaleAlpha(TETHER_CORE_COLOR, pulse), true);
+    }
+
+    private void updateJammingAura(CombatEngineAPI engine, EngineState es, RelayState rs, ShipAPI ship, String shipId, float dt) {
+        Set<ShipAPI> currentEnemies = new HashSet<>();
+        for (ShipAPI enemy : AIUtils.getNearbyEnemies(ship, RANGE)) {
+            if (enemy != null && enemy.isAlive() && !enemy.isHulk()) {
+                currentEnemies.add(enemy);
+                applyJamSource(es, enemy, shipId);
+            }
+        }
+        rs.jammedEnemies.removeIf(e -> {
+            if (!currentEnemies.contains(e)) {
+                removeJamSource(es, e, shipId);
+                return true;
+            }
+            return false;
+        });
+        rs.jammedEnemies.addAll(currentEnemies);
+
+        rs.spoofTimer.advance(dt);
+        if (rs.spoofTimer.intervalElapsed()) {
+            disruptNearbyMissiles(engine, es, ship);
+        }
     }
 
     /**
@@ -292,62 +277,54 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         int owner = host.getOwner();
         int count = 0;
         for (ShipAPI other : engine.getShips()) {
-            if (other == null || other == host || other.getOwner() != owner || !other.isAlive() || other.isHulk()
-                    || other.getLocation() == null) {
-                continue;
-            }
-            ShipSystemAPI sys = other.getSystem();
-            if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
-                continue;
-            }
-            if (Misc.getDistance(other.getLocation(), host.getLocation()) <= RELAY_LINK_RANGE) {
+            if (other != host && isActiveRelay(other, owner)
+                    && Misc.getDistance(other.getLocation(), host.getLocation()) <= RELAY_LINK_RANGE) {
                 count++;
             }
         }
         return count;
     }
 
-    private int countActiveRelaysCovering(CombatEngineAPI engine, int owner, Vector2f point) {
-        int count = 0;
+    private static boolean isActiveRelay(ShipAPI ship, int owner) {
+        if (ship == null || ship.getOwner() != owner || !ship.isAlive() || ship.isHulk() || ship.getLocation() == null) {
+            return false;
+        }
+        ShipSystemAPI sys = ship.getSystem();
+        return sys != null && SYSTEM_ID.equals(sys.getId()) && sys.isActive();
+    }
+
+    private static List<ShipAPI> collectDetachedRelays(CombatEngineAPI engine, int owner) {
+        List<ShipAPI> detached = new ArrayList<>();
         for (ShipAPI other : engine.getShips()) {
-            if (other == null || other.getOwner() != owner || !other.isAlive() || other.isHulk()
-                    || other.getLocation() == null) {
-                continue;
+            if (isActiveRelay(other, owner)
+                    && AESympatheticSubsystemsScript.findActiveRelayHost(engine, other, RELAY_LINK_RANGE) == null) {
+                detached.add(other);
             }
-            ShipSystemAPI sys = other.getSystem();
-            if (sys == null || !SYSTEM_ID.equals(sys.getId()) || !sys.isActive()) {
-                continue;
-            }
-            // Only unattached Clios run their own jamming/missile aura
-            if (AESympatheticSubsystemsScript.findActiveRelayHost(engine, other, RELAY_LINK_RANGE) != null) {
-                continue;
-            }
-            if (Misc.getDistance(other.getLocation(), point) <= RANGE + other.getCollisionRadius()) {
+        }
+        return detached;
+    }
+
+    private static int countCoveringRelays(List<ShipAPI> detachedRelays, Vector2f point) {
+        int count = 0;
+        for (ShipAPI relay : detachedRelays) {
+            if (Misc.getDistance(relay.getLocation(), point) <= RANGE + relay.getCollisionRadius()) {
                 count++;
+                if (count >= MAX_JAM_STACKS) {
+                    return MAX_JAM_STACKS;
+                }
             }
         }
         return count;
     }
 
-    @SuppressWarnings("unchecked")
-    private Map<MissileAPI, Integer> getDetTierMap(CombatEngineAPI engine) {
-        Object existing = engine.getCustomData().get(DET_CHECKED_MISSILES_KEY);
-        if (existing instanceof Map) {
-            return (Map<MissileAPI, Integer>) existing;
-        }
-        Map<MissileAPI, Integer> map = new HashMap<>();
-        engine.getCustomData().put(DET_CHECKED_MISSILES_KEY, map);
-        return map;
-    }
-
-    private void disruptNearbyMissiles(CombatEngineAPI engine, ShipAPI ship, float effectiveRange) {
-        Set<MissileAPI> spoofed = getSet(engine, SPOOFED_MISSILES_KEY);
-        Map<MissileAPI, Integer> detTiers = getDetTierMap(engine);
-        spoofed.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
-        detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+    private void disruptNearbyMissiles(CombatEngineAPI engine, EngineState es, ShipAPI ship) {
+        es.spoofedMissiles.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+        es.detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
 
         int owner = ship.getOwner();
-        float maxDist = effectiveRange + ship.getCollisionRadius();
+        float maxDist = RANGE + ship.getCollisionRadius();
+        List<ShipAPI> detachedRelays = null;
+
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null) {
@@ -356,92 +333,104 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             if (Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
                 continue;
             }
-
-            // Force early detonation: 5% solo, up to 25% across 5 overlapping Clios.
-            // Tracks highest stack tier checked per missile so entering denser overlap rolls once more.
-            int activeStacks = Math.min(MAX_JAM_STACKS, countActiveRelaysCovering(engine, owner, m.getLocation()));
-            Integer prevObj = detTiers.get(m);
-            int prevStacks = prevObj != null ? prevObj : 0;
-            if (activeStacks > prevStacks) {
-                detTiers.put(m, activeStacks);
-                float chance = OVERLOAD_DETONATE_CHANCE_PER_STACK * (activeStacks - prevStacks);
-                if (Math.random() < chance) {
-                    Vector2f loc = new Vector2f(m.getLocation());
-                    engine.removeEntity(m);
-                    if (MagicRender.screenCheck(0.2f, loc)) {
-                        engine.spawnExplosion(loc, ZERO_VEL, OVERLOAD_FLASH_COLOR, 75f, 0.38f);
-                        engine.addHitParticle(loc, ZERO_VEL, 68f, 1.0f, 0.24f, OVERLOAD_FLASH_COLOR);
-                        SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
-                        if (ring != null) {
-                            MagicRender.battlespace(
-                                    ring,
-                                    loc,
-                                    new Vector2f(),
-                                    new Vector2f(22f, 22f),
-                                    new Vector2f(240f, 240f),
-                                    0f,
-                                    0f,
-                                    OVERLOAD_RING_COLOR,
-                                    true,
-                                    0.02f,
-                                    0.04f,
-                                    0.22f
-                            );
-                        }
-                    }
-                    Global.getSoundPlayer().playSound("explosion_missile", 1.2f, 0.55f, loc, ZERO_VEL);
-                    continue;
-                }
+            if (detachedRelays == null) {
+                detachedRelays = collectDetachedRelays(engine, owner);
             }
-
-            // Standard guided missile lock break
-            if (!m.isGuided() || spoofed.contains(m)) {
+            if (tryOverloadMissile(engine, es.detTiers, m, detachedRelays)) {
                 continue;
             }
-            MissileAIPlugin ai = m.getUnwrappedMissileAI();
-            if (ai instanceof GuidedMissileAI) {
-                GuidedMissileAI guided = (GuidedMissileAI) ai;
-                if (guided.getTarget() != null) {
-                    guided.setTarget(null);
-                    float deflectAngle = m.getFacing() + (Math.random() < 0.5 ? 90f : -90f);
-                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(deflectAngle);
-                    nudge.scale(MISSILE_DEFLECT_SPEED);
-                    if (m.getVelocity() != null) {
-                        Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
-                    }
-                    spoofed.add(m);
-                    if (MagicRender.screenCheck(0.15f, m.getLocation())) {
-                        engine.addHitParticle(m.getLocation(), ZERO_VEL, 26f, 0.85f, 0.18f, SPOOF_SPARK_COLOR);
-                    }
-                }
+            trySpoofMissile(engine, es.spoofedMissiles, m);
+        }
+    }
+
+    private boolean tryOverloadMissile(CombatEngineAPI engine, Map<MissileAPI, Integer> detTiers,
+                                       MissileAPI m, List<ShipAPI> detachedRelays) {
+        // Force early detonation: 5% solo, up to 25% across 5 overlapping Clios.
+        // Tracks highest stack tier checked per missile so entering denser overlap rolls once more.
+        int activeStacks = countCoveringRelays(detachedRelays, m.getLocation());
+        Integer prevObj = detTiers.get(m);
+        int prevStacks = prevObj != null ? prevObj : 0;
+        if (activeStacks <= prevStacks) {
+            return false;
+        }
+        detTiers.put(m, activeStacks);
+        if (Math.random() >= OVERLOAD_DETONATE_CHANCE_PER_STACK * (activeStacks - prevStacks)) {
+            return false;
+        }
+
+        Vector2f loc = new Vector2f(m.getLocation());
+        engine.removeEntity(m);
+        if (MagicRender.screenCheck(0.2f, loc)) {
+            engine.spawnExplosion(loc, ZERO_VEL, OVERLOAD_FLASH_COLOR, 75f, 0.38f);
+            engine.addHitParticle(loc, ZERO_VEL, 68f, 1.0f, 0.24f, OVERLOAD_FLASH_COLOR);
+            SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
+            if (ring != null) {
+                MagicRender.battlespace(
+                        ring, loc, new Vector2f(),
+                        new Vector2f(22f, 22f),
+                        new Vector2f(240f, 240f),
+                        0f, 0f, OVERLOAD_RING_COLOR, true,
+                        0.02f, 0.04f, 0.22f
+                );
             }
         }
+        Global.getSoundPlayer().playSound("explosion_missile", 1.2f, 0.55f, loc, ZERO_VEL);
+        return true;
     }
 
-    private void applyJamSource(CombatEngineAPI engine, ShipAPI target, String sourceId) {
-        Map<ShipAPI, Set<String>> map = getJamSourcesMap(engine);
-        Set<String> sources = map.get(target);
+    private void trySpoofMissile(CombatEngineAPI engine, Set<MissileAPI> spoofed, MissileAPI m) {
+        if (!m.isGuided() || spoofed.contains(m)) {
+            return;
+        }
+        MissileAIPlugin ai = m.getUnwrappedMissileAI();
+        if (!(ai instanceof GuidedMissileAI)) {
+            return;
+        }
+        GuidedMissileAI guided = (GuidedMissileAI) ai;
+        if (guided.getTarget() == null) {
+            return;
+        }
+        guided.setTarget(null);
+        float deflectAngle = m.getFacing() + (Math.random() < 0.5 ? 90f : -90f);
+        Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(deflectAngle);
+        nudge.scale(MISSILE_DEFLECT_SPEED);
+        if (m.getVelocity() != null) {
+            Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
+        }
+        spoofed.add(m);
+        if (MagicRender.screenCheck(0.15f, m.getLocation())) {
+            engine.addHitParticle(m.getLocation(), ZERO_VEL, 26f, 0.85f, 0.18f, SPOOF_SPARK_COLOR);
+        }
+    }
+
+    private void clearJammedEnemies(EngineState es, RelayState rs, String shipId) {
+        for (ShipAPI prev : rs.jammedEnemies) {
+            removeJamSource(es, prev, shipId);
+        }
+        rs.jammedEnemies.clear();
+    }
+
+    private void applyJamSource(EngineState es, ShipAPI target, String sourceId) {
+        Set<String> sources = es.jamSources.get(target);
         if (sources == null) {
             sources = new HashSet<>();
-            map.put(target, sources);
+            es.jamSources.put(target, sources);
         }
         sources.add(sourceId);
-        int stacks = Math.min(MAX_JAM_STACKS, sources.size());
-        applyJamStats(target, stacks);
+        applyJamStats(target, Math.min(MAX_JAM_STACKS, sources.size()));
     }
 
-    private void removeJamSource(CombatEngineAPI engine, ShipAPI target, String sourceId) {
+    private void removeJamSource(EngineState es, ShipAPI target, String sourceId) {
         if (target == null) {
             return;
         }
-        Map<ShipAPI, Set<String>> map = getJamSourcesMap(engine);
-        Set<String> sources = map.get(target);
+        Set<String> sources = es.jamSources.get(target);
         if (sources == null) {
             return;
         }
         sources.remove(sourceId);
         if (sources.isEmpty()) {
-            map.remove(target);
+            es.jamSources.remove(target);
             unapplyJamStats(target);
         } else {
             applyJamStats(target, Math.min(MAX_JAM_STACKS, sources.size()));
@@ -479,21 +468,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
         ShipAPI ship = (ShipAPI) stats.getEntity();
         String shipId = ship.getId();
-
-        Object jammedObj = engine.getCustomData().remove(JAMMED_SET_PREFIX + shipId);
-        if (jammedObj instanceof Set) {
-            for (Object obj : (Set<?>) jammedObj) {
-                if (obj instanceof ShipAPI) {
-                    removeJamSource(engine, (ShipAPI) obj, shipId);
-                }
-            }
+        EngineState es = getEngineState(engine);
+        RelayState rs = es.relays.remove(shipId);
+        if (rs != null) {
+            clearJammedEnemies(es, rs, shipId);
         }
-
-        engine.getCustomData().remove(RING_TIMER_PREFIX + shipId);
-        engine.getCustomData().remove(PULSE_TIMER_PREFIX + shipId);
-        engine.getCustomData().remove(SPOOF_TIMER_PREFIX + shipId);
-        engine.getCustomData().remove(LINK_BLEND_PREFIX + shipId);
-        engine.getCustomData().remove(LAST_HOST_PREFIX + shipId);
     }
 
     @Override
@@ -502,5 +481,22 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             return new StatusData("jamming hostile fire-control", true);
         }
         return null;
+    }
+
+    private static float clamp01(float v) {
+        return Math.max(0f, Math.min(1f, v));
+    }
+
+    private static float lerp(float a, float b, float t) {
+        return a + (b - a) * t;
+    }
+
+    private static Color lerpColor(Color a, Color b, float t) {
+        return new Color(
+                Math.round(lerp(a.getRed(), b.getRed(), t)),
+                Math.round(lerp(a.getGreen(), b.getGreen(), t)),
+                Math.round(lerp(a.getBlue(), b.getBlue(), t)),
+                Math.round(lerp(a.getAlpha(), b.getAlpha(), t))
+        );
     }
 }
