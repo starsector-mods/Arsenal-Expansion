@@ -39,9 +39,9 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final int MAX_JAM_STACKS = 5;
     public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
 
+    public static final String DET_TIERS_KEY = "ae_ecm_relay_det_tiers";
     private static final String JAM_SOURCES_KEY = "ae_ecm_relay_jam_sources";
     private static final String SPOOFED_KEY = "ae_ecm_relay_spoofed";
-    private static final String DET_TIERS_KEY = "ae_ecm_relay_det_tiers";
 
     private static final Color JAM_RING = new Color(85, 200, 255, 80);
     private static final Color LINK_RING = new Color(110, 215, 255, 100);
@@ -199,11 +199,11 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             }
 
             if (detached == null) detached = collectDetachedRelays(engine, owner);
-            int stacks = countCovering(detached, m.getLocation());
-            int prev = detTiers.getOrDefault(m, 0);
-            if (stacks > prev) {
-                detTiers.put(m, stacks);
-                if (Math.random() < OVERLOAD_DETONATE_CHANCE_PER_STACK * (stacks - prev)) {
+            int chancePct = countCovering(detached, m.getLocation()) * Math.round(OVERLOAD_DETONATE_CHANCE_PER_STACK * 100f);
+            int prevPct = detTiers.getOrDefault(m, 0);
+            if (chancePct > prevPct) {
+                detTiers.put(m, chancePct);
+                if (Math.random() < (chancePct - prevPct) * 0.01f) {
                     detonateMissile(engine, m);
                     continue;
                 }
@@ -224,19 +224,19 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         }
     }
 
-    private static void detonateMissile(CombatEngineAPI engine, MissileAPI m) {
+    public static void detonateMissile(CombatEngineAPI engine, MissileAPI m) {
         Vector2f loc = new Vector2f(m.getLocation());
         engine.removeEntity(m);
         if (MagicRender.screenCheck(0.2f, loc)) {
-            engine.spawnExplosion(loc, ZERO, OVERLOAD_FLASH, 75f, 0.38f);
-            engine.addHitParticle(loc, ZERO, 68f, 1.0f, 0.24f, OVERLOAD_FLASH);
+            engine.spawnExplosion(loc, ZERO, OVERLOAD_FLASH, 110f, 0.42f);
+            engine.addHitParticle(loc, ZERO, 92f, 1.0f, 0.28f, OVERLOAD_FLASH);
             SpriteAPI ring = Global.getSettings().getSprite("AE_fx", "ae_effectcircle1");
             if (ring != null) {
-                MagicRender.battlespace(ring, loc, new Vector2f(), new Vector2f(22f, 22f),
-                        new Vector2f(240f, 240f), 0f, 0f, OVERLOAD_RING, true, 0.02f, 0.04f, 0.22f);
+                MagicRender.battlespace(ring, loc, new Vector2f(), new Vector2f(28f, 28f),
+                        new Vector2f(290f, 290f), 0f, 0f, OVERLOAD_RING, true, 0.02f, 0.04f, 0.26f);
             }
         }
-        Global.getSoundPlayer().playSound("explosion_missile", 1.2f, 0.55f, loc, ZERO);
+        Global.getSoundPlayer().playSound("explosion_missile", 1.15f, 0.75f, loc, ZERO);
     }
 
     public static int countActiveLinkedRelays(CombatEngineAPI engine, ShipAPI host) {

@@ -3,6 +3,7 @@ package data.shipsystems.scripts;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
@@ -32,6 +33,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     public static final float RANGE = 950f;
     public static final float RANGE_PER_LINKED_CLIO = 65f;
     public static final int MAX_LINKED_CLIOS = 5;
+    public static final int DETONATE_BASE_PCT = 5;
+    public static final int DETONATE_STEP_PCT = 5;
     private static final float RING_SPRITE_RATIO = 512f / 492f;
     private static final float PULSE_START_DIAMETER = 260f;
     private static final Color BOUNDARY_COLOR = new Color(85, 190, 255, 90);
@@ -43,6 +46,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     private static final String BUFF_PREFIX = "sympatheticsubsystems_";
     private static final String RING_TIMER_PREFIX = "ae_symp_ring_";
     private static final String PULSE_TIMER_PREFIX = "ae_symp_pulse_";
+    private static final String MISSILE_TIMER_PREFIX = "ae_symp_msl_";
     private static final String VIS_RANGE_PREFIX = "ae_symp_vis_range_";
 
     @SuppressWarnings("unchecked")
@@ -167,7 +171,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
 
         float dt = engine.getElapsedInLastFrame();
-        float effectiveRange = getEffectiveRange(engine, ship);
+        int linkedClios = Math.min(MAX_LINKED_CLIOS, AEECMRelayStats.countActiveLinkedRelays(engine, ship));
+        float effectiveRange = RANGE + linkedClios * RANGE_PER_LINKED_CLIO;
         String visRangeKey = VIS_RANGE_PREFIX + sourceId;
         Object prevRangeObj = engine.getCustomData().get(visRangeKey);
         float visRange = prevRangeObj instanceof Float ? (Float) prevRangeObj : effectiveRange;
@@ -249,6 +254,45 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             });
 
             buffed.addAll(current);
+
+            if (linkedClios >= 1) {
+                IntervalUtil mslTimer = getTimer(engine, MISSILE_TIMER_PREFIX + sourceId, 0.25f, 0.35f);
+                mslTimer.advance(dt);
+                if (mslTimer.intervalElapsed()) {
+                    overloadHostileMissiles(engine, ship, effectiveRange, linkedClios);
+                }
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void overloadHostileMissiles(CombatEngineAPI engine, ShipAPI ship, float range, int linkedClios) {
+        Object o = engine.getCustomData().get(AEECMRelayStats.DET_TIERS_KEY);
+        Map<MissileAPI, Integer> detTiers;
+        if (o instanceof Map) {
+            detTiers = (Map<MissileAPI, Integer>) o;
+        } else {
+            detTiers = new HashMap<>();
+            engine.getCustomData().put(AEECMRelayStats.DET_TIERS_KEY, detTiers);
+        }
+        detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+
+        int owner = ship.getOwner();
+        float maxDist = range + ship.getCollisionRadius();
+        int chancePct = DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios; // 10% at 1 Clio, +5% each up to 30% at 5
+        for (MissileAPI m : engine.getMissiles()) {
+            if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
+                    || m.isExpired() || m.isFizzling() || m.getLocation() == null
+                    || Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
+                continue;
+            }
+            int prevPct = detTiers.getOrDefault(m, 0);
+            if (chancePct > prevPct) {
+                detTiers.put(m, chancePct);
+                if (Math.random() < (chancePct - prevPct) * 0.01f) {
+                    AEECMRelayStats.detonateMissile(engine, m);
+                }
+            }
         }
     }
 
@@ -278,6 +322,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
         engine.getCustomData().remove(timerKey);
         engine.getCustomData().remove(pulseKey);
+        engine.getCustomData().remove(MISSILE_TIMER_PREFIX + sourceId);
         engine.getCustomData().remove(VIS_RANGE_PREFIX + sourceId);
     }
 
