@@ -44,6 +44,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     public static final String SHARED_BUFF_KEY = "ae_sympathetic_subsystems_buff";
     private static final String SOURCES_MAP_KEY = "ae_symp_sources_map";
     private static final String BUFF_PREFIX = "sympatheticsubsystems_";
+    private static final String STATUS_KEY = "ae_symp_link_status";
     private static final String RING_TIMER_PREFIX = "ae_symp_ring_";
     private static final String PULSE_TIMER_PREFIX = "ae_symp_pulse_";
     private static final String MISSILE_TIMER_PREFIX = "ae_symp_msl_";
@@ -237,6 +238,16 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         }
 
         if (state == State.ACTIVE) {
+            if (ship == engine.getPlayerShip()) {
+                ShipSystemAPI sys = ship.getSystem();
+                String icon = sys != null ? sys.getSpecAPI().getIconSpriteName() : null;
+                String title = sys != null ? sys.getDisplayName() : "Sympathetic Subsystems";
+                int chancePct = linkedClios >= 1 ? DETONATE_BASE_PCT + DETONATE_STEP_PCT * linkedClios : 0;
+                String msg = linkedClios >= 1
+                        ? "Linked: " + linkedClios + " Clio(s) - " + chancePct + "% missile overload"
+                        : "Linked: 0 Clios - buff only";
+                engine.maintainStatusForPlayerShip(STATUS_KEY, icon, title, msg, false);
+            }
             Set<ShipAPI> buffed = getBuffedSet(engine, buffKey);
             List<ShipAPI> nearby = AIUtils.getNearbyAllies(ship, effectiveRange);
             Set<ShipAPI> current = new HashSet<>(nearby);
