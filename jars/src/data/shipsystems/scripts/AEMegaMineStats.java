@@ -32,8 +32,9 @@ import java.util.List;
  * deploys a single heavy 1200-HP Mega Mine (96su visual / 48su collision) at the cursor
  * or AI target with cordite-smoke, amber shockwave, and ordnance-spark burst. After a 1.6s
  * arming delay, it triggers when an enemy ship enters 160su (or at the end of its 10.0s fuse),
- * escalating smoothly over a 1.8s windup before releasing a shockwave that deals 1200 direct
- * hull damage (420su radius), bypassing shields and armor with no friendly fire.
+ * escalating smoothly over a 1.8s windup before releasing a split shockwave:
+ * 600 HE (hits shields/armor) + 300 direct hull damage (bypassing shields/armor)
+ * across a 420su radius with no friendly fire.
  */
 public class AEMegaMineStats extends BaseShipSystemScript {
 
@@ -48,8 +49,10 @@ public class AEMegaMineStats extends BaseShipSystemScript {
     public static final float MEGA_TRIGGER_RANGE = 160f;
     public static final float MEGA_WINDUP_TIME = 1.80f;
     public static final float MEGA_MAX_FUSE_TIME = 10.0f;
-    public static final float MEGA_DAMAGE = 1200f;
-    public static final float MEGA_RUPTURE_DAMAGE = 350f;
+    public static final float MEGA_DAMAGE = 600f;
+    public static final float MEGA_HULL_DAMAGE = 300f;
+    public static final float MEGA_RUPTURE_DAMAGE = 150f;
+    public static final float MEGA_RUPTURE_HULL_DAMAGE = 100f;
     public static final float MEGA_BLAST_RADIUS = 420f;
     public static final float MEGA_CORE_RADIUS = 250f;
     public static final float MEGA_IDLE_SPIN = 35f;
@@ -441,8 +444,11 @@ public class AEMegaMineStats extends BaseShipSystemScript {
     private void detonateMegaMine(CombatEngineAPI engine, ShipAPI source, MissileAPI mine,
                                   Vector2f loc, boolean fullBlast) {
         float dmg = fullBlast ? MEGA_DAMAGE : MEGA_RUPTURE_DAMAGE;
+        float hullDmg = fullBlast ? MEGA_HULL_DAMAGE : MEGA_RUPTURE_HULL_DAMAGE;
         if (source != null) {
-            dmg *= source.getMutableStats().getMissileWeaponDamageMult().getModifiedValue();
+            float mult = source.getMutableStats().getMissileWeaponDamageMult().getModifiedValue();
+            dmg *= mult;
+            hullDmg *= mult;
         }
         float radius = fullBlast ? MEGA_BLAST_RADIUS : 200f;
         float core = fullBlast ? MEGA_CORE_RADIUS : 115f;
@@ -451,8 +457,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                 0.12f,
                 radius,
                 core,
-                0f,
-                0f,
+                dmg,
+                dmg * 0.5f,
                 CollisionClass.PROJECTILE_NO_FF,
                 CollisionClass.PROJECTILE_NO_FF,
                 3.5f,
@@ -467,7 +473,7 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         spec.setUseDetailedExplosion(true);
         engine.spawnDamagingExplosion(spec, source, loc, false);
         int owner = source != null ? source.getOwner() : (mine != null ? mine.getOwner() : -1);
-        applyShockwaveHullDamage(engine, source, owner, loc, dmg, radius, core);
+        applyShockwaveHullDamage(engine, source, owner, loc, hullDmg, radius, core);
         spawnDetonationShockwave(engine, loc, fullBlast);
 
         if (fullBlast) {

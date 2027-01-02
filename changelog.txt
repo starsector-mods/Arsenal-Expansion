@@ -9,7 +9,7 @@ Version 1.5.8 (WIP - January 1 2027)
 	- Lowered relay flux upkeep (3.5%/s > 2%/s) and updated AI to escort behind active Theseuses, spread across nearby fleet ships when unlinked, and disengage safely when damaged or high-flux
 	- Removed built-in Terminator escort drone and fighter bay
 - Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
-- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother countdown, shockwave VFX, direct hull damage bypassing shields and armor, and smarter target/retreat AI (also manages engage/retreat posture on shieldless Vanquish hulls)
+- Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother countdown, shockwave VFX, split damage (600 HE + 300 direct hull bypassing shields and armor), and smarter target/retreat AI (also manages engage/retreat posture on shieldless Vanquish hulls)
 - Scrapper - added built-in Reinforced Bulkheads (4 > 5 DP), filled Escort OP, and gave Scrapper (D) distinct Raider and Junk loadouts
 - Pulse Rocket MRM - gave rockets great guidance in a 3-shot burst (down from 5), locked to base stats and immune to bonuses, maluses, flares, and ECM
 
