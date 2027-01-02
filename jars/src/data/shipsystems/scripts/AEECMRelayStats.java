@@ -195,6 +195,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || !m.isGuided() || m.isMine() || m.isFlare()
                     || m.isExpired() || m.isFizzling() || m.getLocation() == null
+                    || "ae_pulse_rocket".equals(m.getProjectileSpecId())
                     || Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
                 continue;
             }

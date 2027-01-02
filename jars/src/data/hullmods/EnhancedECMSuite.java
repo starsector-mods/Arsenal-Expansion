@@ -106,7 +106,8 @@ public class EnhancedECMSuite extends BaseHullMod {
 
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
-                    || m.isExpired() || m.isFizzling() || !m.isGuided() || spoofed.contains(m)) {
+                    || m.isExpired() || m.isFizzling() || !m.isGuided() || spoofed.contains(m)
+                    || "ae_pulse_rocket".equals(m.getProjectileSpecId())) {
                 continue;
             }
             if (Misc.getDistance(ship.getLocation(), m.getLocation()) > maxDist) {
