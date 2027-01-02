@@ -14,7 +14,7 @@ import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * Fixed-spec guided AI for the Pulse Rocket MRM (ae_pulse_rocket).
+ * Fixed-spec guided AI for the Pulse MRM Launcher (ae_pulse_rocket).
  * Drives Starsector's native TURN_LEFT/TURN_RIGHT/ACCELERATE commands with
  * intercept prediction, off-course over-correction (same pattern as WillowAi),
  * and gentle drift damping so fast rockets track cleanly.
