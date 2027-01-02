@@ -54,27 +54,31 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
     private static final String VIS_RANGE_PREFIX = "ae_symp_vis_range_";
 
     @SuppressWarnings("unchecked")
-    private static Map<ShipAPI, Map<String, Integer>> getSourcesMap(CombatEngineAPI engine) {
+    private static Map<ShipAPI, Map<String, Float>> getSourcesMap(CombatEngineAPI engine) {
         Object existing = engine.getCustomData().get(SOURCES_MAP_KEY);
         if (existing instanceof Map) {
-            return (Map<ShipAPI, Map<String, Integer>>) existing;
+            return (Map<ShipAPI, Map<String, Float>>) existing;
         }
-        Map<ShipAPI, Map<String, Integer>> map = new HashMap<>();
+        Map<ShipAPI, Map<String, Float>> map = new HashMap<>();
         engine.getCustomData().put(SOURCES_MAP_KEY, map);
         return map;
     }
 
     public static void applySympatheticBuff(CombatEngineAPI engine, ShipAPI target, String sourceId, int linkedClios) {
+        int clamped = Math.max(0, Math.min(MAX_LINKED_CLIOS, linkedClios));
+        applySympatheticBuffPct(engine, target, sourceId, FLEET_BASE_PCT + FLEET_STEP_PCT * clamped);
+    }
+
+    public static void applySympatheticBuffPct(CombatEngineAPI engine, ShipAPI target, String sourceId, float pct) {
         if (engine == null || target == null || sourceId == null || !target.isAlive()) {
             return;
         }
-        Map<ShipAPI, Map<String, Integer>> map = getSourcesMap(engine);
-        Map<String, Integer> sources = map.computeIfAbsent(target, k -> new HashMap<>());
-        int clamped = Math.max(0, Math.min(MAX_LINKED_CLIOS, linkedClios));
-        Integer prev = sources.put(sourceId, clamped);
-        int bestTier = maxTier(sources);
-        if (prev == null || prev != clamped || bestTier == clamped) {
-            applyBuffStats(target, bestTier);
+        Map<ShipAPI, Map<String, Float>> map = getSourcesMap(engine);
+        Map<String, Float> sources = map.computeIfAbsent(target, k -> new HashMap<>());
+        Float prev = sources.put(sourceId, pct);
+        float bestPct = maxPct(sources);
+        if (prev == null || Math.abs(prev - pct) > 0.001f || Math.abs(bestPct - pct) < 0.001f) {
+            applyBuffStats(target, bestPct);
         }
     }
 
@@ -82,8 +86,8 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         if (engine == null || target == null || sourceId == null) {
             return;
         }
-        Map<ShipAPI, Map<String, Integer>> map = getSourcesMap(engine);
-        Map<String, Integer> sources = map.get(target);
+        Map<ShipAPI, Map<String, Float>> map = getSourcesMap(engine);
+        Map<String, Float> sources = map.get(target);
         if (sources == null || sources.remove(sourceId) == null) {
             return;
         }
@@ -91,14 +95,14 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             map.remove(target);
             unapplyBuffStats(target);
         } else {
-            applyBuffStats(target, maxTier(sources));
+            applyBuffStats(target, maxPct(sources));
         }
     }
 
-    private static int maxTier(Map<String, Integer> sources) {
-        int best = 0;
-        for (int tier : sources.values()) {
-            if (tier > best) best = tier;
+    private static float maxPct(Map<String, Float> sources) {
+        float best = 0f;
+        for (float pct : sources.values()) {
+            if (pct > best) best = pct;
         }
         return best;
     }
@@ -366,8 +370,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
         engine.getCustomData().remove(VIS_RANGE_PREFIX + sourceId);
     }
 
-    private static void applyBuffStats(ShipAPI target, int linkedClios) {
-        float pct = FLEET_BASE_PCT + FLEET_STEP_PCT * linkedClios; // 2.5% base -> 5.0% at 5 Clios
+    private static void applyBuffStats(ShipAPI target, float pct) {
         float mult = 1f - pct * 0.01f;
         MutableShipStatsAPI s = target.getMutableStats();
         s.getMaxSpeed().modifyPercent(SHARED_BUFF_KEY, pct);

@@ -38,6 +38,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final float RELAY_LINK_RANGE = 1600f;
     public static final int MAX_JAM_STACKS = 5;
     public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
+    public static final float LOCAL_ALLY_BUFF_PCT = 3.0f;
 
     public static final String DET_TIERS_KEY = "ae_ecm_relay_det_tiers";
     private static final String JAM_SOURCES_KEY = "ae_ecm_relay_jam_sources";
@@ -56,6 +57,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private static final Vector2f ZERO = new Vector2f();
 
     private final Set<ShipAPI> jammed = new HashSet<>();
+    private final Set<ShipAPI> buffedAllies = new HashSet<>();
     private final IntervalUtil ringTimer = new IntervalUtil(0.85f, 0.95f);
     private final IntervalUtil pulseTimer = new IntervalUtil(1.05f, 1.20f);
     private final IntervalUtil jamTimer = new IntervalUtil(0.10f, 0.14f);
@@ -168,6 +170,23 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 return false;
             });
             jammed.addAll(current);
+
+            Set<ShipAPI> currentAllies = new HashSet<>();
+            for (ShipAPI ally : AIUtils.getNearbyAllies(ship, RANGE)) {
+                if (ally != null && ally != ship && ally.isAlive() && !ally.isHulk()
+                        && !ally.isFighter() && !ally.isDrone() && !ally.isShuttlePod()) {
+                    currentAllies.add(ally);
+                    AESympatheticSubsystemsScript.applySympatheticBuffPct(engine, ally, id, LOCAL_ALLY_BUFF_PCT);
+                }
+            }
+            buffedAllies.removeIf(a -> {
+                if (!currentAllies.contains(a)) {
+                    AESympatheticSubsystemsScript.removeSympatheticBuff(engine, a, id);
+                    return true;
+                }
+                return false;
+            });
+            buffedAllies.addAll(currentAllies);
         }
 
         // setJitter is per-frame, so refresh it on already-tracked targets between scans
@@ -295,6 +314,10 @@ public class AEECMRelayStats extends BaseShipSystemScript {
         Map<ShipAPI, Set<String>> sourcesMap = getMap(engine, JAM_SOURCES_KEY);
         for (ShipAPI prev : jammed) removeJamSource(sourcesMap, prev, shipId);
         jammed.clear();
+        for (ShipAPI ally : buffedAllies) {
+            AESympatheticSubsystemsScript.removeSympatheticBuff(engine, ally, shipId);
+        }
+        buffedAllies.clear();
         jamTimer.forceIntervalElapsed();
     }
 
