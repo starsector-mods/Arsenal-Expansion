@@ -32,8 +32,8 @@ import java.util.List;
  * deploys a single heavy 1200-HP Mega Mine (96su visual / 48su collision) at the cursor
  * or AI target with cordite-smoke, amber shockwave, and ordnance-spark burst. After a 1.6s
  * arming delay, it triggers when an enemy ship enters 160su (or at the end of its 10.0s fuse),
- * escalating smoothly over a 1.8s windup before detonating in a 1200-HE blast (420su radius)
- * with layered shockwave VFX and no friendly fire.
+ * escalating smoothly over a 1.8s windup before releasing a shockwave that deals 1200 direct
+ * hull damage (420su radius), bypassing shields and armor with no friendly fire.
  */
 public class AEMegaMineStats extends BaseShipSystemScript {
 
@@ -451,8 +451,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
                 0.12f,
                 radius,
                 core,
-                dmg,
-                dmg * 0.5f,
+                0f,
+                0f,
                 CollisionClass.PROJECTILE_NO_FF,
                 CollisionClass.PROJECTILE_NO_FF,
                 3.5f,
@@ -466,6 +466,8 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         spec.setShowGraphic(true);
         spec.setUseDetailedExplosion(true);
         engine.spawnDamagingExplosion(spec, source, loc, false);
+        int owner = source != null ? source.getOwner() : (mine != null ? mine.getOwner() : -1);
+        applyShockwaveHullDamage(engine, source, owner, loc, dmg, radius, core);
         spawnDetonationShockwave(engine, loc, fullBlast);
 
         if (fullBlast) {
@@ -475,6 +477,44 @@ public class AEMegaMineStats extends BaseShipSystemScript {
         }
         if (mine != null && engine.isEntityInPlay(mine)) {
             engine.removeEntity(mine);
+        }
+    }
+
+    private void applyShockwaveHullDamage(CombatEngineAPI engine, ShipAPI source, int owner,
+                                          Vector2f loc, float dmg, float radius, float core) {
+        if (loc == null || dmg <= 0f || radius <= 0f) {
+            return;
+        }
+        for (ShipAPI other : engine.getShips()) {
+            if (other == null || other.getOwner() == owner || !other.isAlive() || other.isHulk()
+                    || other.isPhased() || other.getLocation() == null) {
+                continue;
+            }
+            float centerDist = Misc.getDistance(loc, other.getLocation());
+            float edgeDist = Math.max(0f, centerDist - other.getCollisionRadius());
+            if (edgeDist > radius) {
+                continue;
+            }
+            float falloff = 1f;
+            if (edgeDist > core && radius > core) {
+                falloff = 1f - 0.5f * ((edgeDist - core) / (radius - core));
+            }
+            float hitDmg = Math.max(1f, dmg * falloff);
+            float dir = Misc.getAngleInDegrees(other.getLocation(), loc);
+            Vector2f hitPt = MathUtils.getPointOnCircumference(
+                    other.getLocation(), Math.min(other.getCollisionRadius(), centerDist), dir);
+
+            float hp = other.getHitpoints();
+            if (hitDmg >= hp) {
+                // Route lethal hit through applyDamage so Starsector awards kill credit and spawns destruction effects
+                other.setHitpoints(1f);
+                engine.applyDamage(other, hitPt, Math.max(1000f, hp * 20f), DamageType.HIGH_EXPLOSIVE, 0f, true, false, source, false);
+            } else {
+                other.setHitpoints(hp - hitDmg);
+            }
+            if (!other.isFighter() && !other.isDrone() && !other.isShuttlePod() && MagicRender.screenCheck(0.25f, hitPt)) {
+                engine.addFloatingDamageText(hitPt, hitDmg, EXPLOSION_PARTICLE_COLOR, other, source);
+            }
         }
     }
 
