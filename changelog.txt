@@ -11,7 +11,7 @@ Version 1.5.8 (WIP - January 1 2027)
 - Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
 - Anti-Ship Mine Bay (Vanquish) - enlarged Mega Mine sprite and blast radius with a longer, smoother detonation countdown, shockwave VFX, and smarter target/retreat AI (also manages engage/retreat posture on shieldless Vanquish hulls)
 - Scrapper - added built-in Reinforced Bulkheads (4 > 5 DP), filled Escort OP, and gave Scrapper (D) distinct Raider and Junk loadouts
-- Pulse Rocket MRM - gave rockets light ("poor") guidance locked to base stats and immune to bonuses, maluses, flares, and ECM
+- Pulse Rocket MRM - gave rockets great guidance in a 3-shot burst (down from 5), locked to base stats and immune to bonuses, maluses, flares, and ECM
 
 Version 1.5.7 (December 31 2026)
 - Note: New save recommended (required if an existing save already has a Vanquish with the old Upgraded Borer wing)

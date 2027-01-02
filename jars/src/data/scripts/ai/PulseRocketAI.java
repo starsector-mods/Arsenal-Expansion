@@ -21,13 +21,13 @@ public class PulseRocketAI implements MissileAIPlugin {
     private static final float BASE_SPEED = 1000f;
     private static final float BASE_RANGE = 1000f;
     private static final float BASE_FLIGHT_TIME = 1.4f;
-    private static final float BASE_TURN_RATE = 30f;
-    private static final float BASE_TURN_ACC = 90f;
+    private static final float BASE_TURN_RATE = 180f;
+    private static final float BASE_TURN_ACC = 500f;
     private static final float BASE_HP = 1000f;
     private static final float BASE_DAMAGE = 75f;
     private static final float BASE_EMP = 100f;
     private static final float SEARCH_RANGE = 1150f;
-    private static final float SEARCH_HALF_ARC = 55f;
+    private static final float SEARCH_HALF_ARC = 100f;
 
     private final MissileAPI missile;
     private final ShipAPI source;
@@ -102,7 +102,7 @@ public class PulseRocketAI implements MissileAIPlugin {
 
         float desiredAngle = Misc.getAngleInDegrees(missile.getLocation(), aim);
         float angleDiff = MathUtils.getShortestRotation(missile.getFacing(), desiredAngle);
-        float targetAv = Math.max(-BASE_TURN_RATE, Math.min(BASE_TURN_RATE, angleDiff * 3f));
+        float targetAv = Math.max(-BASE_TURN_RATE, Math.min(BASE_TURN_RATE, angleDiff * 5f));
         float av = missile.getAngularVelocity();
         float maxDelta = BASE_TURN_ACC * amount;
         if (targetAv > av) {
