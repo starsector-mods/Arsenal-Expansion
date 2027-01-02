@@ -7,34 +7,36 @@ import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipCommand;
 import com.fs.starfarer.api.util.Misc;
+import org.lazywizard.lazylib.FastTrig;
 import org.lazywizard.lazylib.MathUtils;
+import org.lazywizard.lazylib.VectorUtils;
+import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
  * Fixed-spec guided AI for the Pulse Rocket MRM (ae_pulse_rocket).
- * Uses 2-pass intercept prediction + perpendicular drift damping so fast
- * 1000 su/s rockets actually hit crossing and evading targets instead of
- * sliding past them. Does NOT implement GuidedMissileAI so DRFM, ECM
- * spoofing, and flares cannot hijack it, and locks spawned stats to base
- * values to ignore bonuses and maluses.
+ * Drives Starsector's native TURN_LEFT/TURN_RIGHT/ACCELERATE commands with
+ * intercept prediction, off-course over-correction (same pattern as WillowAi),
+ * and gentle drift damping so fast rockets track cleanly.
+ * Does NOT implement GuidedMissileAI so DRFM, ECM spoofing, and flares
+ * cannot hijack it, and locks spawned stats to base values.
  */
 public class PulseRocketAI implements MissileAIPlugin {
 
     private static final float BASE_SPEED = 1000f;
     private static final float BASE_RANGE = 1000f;
     private static final float BASE_FLIGHT_TIME = 1.4f;
-    private static final float BASE_TURN_RATE = 240f;
-    private static final float BASE_TURN_ACC = 720f;
+    private static final float BASE_TURN_RATE = 260f;
     private static final float BASE_HP = 1000f;
     private static final float BASE_DAMAGE = 75f;
     private static final float BASE_EMP = 100f;
-    private static final float SEARCH_RANGE = 1300f;
-    private static final float DRIFT_DAMP_RATE = 7.5f;
-    private static final float FORWARD_ACCEL = 2000f;
+    private static final float SEARCH_RANGE = 1350f;
+    private static final float DRIFT_DAMP_RATE = 5.0f;
 
     private final MissileAPI missile;
     private final ShipAPI source;
     private ShipAPI target;
+    private Vector2f lead = new Vector2f();
     private float targetTimer = 0f;
 
     public PulseRocketAI(MissileAPI missile, ShipAPI launchingShip) {
@@ -66,54 +68,57 @@ public class PulseRocketAI implements MissileAIPlugin {
             return;
         }
 
-        missile.giveCommand(ShipCommand.ACCELERATE);
-
         targetTimer -= amount;
-        if (!isValidTarget(target) || targetTimer <= 0f) {
-            targetTimer = 0.2f;
-            if (!isValidTarget(target)) {
-                target = pickTarget(engine);
-            }
-        }
-
-        Vector2f vel = missile.getVelocity();
         if (!isValidTarget(target)) {
-            dampRotation(amount);
-            clampSpeed(vel);
+            target = pickTarget(engine);
+            targetTimer = 0f;
+        }
+        if (!isValidTarget(target)) {
+            missile.giveCommand(ShipCommand.ACCELERATE);
+            clampSpeed(missile.getVelocity());
             return;
         }
 
-        // 2-pass intercept prediction
-        Vector2f mLoc = missile.getLocation();
-        Vector2f tLoc = target.getLocation();
-        Vector2f tVel = target.getVelocity();
-        float dist = Misc.getDistance(mLoc, tLoc);
-        float t = Math.min(0.85f, dist / BASE_SPEED);
-        float aimX = tLoc.x + (tVel != null ? tVel.x * t : 0f);
-        float aimY = tLoc.y + (tVel != null ? tVel.y * t : 0f);
-        if (tVel != null) {
-            float dx = aimX - mLoc.x;
-            float dy = aimY - mLoc.y;
-            t = Math.min(0.85f, (float) Math.sqrt(dx * dx + dy * dy) / BASE_SPEED);
-            aimX = tLoc.x + tVel.x * t;
-            aimY = tLoc.y + tVel.y * t;
+        if (targetTimer <= 0f) {
+            targetTimer = 0.05f;
+            Vector2f computed = AIUtils.getBestInterceptPoint(
+                    missile.getLocation(),
+                    BASE_SPEED,
+                    target.getLocation(),
+                    target.getVelocity() != null ? target.getVelocity() : new Vector2f());
+            lead = computed != null ? computed : new Vector2f(target.getLocation());
         }
 
-        float desiredAngle = Misc.getAngleInDegrees(mLoc, new Vector2f(aimX, aimY));
-        float angleDiff = MathUtils.getShortestRotation(missile.getFacing(), desiredAngle);
+        float correctAngle = VectorUtils.getAngle(missile.getLocation(), lead);
 
-        // Critically damped turn rate so nose snaps onto intercept without oscillating
-        float targetAv = Math.max(-BASE_TURN_RATE, Math.min(BASE_TURN_RATE, angleDiff * 8f));
-        float av = missile.getAngularVelocity();
-        float maxDelta = BASE_TURN_ACC * amount;
-        if (targetAv > av) {
-            av = Math.min(targetAv, av + maxDelta);
-        } else {
-            av = Math.max(targetAv, av - maxDelta);
+        // Over-steer based on velocity-vs-bearing error (WillowAi / Tartiflette pattern)
+        Vector2f vel = missile.getVelocity();
+        if (vel != null && vel.lengthSquared() > 1f) {
+            float velAngle = VectorUtils.getFacing(vel);
+            float offCourse = MathUtils.getShortestRotation(velAngle, correctAngle);
+            float correction = MathUtils.getShortestRotation(correctAngle, velAngle + 180f)
+                    * 0.5f * (float) FastTrig.sin(Math.toRadians(Math.min(Math.abs(offCourse), 45f)));
+            correctAngle += correction;
         }
-        missile.setAngularVelocity(av);
 
-        // Redirect velocity along the desired bearing (cancels sideways drift at 1000 su/s)
+        // Native Starsector steering commands (avoids EngineController braking against raw angularVelocity)
+        float aimAngle = MathUtils.getShortestRotation(missile.getFacing(), correctAngle);
+        if (aimAngle < -1f) {
+            missile.giveCommand(ShipCommand.TURN_RIGHT);
+        } else if (aimAngle > 1f) {
+            missile.giveCommand(ShipCommand.TURN_LEFT);
+        }
+        if (Math.abs(aimAngle) < 65f) {
+            missile.giveCommand(ShipCommand.ACCELERATE);
+        }
+
+        // Prevent overshoot oscillation at close range
+        float angVel = missile.getAngularVelocity();
+        if (Math.abs(aimAngle) < Math.abs(angVel) * 0.18f) {
+            missile.setAngularVelocity(Math.max(-BASE_TURN_RATE, Math.min(BASE_TURN_RATE, aimAngle / 0.18f)));
+        }
+
+        // Gently damp perpendicular drift while keeping speed capped to BASE_SPEED
         if (vel != null) {
             double rad = Math.toRadians(missile.getFacing());
             float fx = (float) Math.cos(rad);
@@ -121,22 +126,17 @@ public class PulseRocketAI implements MissileAIPlugin {
             float forward = vel.x * fx + vel.y * fy;
             float latX = vel.x - forward * fx;
             float latY = vel.y - forward * fy;
-
             float damp = Math.min(1f, DRIFT_DAMP_RATE * amount);
-            latX *= (1f - damp);
-            latY *= (1f - damp);
-            forward = Math.min(BASE_SPEED, forward + FORWARD_ACCEL * amount);
-
-            vel.x = forward * fx + latX;
-            vel.y = forward * fy + latY;
+            vel.x = forward * fx + latX * (1f - damp);
+            vel.y = forward * fy + latY * (1f - damp);
             clampSpeed(vel);
         }
-    }
 
-    private void dampRotation(float amount) {
-        float av = missile.getAngularVelocity();
-        float step = BASE_TURN_ACC * amount;
-        missile.setAngularVelocity(Math.abs(av) <= step ? 0f : av - Math.signum(av) * step);
+        // Clamp facing rate strictly to base turn rate so skills/ECM cannot alter agility
+        float clampedAv = Math.max(-BASE_TURN_RATE, Math.min(BASE_TURN_RATE, missile.getAngularVelocity()));
+        if (clampedAv != missile.getAngularVelocity()) {
+            missile.setAngularVelocity(clampedAv);
+        }
     }
 
     private static void clampSpeed(Vector2f vel) {
@@ -159,7 +159,6 @@ public class PulseRocketAI implements MissileAIPlugin {
         if (engine == null || missile == null || missile.getLocation() == null) {
             return null;
         }
-        // Always honor the launching ship's locked target within range
         if (source != null && isValidTarget(source.getShipTarget())) {
             return source.getShipTarget();
         }
@@ -182,7 +181,6 @@ public class PulseRocketAI implements MissileAIPlugin {
             }
             float angleOff = Math.abs(MathUtils.getShortestRotation(
                     missile.getFacing(), Misc.getAngleInDegrees(mLoc, other.getLocation())));
-            // Favor targets in front of the rocket while still allowing wide-angle locks
             float score = dist + angleOff * 6f;
             if (other.isFighter() || other.isDrone()) {
                 if (score < bestFighterScore) {

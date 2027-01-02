@@ -42,8 +42,8 @@
         ]
     },
     "engineSpec": {
-        "turnAcc": 720,
-        "turnRate": 240,
+        "turnAcc": 780,
+        "turnRate": 260,
         "acc": 2000,
         "dec": 1000
     },
