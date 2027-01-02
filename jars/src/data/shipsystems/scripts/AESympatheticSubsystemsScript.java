@@ -299,7 +299,7 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             buffed.addAll(current);
 
             if (linkedClios >= 1) {
-                IntervalUtil mslTimer = getTimer(engine, MISSILE_TIMER_PREFIX + sourceId, 0.25f, 0.35f);
+                IntervalUtil mslTimer = getTimer(engine, MISSILE_TIMER_PREFIX + sourceId, 0.12f, 0.18f);
                 mslTimer.advance(dt);
                 if (mslTimer.intervalElapsed()) {
                     overloadHostileMissiles(engine, ship, effectiveRange, linkedClios);
@@ -318,7 +318,16 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
             detTiers = new HashMap<>();
             engine.getCustomData().put(AEECMRelayStats.DET_TIERS_KEY, detTiers);
         }
+        Object so = engine.getCustomData().get(AEECMRelayStats.SPOOFED_KEY);
+        Set<MissileAPI> spoofed;
+        if (so instanceof Set) {
+            spoofed = (Set<MissileAPI>) so;
+        } else {
+            spoofed = new HashSet<>();
+            engine.getCustomData().put(AEECMRelayStats.SPOOFED_KEY, spoofed);
+        }
         detTiers.keySet().removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
+        spoofed.removeIf(m -> m == null || !engine.isEntityInPlay(m) || m.isExpired());
 
         int owner = ship.getOwner();
         float maxDist = range + ship.getCollisionRadius();
@@ -335,8 +344,10 @@ public class AESympatheticSubsystemsScript extends BaseShipSystemScript {
                 detTiers.put(m, chancePct);
                 if (Math.random() < (chancePct - prevPct) * 0.01f) {
                     AEECMRelayStats.detonateMissile(engine, ship, m);
+                    continue;
                 }
             }
+            AEECMRelayStats.spoofMissile(engine, ship, m, spoofed, LINK_JITTER_COLOR, 110f);
         }
     }
 

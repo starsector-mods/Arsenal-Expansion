@@ -43,8 +43,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final float LOCAL_ALLY_BUFF_PCT = 3.0f;
 
     public static final String DET_TIERS_KEY = "ae_ecm_relay_det_tiers";
+    public static final String SPOOFED_KEY = "ae_ecm_relay_spoofed";
     private static final String JAM_SOURCES_KEY = "ae_ecm_relay_jam_sources";
-    private static final String SPOOFED_KEY = "ae_ecm_relay_spoofed";
 
     private static final Color JAM_RING = new Color(85, 200, 255, 80);
     private static final Color LINK_RING = new Color(110, 215, 255, 100);
@@ -233,25 +233,39 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 }
             }
 
-            // Re-clear lock and veer outward each check so vanilla GuidedMissileAI cannot re-lock immediately
-            MissileAIPlugin ai = m.getUnwrappedMissileAI();
-            if (ai instanceof GuidedMissileAI) {
-                GuidedMissileAI guided = (GuidedMissileAI) ai;
-                boolean firstSpoof = spoofed.add(m);
-                if (guided.getTarget() != null || firstSpoof) {
-                    guided.setTarget(null);
-                    float toShip = Misc.getAngleInDegrees(m.getLocation(), ship.getLocation());
-                    float side = MathUtils.getShortestRotation(toShip, m.getFacing()) >= 0f ? 1f : -1f;
-                    m.setFacing(m.getFacing() + side * (firstSpoof ? 24f : 12f));
-                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + side * 65f);
-                    nudge.scale(firstSpoof ? 110f : 70f);
-                    if (m.getVelocity() != null) Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
-                    if (firstSpoof && MagicRender.screenCheck(0.15f, m.getLocation())) {
-                        engine.addHitParticle(m.getLocation(), ZERO, 34f, 0.9f, 0.22f, SPOOF_SPARK);
-                    }
-                }
-            }
+            spoofMissile(engine, ship, m, spoofed, SPOOF_SPARK, 110f);
         }
+    }
+
+    /**
+     * Continuously clears lock and veers a guided missile outward away from source
+     * so vanilla GuidedMissileAI cannot immediately re-lock on the next frame.
+     * Returns true on the first spoof applied to this missile.
+     */
+    public static boolean spoofMissile(CombatEngineAPI engine, ShipAPI source, MissileAPI m,
+                                       Set<MissileAPI> spoofed, Color sparkColor, float baseNudge) {
+        MissileAIPlugin ai = m.getUnwrappedMissileAI();
+        if (!(ai instanceof GuidedMissileAI)) {
+            return false;
+        }
+        GuidedMissileAI guided = (GuidedMissileAI) ai;
+        boolean firstSpoof = spoofed.add(m);
+        if (guided.getTarget() != null || firstSpoof) {
+            guided.setTarget(null);
+            float toShip = Misc.getAngleInDegrees(m.getLocation(), source.getLocation());
+            float side = MathUtils.getShortestRotation(toShip, m.getFacing()) >= 0f ? 1f : -1f;
+            m.setFacing(m.getFacing() + side * (firstSpoof ? 24f : 12f));
+            Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + side * 65f);
+            nudge.scale(firstSpoof ? baseNudge : baseNudge * 0.65f);
+            if (m.getVelocity() != null) {
+                Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
+            }
+            if (firstSpoof && sparkColor != null && MagicRender.screenCheck(0.15f, m.getLocation())) {
+                engine.addHitParticle(m.getLocation(), ZERO, 34f, 0.9f, 0.22f, sparkColor);
+            }
+            return firstSpoof;
+        }
+        return false;
     }
 
     public static void detonateMissile(CombatEngineAPI engine, ShipAPI source, MissileAPI m) {

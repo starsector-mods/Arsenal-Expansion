@@ -3,8 +3,6 @@ package data.hullmods;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
-import com.fs.starfarer.api.combat.GuidedMissileAI;
-import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -13,6 +11,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
+import data.shipsystems.scripts.AEECMRelayStats;
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
@@ -114,28 +113,8 @@ public class EnhancedECMSuite extends BaseHullMod {
                 continue;
             }
 
-            // Re-clear lock and veer outward each check so vanilla GuidedMissileAI cannot re-lock immediately
-            MissileAIPlugin ai = m.getUnwrappedMissileAI();
-            if (ai instanceof GuidedMissileAI) {
-                GuidedMissileAI guided = (GuidedMissileAI) ai;
-                boolean firstSpoof = spoofed.add(m);
-                if (guided.getTarget() != null || firstSpoof) {
-                    guided.setTarget(null);
-                    float toShip = Misc.getAngleInDegrees(m.getLocation(), ship.getLocation());
-                    float side = MathUtils.getShortestRotation(toShip, m.getFacing()) >= 0f ? 1f : -1f;
-                    m.setFacing(m.getFacing() + side * (firstSpoof ? 24f : 12f));
-                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + side * 65f);
-                    nudge.scale(firstSpoof ? DRFM_NUDGE_SPEED : DRFM_NUDGE_SPEED * 0.65f);
-                    if (m.getVelocity() != null) {
-                        Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
-                    }
-                    if (firstSpoof) {
-                        triggeredAny = true;
-                        if (MagicRender.screenCheck(0.15f, m.getLocation())) {
-                            engine.addHitParticle(m.getLocation(), ZERO_VEL, 34f, 0.9f, 0.22f, DRFM_SPARK_COLOR);
-                        }
-                    }
-                }
+            if (AEECMRelayStats.spoofMissile(engine, ship, m, spoofed, DRFM_SPARK_COLOR, DRFM_NUDGE_SPEED)) {
+                triggeredAny = true;
             }
         }
 
