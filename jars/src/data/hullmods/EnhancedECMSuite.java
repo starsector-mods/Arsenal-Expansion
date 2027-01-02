@@ -42,10 +42,10 @@ public class EnhancedECMSuite extends BaseHullMod {
     public static final float NAV_RATING = 3f;
 
     public static final float DRFM_RANGE = 500f;
-    private static final float DRFM_MIN_INTERVAL = 0.35f;
-    private static final float DRFM_MAX_INTERVAL = 0.45f;
+    private static final float DRFM_MIN_INTERVAL = 0.16f;
+    private static final float DRFM_MAX_INTERVAL = 0.22f;
     private static final float DRFM_CUE_COOLDOWN = 1.6f;
-    private static final float DRFM_NUDGE_SPEED = 70f;
+    private static final float DRFM_NUDGE_SPEED = 110f;
 
     private static final String CP_MOD_ID = "ae_enhanced_ecm_cp";
     private static final String DRFM_TIMER_PREFIX = "ae_drfm_timer_";
@@ -106,7 +106,7 @@ public class EnhancedECMSuite extends BaseHullMod {
 
         for (MissileAPI m : engine.getMissiles()) {
             if (m == null || m.getOwner() == owner || m.isMine() || m.isFlare()
-                    || m.isExpired() || m.isFizzling() || !m.isGuided() || spoofed.contains(m)
+                    || m.isExpired() || m.isFizzling() || !m.isGuided()
                     || "ae_pulse_rocket".equals(m.getProjectileSpecId())) {
                 continue;
             }
@@ -114,22 +114,26 @@ public class EnhancedECMSuite extends BaseHullMod {
                 continue;
             }
 
+            // Re-clear lock and veer outward each check so vanilla GuidedMissileAI cannot re-lock immediately
             MissileAIPlugin ai = m.getUnwrappedMissileAI();
             if (ai instanceof GuidedMissileAI) {
                 GuidedMissileAI guided = (GuidedMissileAI) ai;
-                if (guided.getTarget() != null) {
+                boolean firstSpoof = spoofed.add(m);
+                if (guided.getTarget() != null || firstSpoof) {
                     guided.setTarget(null);
-                    float deflectAngle = m.getFacing() + (Math.random() < 0.5 ? 90f : -90f);
-                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(deflectAngle);
-                    nudge.scale(DRFM_NUDGE_SPEED);
+                    float toShip = Misc.getAngleInDegrees(m.getLocation(), ship.getLocation());
+                    float side = MathUtils.getShortestRotation(toShip, m.getFacing()) >= 0f ? 1f : -1f;
+                    m.setFacing(m.getFacing() + side * (firstSpoof ? 24f : 12f));
+                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + side * 65f);
+                    nudge.scale(firstSpoof ? DRFM_NUDGE_SPEED : DRFM_NUDGE_SPEED * 0.65f);
                     if (m.getVelocity() != null) {
                         Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
                     }
-                    spoofed.add(m);
-                    triggeredAny = true;
-
-                    if (MagicRender.screenCheck(0.15f, m.getLocation())) {
-                        engine.addHitParticle(m.getLocation(), ZERO_VEL, 34f, 0.9f, 0.22f, DRFM_SPARK_COLOR);
+                    if (firstSpoof) {
+                        triggeredAny = true;
+                        if (MagicRender.screenCheck(0.15f, m.getLocation())) {
+                            engine.addHitParticle(m.getLocation(), ZERO_VEL, 34f, 0.9f, 0.22f, DRFM_SPARK_COLOR);
+                        }
                     }
                 }
             }

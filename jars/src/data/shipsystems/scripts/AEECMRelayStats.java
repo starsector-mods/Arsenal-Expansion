@@ -12,6 +12,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
+import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
@@ -38,6 +39,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     public static final float RELAY_LINK_RANGE = 1600f;
     public static final int MAX_JAM_STACKS = 5;
     public static final float OVERLOAD_DETONATE_CHANCE_PER_STACK = 0.05f;
+    public static final int DETONATE_BASE_PCT = 5;
     public static final float LOCAL_ALLY_BUFF_PCT = 3.0f;
 
     public static final String DET_TIERS_KEY = "ae_ecm_relay_det_tiers";
@@ -61,7 +63,7 @@ public class AEECMRelayStats extends BaseShipSystemScript {
     private final IntervalUtil ringTimer = new IntervalUtil(0.85f, 0.95f);
     private final IntervalUtil pulseTimer = new IntervalUtil(1.05f, 1.20f);
     private final IntervalUtil jamTimer = new IntervalUtil(0.10f, 0.14f);
-    private final IntervalUtil spoofTimer = new IntervalUtil(0.35f, 0.45f);
+    private final IntervalUtil spoofTimer = new IntervalUtil(0.12f, 0.18f);
     private boolean timersPrimed;
 
     @Override
@@ -220,7 +222,8 @@ public class AEECMRelayStats extends BaseShipSystemScript {
             }
 
             if (detached == null) detached = collectDetachedRelays(engine, owner);
-            int chancePct = countCovering(detached, m.getLocation()) * Math.round(OVERLOAD_DETONATE_CHANCE_PER_STACK * 100f);
+            int stacks = countCovering(detached, m.getLocation());
+            int chancePct = stacks > 0 ? DETONATE_BASE_PCT + stacks * Math.round(OVERLOAD_DETONATE_CHANCE_PER_STACK * 100f) : 0; // 10% solo -> 30% at 5
             int prevPct = detTiers.getOrDefault(m, 0);
             if (chancePct > prevPct) {
                 detTiers.put(m, chancePct);
@@ -230,16 +233,22 @@ public class AEECMRelayStats extends BaseShipSystemScript {
                 }
             }
 
-            if (spoofed.contains(m)) continue;
+            // Re-clear lock and veer outward each check so vanilla GuidedMissileAI cannot re-lock immediately
             MissileAIPlugin ai = m.getUnwrappedMissileAI();
-            if (ai instanceof GuidedMissileAI && ((GuidedMissileAI) ai).getTarget() != null) {
-                ((GuidedMissileAI) ai).setTarget(null);
-                Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + (Math.random() < 0.5 ? 90f : -90f));
-                nudge.scale(55f);
-                if (m.getVelocity() != null) Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
-                spoofed.add(m);
-                if (MagicRender.screenCheck(0.15f, m.getLocation())) {
-                    engine.addHitParticle(m.getLocation(), ZERO, 26f, 0.85f, 0.18f, SPOOF_SPARK);
+            if (ai instanceof GuidedMissileAI) {
+                GuidedMissileAI guided = (GuidedMissileAI) ai;
+                boolean firstSpoof = spoofed.add(m);
+                if (guided.getTarget() != null || firstSpoof) {
+                    guided.setTarget(null);
+                    float toShip = Misc.getAngleInDegrees(m.getLocation(), ship.getLocation());
+                    float side = MathUtils.getShortestRotation(toShip, m.getFacing()) >= 0f ? 1f : -1f;
+                    m.setFacing(m.getFacing() + side * (firstSpoof ? 24f : 12f));
+                    Vector2f nudge = Misc.getUnitVectorAtDegreeAngle(m.getFacing() + side * 65f);
+                    nudge.scale(firstSpoof ? 110f : 70f);
+                    if (m.getVelocity() != null) Vector2f.add(m.getVelocity(), nudge, m.getVelocity());
+                    if (firstSpoof && MagicRender.screenCheck(0.15f, m.getLocation())) {
+                        engine.addHitParticle(m.getLocation(), ZERO, 34f, 0.9f, 0.22f, SPOOF_SPARK);
+                    }
                 }
             }
         }

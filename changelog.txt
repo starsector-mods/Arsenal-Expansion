@@ -5,7 +5,7 @@ Version 1.5.8 (WIP - January 1 2027)
 	- Reworked Sympathetic Subsystems into a fleetwide command link (+2.5% base, +0.5% per linked Clio up to +5% across deployed allies; non-stacking by highest tier), lowered flux upkeep (5%/s > 2.5%/s), and improved AI posture/flux handling; the 950-1275su dome handles guided-missile overload when linked
 - Clio - reworked into ECM Frigate:
 	- Added visible ECM Node (+1% fleet ECM rating)
-	- Replaced Sympathetic Subsystems with ECM Relay Node: when unlinked, projects a 600 su aura granting nearby allied ships +3% command bonuses (non-stacking with Theseus) while jamming enemies and disrupting/detonating guided missiles; when linked to an active Theseus, boosts its fleetwide link, dome range, and guided-missile overload (20% at 1 Clio, up to 40% at 5)
+	- Replaced Sympathetic Subsystems with ECM Relay Node: when unlinked, projects a 600 su aura granting nearby allied ships +3% command bonuses (non-stacking with Theseus) while jamming enemies and continuously breaking/deflecting guided missiles (10%–30% overload); when linked to an active Theseus, boosts its fleetwide link, dome range, and guided-missile overload (20%–40%)
 	- Lowered relay flux upkeep (3.5%/s > 2%/s) and updated AI to escort behind active Theseuses, spread across nearby fleet ships when unlinked, and disengage safely when damaged or high-flux
 	- Removed built-in Terminator escort drone and fighter bay
 - Fixed Sympathetic Subsystems aura ring visibility, unified Theseus/Clio VFX in blue, and matched their system audio
